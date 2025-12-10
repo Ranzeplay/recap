@@ -9,6 +9,7 @@ import { qwikCity } from "@builder.io/qwik-city/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type UserConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
+import rehypeShiki from '@shikijs/rehype'
 
 import pkg from "./package.json";
 
@@ -51,7 +52,26 @@ export default defineConfig(({ command, mode }): UserConfig => {
 			"process.env.PUBLIC_COPYRIGHT_YEAR": JSON.stringify(new Date().getFullYear()),
 		},
 		plugins: [
-			qwikCity(),
+			qwikCity({
+				mdxPlugins: {
+					remarkGfm: true,
+					rehypeAutolinkHeadings: true,
+					rehypeSyntaxHighlight: true
+				},
+				mdx: {
+					rehypePlugins: [
+						[
+							rehypeShiki,
+							{
+								themes: {
+									light: 'vitesse-light',
+									dark: 'vitesse-dark',
+								}
+							}
+						]
+					]
+				}
+			}),
 			qwikVite(),
 			tsconfigPaths({ root: "." }),
 			tailwindcss(),

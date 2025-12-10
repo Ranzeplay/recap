@@ -35,7 +35,11 @@ export default component$(() => {
   const Component = getDocumentComponent(loc.url.pathname);
 
   if (Component) {
-    return <Component />;
+    return (
+			<article class="prose container! mx-auto my-8">
+				<Component />
+			</article>
+		);
   }
 
   return <div>Not Found</div>;
