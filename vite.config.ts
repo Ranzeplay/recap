@@ -2,12 +2,16 @@
  * This is the base config for vite.
  * When building, the adapter config is used which loads this file and extends it.
  */
-import { defineConfig, type UserConfig } from "vite";
+
+import { execSync } from "node:child_process";
 import { qwikVite } from "@builder.io/qwik/optimizer";
 import { qwikCity } from "@builder.io/qwik-city/vite";
-import tsconfigPaths from "vite-tsconfig-paths";
-import pkg from "./package.json";
 import tailwindcss from "@tailwindcss/vite";
+import { defineConfig, type UserConfig } from "vite";
+import tsconfigPaths from "vite-tsconfig-paths";
+
+import pkg from "./package.json";
+
 type PkgDep = Record<string, string>;
 const { dependencies = {}, devDependencies = {} } = pkg as any as {
 	dependencies: PkgDep;
@@ -15,12 +19,37 @@ const { dependencies = {}, devDependencies = {} } = pkg as any as {
 	[key: string]: unknown;
 };
 errorOnDuplicatesPkgDeps(devDependencies, dependencies);
+
+const getCommitHash = () => {
+	try {
+		return execSync("git rev-parse --short HEAD").toString().trim();
+	} catch {
+		return "unknown";
+	}
+};
+
+const getBuildTime = () => {
+	return new Date().toISOString();
+};
+
 /**
  * Note that Vite normally starts from `index.html` but the qwikCity plugin makes start at `src/entry.ssr.tsx` instead.
  */
 
 export default defineConfig(({ command, mode }): UserConfig => {
+	void command;
+
+	const commitHash = getCommitHash();
+	const buildTime = getBuildTime();
+	const nodeEnv = mode === "production" ? "production" : "development";
+
 	return {
+		define: {
+			"process.env.PUBLIC_COMMIT_HASH": JSON.stringify(commitHash),
+			"process.env.PUBLIC_BUILD_TIME": JSON.stringify(buildTime),
+			"process.env.PUBLIC_NODE_ENV": JSON.stringify(nodeEnv),
+			"process.env.PUBLIC_COPYRIGHT_YEAR": JSON.stringify(new Date().getFullYear()),
+		},
 		plugins: [
 			qwikCity(),
 			qwikVite(),

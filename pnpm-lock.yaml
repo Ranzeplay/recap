@@ -7,16 +7,9 @@ settings:
 importers:
 
   .:
-    dependencies:
-      '@qwikest/icons':
-        specifier: ^0.0.13
-        version: 0.0.13(@builder.io/qwik@1.17.2(vite@7.1.11(@types/node@20.19.0)(jiti@2.6.1)(less@4.4.2)(lightningcss@1.30.2)(sass@1.95.0)(stylus@0.62.0)))
-      qwikjs-wrap-balancer:
-        specifier: ^0.6.0
-        version: 0.6.0
     devDependencies:
       '@biomejs/biome':
-        specifier: latest
+        specifier: 2.3.8
         version: 2.3.8
       '@builder.io/qwik':
         specifier: ^1.17.2
@@ -30,6 +23,9 @@ importers:
       '@qwik-ui/headless':
         specifier: ^0.7.4
         version: 0.7.4(@builder.io/qwik@1.17.2(vite@7.1.11(@types/node@20.19.0)(jiti@2.6.1)(less@4.4.2)(lightningcss@1.30.2)(sass@1.95.0)(stylus@0.62.0)))
+      '@qwikest/icons':
+        specifier: ^0.0.13
+        version: 0.0.13(@builder.io/qwik@1.17.2(vite@7.1.11(@types/node@20.19.0)(jiti@2.6.1)(less@4.4.2)(lightningcss@1.30.2)(sass@1.95.0)(stylus@0.62.0)))
       '@tailwindcss/vite':
         specifier: ^4.1.4
         version: 4.1.17(vite@7.1.11(@types/node@20.19.0)(jiti@2.6.1)(less@4.4.2)(lightningcss@1.30.2)(sass@1.95.0)(stylus@0.62.0))
@@ -45,6 +41,9 @@ importers:
       globals:
         specifier: 16.4.0
         version: 16.4.0
+      qwikjs-wrap-balancer:
+        specifier: ^0.6.0
+        version: 0.6.0
       tailwindcss:
         specifier: ^4.1.4
         version: 4.1.17
