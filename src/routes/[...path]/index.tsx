@@ -1,10 +1,17 @@
-import { component$, type Component } from '@builder.io/qwik';
+import { type Component, component$ } from '@builder.io/qwik';
 import { useLocation } from '@builder.io/qwik-city';
+import type { Toc } from '@stefanprobst/rehype-extract-toc';
 
 // Import all markdown files from src/documents
-const modules = import.meta.glob<{ default: Component<unknown> }>('/src/documents/**/*.{md,mdx}', { eager: true });
+const modules = import.meta.glob<{ default: Component<unknown>; frontmatter?: unknown; tableOfContents?: Toc }>('/src/documents/**/*.{md,mdx}', { eager: true });
 
-function getDocumentComponent(pathname: string): Component<unknown> | null {
+interface DocumentData {
+  component: Component<unknown>;
+  frontmatter?: unknown;
+  toc?: Toc;
+}
+
+function getDocumentComponent(pathname: string): DocumentData | null {
   // Remove trailing slash and leading slash for matching
   let path = pathname.replace(/\/$/, '');
   if (path.startsWith('/')) {
@@ -23,7 +30,11 @@ function getDocumentComponent(pathname: string): Component<unknown> | null {
   for (const candidate of candidates) {
     const mod = modules[candidate as keyof typeof modules];
     if (mod) {
-      return mod.default;
+      return {
+        component: mod.default,
+        frontmatter: mod.frontmatter,
+        toc: mod.tableOfContents,
+      };
     }
   }
 
@@ -32,9 +43,14 @@ function getDocumentComponent(pathname: string): Component<unknown> | null {
 
 export default component$(() => {
   const loc = useLocation();
-  const Component = getDocumentComponent(loc.url.pathname);
+  const documentData = getDocumentComponent(loc.url.pathname);
 
-  if (Component) {
+  if (documentData) {
+    const { component: Component, frontmatter, toc } = documentData;
+
+		void frontmatter;
+		void toc;
+
     return (
 			<article class="prose container! mx-auto my-8">
 				<Component />

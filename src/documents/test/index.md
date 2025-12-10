@@ -1,3 +1,7 @@
+---
+title: Testing Functions Guide
+---
+
 # Testing Functions Guide
 
 ## Introduction

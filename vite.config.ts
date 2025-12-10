@@ -10,6 +10,10 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type UserConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
 import rehypeShiki from '@shikijs/rehype'
+import rehypeSlug from 'rehype-slug';
+import rehypeKatex from 'rehype-katex';
+import rehypeExtractToc from '@stefanprobst/rehype-extract-toc';
+import rehypeExtractTocMdx from '@stefanprobst/rehype-extract-toc/mdx';
 
 import pkg from "./package.json";
 
@@ -68,7 +72,21 @@ export default defineConfig(({ command, mode }): UserConfig => {
 									dark: 'vitesse-dark',
 								}
 							}
-						]
+						],
+						rehypeSlug,
+						[
+							rehypeKatex,
+							{ strict: true, throwOnError: true }
+						],
+						[
+							rehypeExtractToc,
+							{
+								tocFieldName: 'toc',
+								minHeadingLevel: 2,
+								maxHeadingLevel: 4,
+							}
+						],
+						rehypeExtractTocMdx
 					]
 				}
 			}),
