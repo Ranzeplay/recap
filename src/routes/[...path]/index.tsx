@@ -1,6 +1,7 @@
 import { type Component, component$ } from '@builder.io/qwik';
 import { useLocation } from '@builder.io/qwik-city';
 import type { Toc } from '@stefanprobst/rehype-extract-toc';
+import { TableOfContents } from '~/components/toc';
 
 // Import all markdown files from src/documents
 const modules = import.meta.glob<{ default: Component<unknown>; frontmatter?: unknown; tableOfContents?: Toc }>('/src/documents/**/*.{md,mdx}', { eager: true });
@@ -49,13 +50,17 @@ export default component$(() => {
     const { component: Component, frontmatter, toc } = documentData;
 
 		void frontmatter;
-		void toc;
 
     return (
-			<article class="prose container! mx-auto my-8">
-				<Component />
-			</article>
-		);
+			<div class="container mx-auto mt-16 mb-8 flex flex-row gap-x-16">
+				<article class="prose container! w-full! grow pr-14">
+					<Component />
+				</article>
+				<div class="sticky top-22 flex h-fit flex-col">
+					<TableOfContents toc={toc ?? []} />
+				</div>
+			</div>
+    );
   }
 
   return <div>Not Found</div>;
