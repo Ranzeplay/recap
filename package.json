@@ -50,6 +50,7 @@
   },
   "dependencies": {
     "@stefanprobst/rehype-extract-toc": "^3.0.0",
+    "dayjs": "^1.11.19",
     "gray-matter": "^4.0.3",
     "remark-frontmatter": "^5.0.0",
     "remark-mdx-frontmatter": "^5.2.0"

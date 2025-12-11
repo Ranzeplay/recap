@@ -1,5 +1,8 @@
 ---
 title: Testing Functions Guide
+description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+createdAt: "2025-12-11T00:00:00"
+updatedAt: "2025-12-11T23:45:00"
 ---
 
 # Testing Functions Guide
