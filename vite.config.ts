@@ -2,19 +2,18 @@
  * This is the base config for vite.
  * When building, the adapter config is used which loads this file and extends it.
  */
-
 import { execSync } from "node:child_process";
 import { qwikVite } from "@builder.io/qwik/optimizer";
 import { qwikCity } from "@builder.io/qwik-city/vite";
+import { qwikReact } from "@builder.io/qwik-react/vite";
+import rehypeShiki from "@shikijs/rehype";
+import rehypeExtractToc from "@stefanprobst/rehype-extract-toc";
+import rehypeExtractTocMdx from "@stefanprobst/rehype-extract-toc/mdx";
 import tailwindcss from "@tailwindcss/vite";
+import rehypeKatex from "rehype-katex";
+import rehypeSlug from "rehype-slug";
 import { defineConfig, type UserConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
-import rehypeShiki from '@shikijs/rehype'
-import rehypeSlug from 'rehype-slug';
-import rehypeKatex from 'rehype-katex';
-import rehypeExtractToc from '@stefanprobst/rehype-extract-toc';
-import rehypeExtractTocMdx from '@stefanprobst/rehype-extract-toc/mdx';
-
 import pkg from "./package.json";
 
 type PkgDep = Record<string, string>;
@@ -24,30 +23,25 @@ const { dependencies = {}, devDependencies = {} } = pkg as any as {
 	[key: string]: unknown;
 };
 errorOnDuplicatesPkgDeps(devDependencies, dependencies);
-
 const getCommitHash = () => {
 	try {
 		return execSync("git rev-parse --short HEAD").toString().trim();
-	} catch {
+	}
+	catch {
 		return "unknown";
 	}
 };
-
 const getBuildTime = () => {
 	return new Date().toISOString();
 };
-
 /**
  * Note that Vite normally starts from `index.html` but the qwikCity plugin makes start at `src/entry.ssr.tsx` instead.
  */
-
 export default defineConfig(({ command, mode }): UserConfig => {
 	void command;
-
 	const commitHash = getCommitHash();
 	const buildTime = getBuildTime();
 	const nodeEnv = mode === "production" ? "production" : "development";
-
 	return {
 		define: {
 			"process.env.PUBLIC_COMMIT_HASH": JSON.stringify(commitHash),
@@ -68,8 +62,8 @@ export default defineConfig(({ command, mode }): UserConfig => {
 							rehypeShiki,
 							{
 								themes: {
-									light: 'vitesse-light',
-									dark: 'vitesse-dark',
+									light: "vitesse-light",
+									dark: "vitesse-dark",
 								}
 							}
 						],
@@ -81,7 +75,7 @@ export default defineConfig(({ command, mode }): UserConfig => {
 						[
 							rehypeExtractToc,
 							{
-								tocFieldName: 'toc',
+								tocFieldName: "toc",
 								minHeadingLevel: 2,
 								maxHeadingLevel: 4,
 							}
@@ -93,6 +87,7 @@ export default defineConfig(({ command, mode }): UserConfig => {
 			qwikVite(),
 			tsconfigPaths({ root: "." }),
 			tailwindcss(),
+			qwikReact()
 		],
 		// This tells Vite which dependencies to pre-build in dev mode.
 		optimizeDeps: {
@@ -127,7 +122,7 @@ export default defineConfig(({ command, mode }): UserConfig => {
 				// Do cache the server response in preview (non-adapter production build)
 				"Cache-Control": "public, max-age=600",
 			},
-		},
+		}
 	};
 });
 // *** utils ***
@@ -136,20 +131,13 @@ export default defineConfig(({ command, mode }): UserConfig => {
  * @param {Object} devDependencies - List of development dependencies
  * @param {Object} dependencies - List of production dependencies
  */
-function errorOnDuplicatesPkgDeps(
-	devDependencies: PkgDep,
-	dependencies: PkgDep,
-) {
+function errorOnDuplicatesPkgDeps(devDependencies: PkgDep, dependencies: PkgDep) {
 	let msg = "";
 	// Create an array 'duplicateDeps' by filtering devDependencies.
 	// If a dependency also exists in dependencies, it is considered a duplicate.
-	const duplicateDeps = Object.keys(devDependencies).filter(
-		(dep) => dependencies[dep],
-	);
+	const duplicateDeps = Object.keys(devDependencies).filter((dep) => dependencies[dep]);
 	// include any known qwik packages
-	const qwikPkg = Object.keys(dependencies).filter((value) =>
-		/qwik/i.test(value),
-	);
+	const qwikPkg = Object.keys(dependencies).filter((value) => /qwik/i.test(value));
 	// any errors for missing "qwik-city-plan"
 	// [PLUGIN_ERROR]: Invalid module "@qwik-city-plan" is not a valid package
 	msg = `Move qwik packages ${qwikPkg.join(", ")} to devDependencies`;

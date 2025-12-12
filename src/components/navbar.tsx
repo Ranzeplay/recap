@@ -81,7 +81,7 @@ export const Navbar = component$(() => {
 									Timeline
 								</Link>
 								<Link
-									href="/collections"
+									href="/collection"
 									class="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
 								>
 									Collections

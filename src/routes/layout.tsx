@@ -1,6 +1,6 @@
 import { component$, Slot, useContextProvider, useStore } from "@builder.io/qwik";
 import { Footer } from "~/components/footer";
-import { Navbar, NavBarContext, type NavBarTitleProps } from "~/components/navbar";
+import { NavBarContext, type NavBarTitleProps, Navbar } from "~/components/navbar";
 
 export default component$(() => {
 	const titleStore = useStore<NavBarTitleProps>({

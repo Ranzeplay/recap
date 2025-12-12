@@ -62,14 +62,13 @@ export default component$(() => {
 
 	const titleContext = useContext(NavBarContext);
 
-	if (documentData) {
-		const { component: Component, frontmatter, toc } = documentData;
+	const { component: Component, frontmatter, toc } = documentData || {};
 
-		// eslint-disable-next-line qwik/use-method-usage
-		useTask$(() => {
-			titleContext.title = frontmatter?.title ?? "Untitled";
-		});
+	useTask$(() => {
+		titleContext.title = frontmatter?.title ?? "Untitled";
+	});
 
+	if (documentData && Component) {
 		return (
 			<div class="container mx-auto mt-16 mb-8 flex flex-row gap-x-16">
 				<div class="flex flex-col grow">
@@ -101,9 +100,10 @@ export default component$(() => {
 						<Component />
 					</article>
 
-					{frontmatter?.updatedAt && (	
+					{frontmatter?.updatedAt && (
 						<div class="mt-16 border-t pt-4 text-neutral-500">
-							Last updated on {dayjs(frontmatter.updatedAt).format("MMMM D, YYYY HH:mm")}
+							Last updated on{" "}
+							{dayjs(frontmatter.updatedAt).format("MMMM D, YYYY HH:mm")}
 						</div>
 					)}
 

@@ -82,7 +82,7 @@ export const TableOfContents = component$(({ toc }: { toc: Toc }) => {
 	);
 });
 
-const TocList = component$(({ items, activeId, className }: { items: Toc; activeId: string, className?: string }) => {
+const TocList = component$(({ items, activeId, class: className }: { items: Toc; activeId: string, class?: string }) => {
 	return (
 		<ul class={`flex flex-col gap-y-1.5 text-sm text-neutral-400 ${className ?? ""}`}>
 			{items.map((item) => (
@@ -99,7 +99,7 @@ const TocList = component$(({ items, activeId, className }: { items: Toc; active
 						<TocList
 							items={item.children}
 							activeId={activeId}
-							className="ml-2"
+							class="ml-2"
 						/>
 					)}
 				</li>
