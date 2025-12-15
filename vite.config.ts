@@ -17,6 +17,7 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import pkg from "./package.json";
 
 type PkgDep = Record<string, string>;
+// biome-ignore lint/suspicious/noExplicitAny: It is what it is
 const { dependencies = {}, devDependencies = {} } = pkg as any as {
 	dependencies: PkgDep;
 	devDependencies: PkgDep;

@@ -13,23 +13,22 @@ export default component$(() => {
 			<h1 class="text-3xl md:text-4xl lg:text-5xl font-bold font-serif flex flex-row gap-x-4">
 				Collections
 			</h1>
-
-			<div class="all-unset">
-				<Timeline
-					items={[
-						{
-							title: "May 1940",
-							cardTitle: "Dunkirk",
-							cardDetailedText: "Allied evacuation from France",
-						},
-						{
-							title: "June 1944",
-							cardTitle: "D-Day",
-							cardDetailedText: "Normandy invasion begins",
-						},
-					]}
-				/>
-			</div>
+			<Timeline
+				items={[
+					{
+						title: "May 1940",
+						cardTitle: "Dunkirk",
+						cardDetailedText: "Allied evacuation from France",
+					},
+					{
+						title: "June 1944",
+						cardTitle: "D-Day",
+						cardDetailedText: "Normandy invasion begins",
+					},
+				]}
+				display={{ toolbar: { enabled: false }, scrollable: { scrollbar: false } }}
+				timelineHeight="100%"
+			/>
 		</main>
 	);
 });
