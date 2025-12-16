@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 export enum ScrollDirection {
   UP = "up",
   DOWN = "down",
-  NONE = "none"
+  NONE = "none",
 }
 
 interface UseScrollingDirectionOptions {
@@ -21,12 +21,11 @@ interface UseScrollingDirectionOptions {
  * @param options.initialDirection The initial scroll direction
  * @returns The current scroll direction signal
  */
-export const useScrollingDirection = (options: UseScrollingDirectionOptions = {}) => {
-  const { 
-    threshold = 0,
-    initialDirection = ScrollDirection.NONE 
-  } = options;
-  
+export const useScrollingDirection = (
+  options: UseScrollingDirectionOptions = {},
+) => {
+  const { threshold = 0, initialDirection = ScrollDirection.NONE } = options;
+
   const [scrollDir, setScrollDir] = useState<ScrollDirection>(initialDirection);
 
   useEffect(() => {
@@ -40,8 +39,10 @@ export const useScrollingDirection = (options: UseScrollingDirectionOptions = {}
         ticking = false;
         return;
       }
-      
-      setScrollDir(scrollY > lastScrollY ? ScrollDirection.DOWN : ScrollDirection.UP);
+
+      setScrollDir(
+        scrollY > lastScrollY ? ScrollDirection.DOWN : ScrollDirection.UP,
+      );
       lastScrollY = scrollY > 0 ? scrollY : 0;
       ticking = false;
     };

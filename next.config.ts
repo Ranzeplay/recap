@@ -7,15 +7,18 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: "export",
   images: {
-    unoptimized: true
+    unoptimized: true,
   },
-  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
+  pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   env: {
-    NEXT_PUBLIC_COMMIT_HASH: cp.execSync('git rev-parse --short HEAD').toString().trim(),
+    NEXT_PUBLIC_COMMIT_HASH: cp
+      .execSync("git rev-parse --short HEAD")
+      .toString()
+      .trim(),
     NEXT_PUBLIC_BUILD_TIME: new Date().toUTCString(),
     NEXT_PUBLIC_COPYRIGHT_YEAR: new Date().getFullYear().toString(),
-    NEXT_PUBLIC_NODE_ENV: process.env.NODE_ENV || 'development',
-  }
+    NEXT_PUBLIC_NODE_ENV: process.env.NODE_ENV || "development",
+  },
 };
 
 export default nextConfig;
