@@ -1,9 +1,6 @@
-/* eslint-disable qwik/no-use-visible-task */
-/** biome-ignore-all lint/correctness/noQwikUseVisibleTask: We need that since we are using `window` */
-
 // Originally from: https://stackoverflow.com/a/62497293/10890267
 
-import { useSignal, useVisibleTask$ } from '@builder.io/qwik';
+import { useEffect, useState } from "react";
 
 // Enum for scroll directions
 export enum ScrollDirection {
@@ -30,9 +27,9 @@ export const useScrollingDirection = (options: UseScrollingDirectionOptions = {}
     initialDirection = ScrollDirection.NONE 
   } = options;
   
-  const scrollDir = useSignal<ScrollDirection>(initialDirection);
+  const [scrollDir, setScrollDir] = useState<ScrollDirection>(initialDirection);
 
-  useVisibleTask$(({ cleanup }) => {
+  useEffect(() => {
     let lastScrollY = window.pageYOffset;
     let ticking = false;
 
@@ -44,7 +41,7 @@ export const useScrollingDirection = (options: UseScrollingDirectionOptions = {}
         return;
       }
       
-      scrollDir.value = scrollY > lastScrollY ? ScrollDirection.DOWN : ScrollDirection.UP;
+      setScrollDir(scrollY > lastScrollY ? ScrollDirection.DOWN : ScrollDirection.UP);
       lastScrollY = scrollY > 0 ? scrollY : 0;
       ticking = false;
     };
@@ -58,8 +55,8 @@ export const useScrollingDirection = (options: UseScrollingDirectionOptions = {}
 
     window.addEventListener("scroll", onScroll);
 
-    cleanup(() => window.removeEventListener("scroll", onScroll));
-  });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [threshold]);
 
   return scrollDir;
 };

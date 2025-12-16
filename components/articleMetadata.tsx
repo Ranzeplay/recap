@@ -1,12 +1,11 @@
-import { component$ } from "@builder.io/qwik";
-import type FrontMatter from "~/models/frontMatter";
+import type FrontMatter from "@/models/frontMatter";
 
-export const ArticleMetadata = component$<FrontMatter>((props) => {
+export const ArticleMetadata = ({ props }: { props: FrontMatter }) => {
 	return (
-		<div class="mt-8 bg-neutral-100 shadow-md rounded-md p-4 border border-neutral-200">
-			<h2 class="font-semibold">Metadata</h2>
+		<div className="mt-8 bg-neutral-100 shadow-md rounded-md p-4 border border-neutral-200">
+			<h2 className="font-semibold">Metadata</h2>
 
-			<ul class="ml-4 list-inside mt-2">
+			<ul className="ml-4 list-inside mt-2">
 				{props.title && (
 					<li>
 						<strong>Title:</strong> {props.title}
@@ -30,4 +29,6 @@ export const ArticleMetadata = component$<FrontMatter>((props) => {
 			</ul>
 		</div>
 	);
-});
+};
+
+export default ArticleMetadata;
