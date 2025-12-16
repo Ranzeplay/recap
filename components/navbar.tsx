@@ -1,10 +1,20 @@
 import { FolderGit2 } from "lucide-react";
+import { DM_Serif_Display, Inter } from "next/font/google";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useState } from "react";
 import {
   ScrollDirection,
   useScrollingDirection,
 } from "@/hooks/useScrollDirection";
+
+const inter = Inter({
+  subsets: ["latin"],
+});
+
+const dmSerif = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+});
 
 export interface NavBarTitleProps {
   title: string;
@@ -71,12 +81,14 @@ export const Navbar = () => {
 
             {showTitle ? (
               <span
-                className={`ml-4 transition-opacity duration-300 ease-in-out ${titleShownOnce ? "opacity-100" : "opacity-0"}`}
+                className={`ml-4 transition-opacity duration-300 ease-in-out ${titleShownOnce ? "opacity-100" : "opacity-0"} ${dmSerif.className} text-lg font-medium`}
               >
                 {titleContext.title}
               </span>
             ) : (
-              <div className="flex grow items-center gap-x-5">
+              <div
+                className={`flex grow items-center gap-x-5 ${inter.className}`}
+              >
                 <Link
                   href="/timeline"
                   className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
