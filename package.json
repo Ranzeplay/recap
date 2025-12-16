@@ -10,16 +10,9 @@
     "format": "biome format --write"
   },
   "dependencies": {
-    "lucide-react": "^0.561.0",
     "next": "16.0.10",
     "react": "19.2.1",
-    "react-dom": "19.2.1",
-    "@stefanprobst/rehype-extract-toc": "^3.0.0",
-    "dayjs": "^1.11.19",
-    "gray-matter": "^4.0.3",
-    "react-chrono": "^3.3.2",
-    "remark-frontmatter": "^5.0.0",
-    "remark-mdx-frontmatter": "^5.2.0"
+    "react-dom": "19.2.1"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
@@ -27,10 +20,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "babel-plugin-react-compiler": "1.0.0",
     "tailwindcss": "^4",
-    "typescript": "^5",
-    "@shikijs/rehype": "^3.19.0",
-    "@tailwindcss/typography": "^0.5.19"
+    "typescript": "^5"
   }
 }
