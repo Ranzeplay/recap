@@ -1,0 +1,124 @@
+'use client';
+
+import { FolderGit2 } from "lucide-react";
+import { DM_Serif_Display, Inter } from "next/font/google";
+import Link from "next/link";
+import { createContext, useContext, useEffect, useState } from "react";
+import {
+  ScrollDirection,
+  useScrollingDirection,
+} from "@/hooks/useScrollDirection";
+
+const inter = Inter({
+  subsets: ["latin"],
+});
+
+const dmSerif = DM_Serif_Display({
+  subsets: ["latin"],
+  weight: "400",
+});
+
+export interface NavBarTitleProps {
+  title: string;
+  description?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export const NavBarContext = createContext<NavBarTitleProps>({
+  title: "",
+});
+
+export const Navbar = () => {
+  const [scrollY, setScrollY] = useState(0);
+  const scrollDirection = useScrollingDirection({ threshold: 10 });
+  const [showTitle, setShowTitle] = useState(false);
+  const [titleShownOnce, setTitleShownOnce] = useState(false);
+
+  const titleContext = useContext(NavBarContext);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrollY(window.scrollY);
+    };
+    window.addEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (
+      scrollY > window.innerHeight * 0.3 &&
+      scrollDirection !== ScrollDirection.UP &&
+      titleContext.title.trim() !== ""
+    ) {
+      setShowTitle(true);
+      if (!titleShownOnce) {
+        setTitleShownOnce(true);
+      }
+    } else {
+      setShowTitle(false);
+    }
+  }, [scrollY, scrollDirection, titleContext.title, titleShownOnce]);
+
+  useEffect(() => {
+    document.title =
+      titleContext.title.trim() === ""
+        ? "Ranzeplay's Recap"
+        : `${titleContext.title} - Ranzeplay's Recap`;
+  });
+
+  return (
+    <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70">
+      <div className="h-14 w-full backdrop-blur-md bg-neutral-50/30">
+        <div className="flex flex-row items-center justify-between mx-auto w-full h-full px-6">
+          <div className="flex grow items-center gap-x-5 w-full translate-y-0.5 text-sm">
+            <Link
+              href="/"
+              className="font-semibold font-serif text-xl text-black mr-4"
+            >
+              Recap
+            </Link>
+
+            {showTitle ? (
+              <span
+                className={`ml-4 transition-opacity duration-300 ease-in-out ${titleShownOnce ? "opacity-100" : "opacity-0"} ${dmSerif.className} text-lg font-medium`}
+              >
+                {titleContext.title}
+              </span>
+            ) : (
+              <div
+                className={`flex grow items-center gap-x-5 ${inter.className}`}
+              >
+                <Link
+                  href="/timeline"
+                  className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+                >
+                  Timeline
+                </Link>
+                <Link
+                  href="/collection"
+                  className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+                >
+                  Collections
+                </Link>
+              </div>
+            )}
+          </div>
+          <div className="flex items-center gap-x-5 translate-y-0.5">
+            <Link
+              href="https://github.com/Ranzeplay/recap"
+              className="text-neutral-500 hover:text-neutral-900 transition-all"
+              target="_blank"
+            >
+              <FolderGit2 size={20} />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+};
+
+export default Navbar;

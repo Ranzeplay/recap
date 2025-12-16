@@ -1,0 +1,116 @@
+import fs from "node:fs";
+import path from "node:path";
+import dayjs from "dayjs";
+import { Calendar, PencilRuler } from "lucide-react";
+import NotFound from "@/app/not-found";
+import ArticleMetadata from "@/components/articleMetadata";
+import { TableOfContents } from "@/components/toc";
+import type FrontMatter from "@/models/frontMatter";
+
+import './page.css';
+
+export function generateStaticParams() {
+  const params: { slug: string[] }[] = [];
+  const CONTENT_DIR = path.join(process.cwd(), "content");
+
+  function getAllMdxFiles(dir: string, basePath: string[] = []): void {
+    const entries = fs.readdirSync(dir, { withFileTypes: true });
+
+    for (const entry of entries) {
+      if (entry.isDirectory()) {
+        getAllMdxFiles(path.join(dir, entry.name), [...basePath, entry.name]);
+      } else if (entry.name.endsWith(".mdx")) {
+        const fileName = entry.name.replace(".mdx", "");
+        params.push({
+          slug:
+            fileName === "index" && basePath.length > 0
+              ? basePath
+              : [...basePath, fileName],
+        });
+      }
+    }
+  }
+
+  getAllMdxFiles(CONTENT_DIR);
+  return params;
+}
+
+export default async function Page(
+	{ params }: { params: Promise<{
+        year: string;
+        slug: string[];
+    }> }
+) {
+  const { year, slug } = await params;
+
+  // Filter out non-content paths (e.g., .well-known, favicon.ico, etc.)
+  if (year.startsWith('.') || year.includes('.')) {
+    return <NotFound />;
+  }
+
+  const path = `${year}/${slug.join("/")}`;
+
+  // Direct static import - Next.js will handle this at build time
+  // biome-ignore lint/suspicious/noExplicitAny: dynamic import result
+  // biome-ignore lint/style/noNonNullAssertion: frontmatter can be null
+  let Content: any, toc: any = [], frontmatter: FrontMatter = null!;
+  try {
+    const module = await import(`@/content/${path}.mdx`);
+    Content = module.default;
+    toc = module.tableOfContents || [];
+    frontmatter = module.frontmatter || null;
+  } catch(e) {
+    console.log(e);
+    return <NotFound />;
+  }
+
+  return (
+    <div className="container mx-auto mt-16 mb-8 px-12">
+      <div className="flex gap-x-20">
+        <div className="flex flex-col flex-1 min-w-0">
+          {frontmatter && (
+            <div className="mb-8 flex flex-col gap-y-4">
+              <h1 className="text-5xl font-serif text-bold">
+                {frontmatter.title}
+              </h1>
+
+              {frontmatter.createdAt && (
+                <div className="flex flex-row gap-x-2 text-neutral-500 items-center">
+                  <Calendar size={20} />
+                  <p>{dayjs(frontmatter.createdAt).format("MMMM D, YYYY")}</p>
+                </div>
+              )}
+
+              {frontmatter.description ? (
+                <div className="border border-gray-300 rounded-md p-4 bg-gray-50 flex flex-row gap-x-2">
+                  <PencilRuler className="translate-y-1" />
+                  <div className="flex flex-col gap-y-2">
+                    <h4 className="text-neutral-800">Description</h4>
+                    <p className="text-neutral-500">{frontmatter.description}</p>
+                  </div>
+                </div>
+              ) : (
+                <span className="border-2 border-gray-300 mt-8" />
+              )}
+            </div>
+          )}
+          <article className="prose max-w-none">
+            <Content />
+          </article>
+
+          {frontmatter?.updatedAt && (
+            <div className="mt-16 border-t pt-4 text-neutral-500">
+              Last updated on{" "}
+              {dayjs(frontmatter.updatedAt).format("MMMM D, YYYY HH:mm")}
+            </div>
+          )}
+
+          <ArticleMetadata props={frontmatter} />
+        </div>
+        <aside className="sticky top-30 h-fit w-64 shrink-0">
+          <TableOfContents toc={toc ?? []} />
+        </aside>
+      </div>
+    </div>
+  );
+}

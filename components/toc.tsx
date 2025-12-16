@@ -1,0 +1,116 @@
+"use client";
+
+import type { Toc } from "@stefanprobst/rehype-extract-toc";
+import { ArrowUp, Loader } from "lucide-react";
+import { useEffect, useState } from "react";
+
+export const TableOfContents = ({ toc }: { toc: Toc }) => {
+  const [activeId, setActiveId] = useState<string>("");
+  const [progress, setProgress] = useState<number>(0);
+
+  useEffect(() => {
+    const headings = document.querySelectorAll(
+      "h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]",
+    );
+    const headingElements = Array.from(headings) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        }
+      },
+      {
+        rootMargin: "-20% 0px -80% 0px",
+        threshold: 0,
+      },
+    );
+
+    for (const heading of headingElements) {
+      observer.observe(heading);
+    }
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.body.scrollHeight - window.innerHeight;
+      const scrolled = (scrollTop / docHeight) * 100;
+      setProgress(scrolled);
+    };
+
+    window.addEventListener("scroll", onScroll);
+    onScroll();
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+    };
+  });
+
+  const backToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <div className="flex flex-col gap-y-8">
+      <TocList items={toc} activeId={activeId} />
+
+      <span className="border border-gray-300" />
+
+      <div className="flex flex-col gap-y-4">
+        <div className="flex flex-row items-center gap-x-2 text-sm text-neutral-500">
+          <Loader />
+          <span>{Math.round(progress)}% read</span>
+        </div>
+
+        {progress > 15 && (
+          <button
+            type="button"
+            className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
+            onClick={backToTop}
+          >
+            <ArrowUp />
+            <span>Back to top</span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const TocList = ({
+  items,
+  activeId,
+  className,
+}: {
+  items: Toc;
+  activeId: string;
+  className?: string;
+}) => {
+  return (
+    <ul
+      className={`flex flex-col gap-y-1.5 text-sm text-neutral-400 ${className ?? ""}`}
+    >
+      {items.map((item) => (
+        <li key={item.id} className="flex flex-col gap-y-1.5">
+          <a
+            href={`#${item.id}`}
+            className={`hover:text-neutral-700 transition-colors hover:underline ${
+              activeId === item.id ? "text-neutral-800" : ""
+            }`}
+          >
+            {item.value}
+          </a>
+          {item.children && item.children.length > 0 && (
+            <TocList
+              items={item.children}
+              activeId={activeId}
+              className="ml-2"
+            />
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+};
