@@ -35,8 +35,11 @@ jobs:
     - name: Run linter
       run: pnpm run lint
 
-    - name: Build types
-      run: pnpm run build.types
-
     - name: Build project
       run: pnpm run build
+
+    - name: Upload artifact
+      uses: actions/upload-artifact@v4
+      with:
+      name: build-${{ matrix.os }}-node-${{ matrix.node-version }}
+      path: out
