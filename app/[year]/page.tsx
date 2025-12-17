@@ -22,5 +22,5 @@ export function generateStaticParams() {
 export default async function Page({ params }: { params: Promise<PageProps> }) {
   const { year } = await params;
 
-  redirect(`/${year}/collection`);
+  redirect(`/${year}/index`);
 }

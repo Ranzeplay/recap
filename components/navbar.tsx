@@ -98,7 +98,7 @@ export const Navbar = () => {
                   Timeline
                 </Link>
                 <Link
-                  href="/collection"
+                  href="/collections"
                   className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
                 >
                   Collections
