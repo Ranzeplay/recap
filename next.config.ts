@@ -21,24 +21,13 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_COPYRIGHT_YEAR: new Date().getFullYear().toString(),
     NEXT_PUBLIC_NODE_ENV: process.env.NODE_ENV || "development",
   },
-  redirects: async () => [
-    {
-      source: "/:year",
-      destination: "/:year/index",
-      permanent: false,
-    },
-  ],
-  serverExternalPackages: ["@shikijs/core", "@shikijs/rehype", "shiki" ],
-  output: 'export',
+  serverExternalPackages: ["@shikijs/core", "@shikijs/rehype", "shiki"],
+  output: "export",
 };
 
 const withMDX = createMDX({
   options: {
-    remarkPlugins: [
-      remarkGfm,
-      remarkFrontmatter,
-      remarkMdxFrontmatter,
-    ],
+    remarkPlugins: [remarkGfm, remarkFrontmatter, remarkMdxFrontmatter],
     rehypePlugins: [
       [
         rehypeShiki,

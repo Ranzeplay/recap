@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { FolderGit2 } from "lucide-react";
 import { DM_Serif_Display, Inter } from "next/font/google";

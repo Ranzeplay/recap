@@ -1,17 +1,26 @@
+import fs from "node:fs";
+import path from "node:path";
 import NotFound from "@/app/not-found";
 
-export function generateStaticParams() {
-    return [
-        {
-            year: "2023",
-        },
-    ];
+interface PageProps {
+  year: string;
 }
 
-export default function Page(
-    { params }: { params: Promise<{ year: string }> }
-) {
-    void params;
+export function generateStaticParams() {
+  const params: PageProps[] = [];
+  const CONTENT_DIR = path.join(process.cwd(), "content");
 
-    return <NotFound />
+  const entries = fs.readdirSync(CONTENT_DIR, { withFileTypes: true });
+
+  for (const entry of entries) {
+    params.push({ year: entry.name });
+  }
+
+  return params;
+}
+
+export default function Page({ params }: { params: Promise<PageProps> }) {
+  void params;
+
+  return <NotFound />;
 }

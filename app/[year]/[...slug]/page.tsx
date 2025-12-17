@@ -7,10 +7,15 @@ import ArticleMetadata from "@/components/articleMetadata";
 import { TableOfContents } from "@/components/toc";
 import type FrontMatter from "@/models/frontMatter";
 
-import './page.css';
+import "./page.css";
+
+export interface PageProps {
+  year: string;
+  slug: string[];
+}
 
 export function generateStaticParams() {
-  const params: { slug: string[] }[] = [];
+  const params: PageProps[] = [];
   const CONTENT_DIR = path.join(process.cwd(), "content");
 
   function getAllMdxFiles(dir: string, basePath: string[] = []): void {
@@ -22,10 +27,13 @@ export function generateStaticParams() {
       } else if (entry.name.endsWith(".mdx")) {
         const fileName = entry.name.replace(".mdx", "");
         params.push({
+          year: basePath[0],
           slug:
-            fileName === "index" && basePath.length > 0
-              ? basePath
-              : [...basePath, fileName],
+            fileName === "index" && basePath.length > 1
+              ? basePath.slice(1)
+              : basePath.length > 0
+                ? [...basePath.slice(1), fileName]
+                : [fileName],
         });
       }
     }
@@ -35,16 +43,26 @@ export function generateStaticParams() {
   return params;
 }
 
-export default async function Page(
-	{ params }: { params: Promise<{
-        year: string;
-        slug: string[];
-    }> }
-) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<PageProps>;
+}) {
+  const { year, slug } = await params;
+  return {
+    title: `Page for ${year} - ${slug.join("/")}`,
+  };
+}
+
+export default async function ArticlePage({
+  params,
+}: {
+  params: Promise<PageProps>;
+}) {
   const { year, slug } = await params;
 
   // Filter out non-content paths (e.g., .well-known, favicon.ico, etc.)
-  if (year.startsWith('.') || year.includes('.')) {
+  if (year.startsWith(".") || year.includes(".")) {
     return <NotFound />;
   }
 
@@ -52,14 +70,17 @@ export default async function Page(
 
   // Direct static import - Next.js will handle this at build time
   // biome-ignore lint/suspicious/noExplicitAny: dynamic import result
-  // biome-ignore lint/style/noNonNullAssertion: frontmatter can be null
-  let Content: any, toc: any = [], frontmatter: FrontMatter = null!;
+  let Content: any,
+    // biome-ignore lint/suspicious/noExplicitAny: dynamic import result
+    toc: any = [],
+    // biome-ignore lint/style/noNonNullAssertion: frontmatter can be null
+    frontmatter: FrontMatter = null!;
   try {
     const module = await import(`@/content/${path}.mdx`);
     Content = module.default;
     toc = module.tableOfContents || [];
     frontmatter = module.frontmatter || null;
-  } catch(e) {
+  } catch (e) {
     console.log(e);
     return <NotFound />;
   }
@@ -86,7 +107,9 @@ export default async function Page(
                   <PencilRuler className="translate-y-1" />
                   <div className="flex flex-col gap-y-2">
                     <h4 className="text-neutral-800">Description</h4>
-                    <p className="text-neutral-500">{frontmatter.description}</p>
+                    <p className="text-neutral-500">
+                      {frontmatter.description}
+                    </p>
                   </div>
                 </div>
               ) : (
