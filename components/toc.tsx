@@ -2,7 +2,14 @@
 
 import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { ArrowUp, Loader } from "lucide-react";
+import { Noto_Sans_SC } from "next/font/google";
 import { useEffect, useState } from "react";
+
+const notoSans = Noto_Sans_SC({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export const TableOfContents = ({ toc }: { toc: Toc }) => {
   const [activeId, setActiveId] = useState<string>("");
@@ -53,14 +60,14 @@ export const TableOfContents = ({ toc }: { toc: Toc }) => {
   };
 
   return (
-    <div className="flex flex-col gap-y-8">
+    <div className={`flex flex-col gap-y-8 ${notoSans.className}`}>
       <TocList items={toc} activeId={activeId} />
 
       <span className="border border-gray-300" />
 
       <div className="flex flex-col gap-y-4">
-        <div className="flex flex-row items-center gap-x-2 text-sm text-neutral-500">
-          <Loader />
+        <div className="flex flex-row items-center gap-x-1 text-sm text-neutral-500">
+          <Loader size={16} />
           <span>{Math.round(progress)}% read</span>
         </div>
 
@@ -70,7 +77,7 @@ export const TableOfContents = ({ toc }: { toc: Toc }) => {
             className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
             onClick={backToTop}
           >
-            <ArrowUp />
+            <ArrowUp size={16} />
             <span>Back to top</span>
           </button>
         )}
@@ -114,3 +121,5 @@ const TocList = ({
     </ul>
   );
 };
+
+export default TableOfContents;

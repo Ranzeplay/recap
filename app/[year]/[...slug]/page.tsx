@@ -4,10 +4,23 @@ import dayjs from "dayjs";
 import { Calendar, PencilRuler } from "lucide-react";
 import NotFound from "@/app/not-found";
 import ArticleMetadata from "@/components/articleMetadata";
-import { TableOfContents } from "@/components/toc";
+import TableOfContents from "@/components/toc";
 import type FrontMatter from "@/models/frontMatter";
 
 import "./page.css";
+import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
+
+const notoSans = Noto_Sans_SC({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const notoSerif = Noto_Serif_SC({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
 export interface PageProps {
   year: string;
@@ -91,19 +104,25 @@ export default async function ArticlePage({
         <div className="flex flex-col flex-1 min-w-0">
           {frontmatter && (
             <div className="mb-8 flex flex-col gap-y-4">
-              <h1 className="text-5xl font-serif text-bold">
+              <h1
+                className={`text-5xl font-serif ${notoSerif.className} font-bold`}
+              >
                 {frontmatter.title}
               </h1>
 
               {frontmatter.createdAt && (
-                <div className="flex flex-row gap-x-2 text-neutral-500 items-center">
+                <div
+                  className={`flex flex-row gap-x-2 text-neutral-500 items-center ${notoSans.className}`}
+                >
                   <Calendar size={20} />
                   <p>{dayjs(frontmatter.createdAt).format("MMMM D, YYYY")}</p>
                 </div>
               )}
 
               {frontmatter.description ? (
-                <div className="border border-gray-300 rounded-md p-4 bg-gray-50 flex flex-row gap-x-2">
+                <div
+                  className={`border border-gray-300 rounded-md p-4 bg-gray-50 flex flex-row gap-x-2 ${notoSans.className}`}
+                >
                   <PencilRuler className="translate-y-1" />
                   <div className="flex flex-col gap-y-2">
                     <h4 className="text-neutral-800">Description</h4>
@@ -113,16 +132,20 @@ export default async function ArticlePage({
                   </div>
                 </div>
               ) : (
-                <span className="border-2 border-gray-300 mt-8" />
+                <span className="border-2 border-gray-300" />
               )}
             </div>
           )}
-          <article className="prose max-w-none">
+          <article
+            className={` prose prose-neutral max-w-none ${notoSerif.className}`}
+          >
             <Content />
           </article>
 
           {frontmatter?.updatedAt && (
-            <div className="mt-16 border-t pt-4 text-neutral-500">
+            <div
+              className={`mt-16 border-t pt-4 text-neutral-500 ${notoSans.className}`}
+            >
               Last updated on{" "}
               {dayjs(frontmatter.updatedAt).format("MMMM D, YYYY HH:mm")}
             </div>
