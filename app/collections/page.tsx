@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
-import Link from "next/link";
+import CollectionList from "@/components/collectionList";
 import type { Article, Collection } from "@/models/collection";
 
 async function collectFilesRecursively(
@@ -48,6 +48,7 @@ export default async function Page() {
       entries,
     });
   }
+  
   return (
     <div className="container mx-auto mt-16 mb-8 px-12">
       <div className="flex flex-col gap-y-12">
@@ -59,30 +60,3 @@ export default async function Page() {
     </div>
   );
 }
-
-function CollectionList({ collections, isTopLevel }: { collections: Collection[]; isTopLevel: boolean }) {
-  return (
-    <ul className={isTopLevel ? "space-y-8" : "ml-2 space-y-4"}>
-      {collections.map((collection) => (
-        <li key={collection.slug} className="flex flex-col gap-y-2">
-          <h3 className={`font-semibold ${isTopLevel ? "text-3xl font-serif" : "text-lg"}`}>{collection.title}</h3>
-          {collection.entries.length > 0 && (
-            <ul className="ml-2 space-y-2">
-              {collection.entries.map((entry) => (
-                <li key={entry.slug}>
-                  <Link href={`/${collection.slug}/${entry.slug}`} className="hover:underline hover:text-black text-neutral-700">
-                    {entry.title}
-                  </Link>
-                  {"entries" in entry && entry.entries.length > 0 && (
-                    <CollectionList collections={[entry as Collection]} isTopLevel={false} />
-                  )}
-                </li>
-              ))}
-            </ul>
-          )}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
