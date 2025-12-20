@@ -4,6 +4,7 @@ import dayjs from "dayjs";
 import { Calendar, PencilRuler } from "lucide-react";
 import NotFound from "@/app/not-found";
 import ArticleMetadata from "@/components/articleMetadata";
+import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import TableOfContents from "@/components/toc";
 import type FrontMatter from "@/models/frontMatter";
 
@@ -103,64 +104,67 @@ export default async function ArticlePage({
   }
 
   return (
-    <div className="container mx-auto mt-16 mb-8 px-12">
-      <div className="flex gap-x-20">
-        <div className="flex flex-col flex-1 min-w-0">
-          {frontmatter && (
-            <div className="mb-8 flex flex-col gap-y-4">
-              <h1
-                className={`text-5xl font-serif ${notoSerif.className} font-bold`}
-              >
-                {frontmatter.title}
-              </h1>
-
-              {frontmatter.createdAt && (
-                <div
-                  className={`flex flex-row gap-x-2 text-neutral-500 items-center ${notoSans.className}`}
+    <>
+      <NavbarTitleSetter title={frontmatter?.title || ""} />
+      <div className="container mx-auto mt-16 mb-8 px-12">
+        <div className="flex gap-x-20">
+          <div className="flex flex-col flex-1 min-w-0">
+            {frontmatter && (
+              <div className="mb-8 flex flex-col gap-y-4">
+                <h1
+                  className={`text-5xl font-serif ${notoSerif.className} font-bold`}
                 >
-                  <Calendar size={20} />
-                  <p>{dayjs(frontmatter.createdAt).format("MMMM D, YYYY")}</p>
-                </div>
-              )}
+                  {frontmatter.title}
+                </h1>
 
-              {frontmatter.description ? (
-                <div
-                  className={`border border-gray-300 rounded-md p-4 bg-gray-50 flex flex-row gap-x-2 ${notoSans.className}`}
-                >
-                  <PencilRuler className="translate-y-1" />
-                  <div className="flex flex-col gap-y-2">
-                    <h4 className="text-neutral-800">Description</h4>
-                    <p className="text-neutral-500">
-                      {frontmatter.description}
-                    </p>
+                {frontmatter.createdAt && (
+                  <div
+                    className={`flex flex-row gap-x-2 text-neutral-500 items-center ${notoSans.className}`}
+                  >
+                    <Calendar size={20} />
+                    <p>{dayjs(frontmatter.createdAt).format("MMMM D, YYYY")}</p>
                   </div>
-                </div>
-              ) : (
-                <span className="border-2 border-gray-300" />
-              )}
-            </div>
-          )}
-          <article
-            className={` prose prose-neutral max-w-none ${notoSerif.className}`}
-          >
-            <Content />
-          </article>
+                )}
 
-          {frontmatter?.updatedAt && (
-            <div
-              className={`mt-16 border-t pt-4 text-neutral-500 ${notoSans.className}`}
+                {frontmatter.description ? (
+                  <div
+                    className={`border border-gray-300 rounded-md p-4 bg-gray-50 flex flex-row gap-x-2 ${notoSans.className}`}
+                  >
+                    <PencilRuler className="translate-y-1" />
+                    <div className="flex flex-col gap-y-2">
+                      <h4 className="text-neutral-800">Description</h4>
+                      <p className="text-neutral-500">
+                        {frontmatter.description}
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <span className="border-2 border-gray-300" />
+                )}
+              </div>
+            )}
+            <article
+              className={` prose prose-neutral max-w-none ${notoSerif.className}`}
             >
-              Last updated on{" "}
-              {dayjs(frontmatter.updatedAt).format("MMMM D, YYYY HH:mm")}
-            </div>
-          )}
+              <Content />
+            </article>
 
-          <ArticleMetadata props={frontmatter} />
+            {frontmatter?.updatedAt && (
+              <div
+                className={`mt-16 border-t pt-4 text-neutral-500 ${notoSans.className}`}
+              >
+                Last updated on{" "}
+                {dayjs(frontmatter.updatedAt).format("MMMM D, YYYY HH:mm")}
+              </div>
+            )}
+
+            <ArticleMetadata props={frontmatter} />
+          </div>
+          <aside className="sticky top-30 h-fit w-64 shrink-0">
+            <TableOfContents toc={toc ?? []} />
+          </aside>
         </div>
-        <aside className="sticky top-30 h-fit w-64 shrink-0">
-          <TableOfContents toc={toc ?? []} />
-        </aside>
       </div>
-    </div>
+    </>
   );
 }

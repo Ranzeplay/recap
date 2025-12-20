@@ -1,7 +1,7 @@
 "use client";
 
 import { FolderGit2 } from "lucide-react";
-import { DM_Serif_Display, Inter } from "next/font/google";
+import { Inter, Noto_Sans_SC } from "next/font/google";
 import Link from "next/link";
 import { createContext, useContext, useEffect, useState } from "react";
 import {
@@ -13,9 +13,10 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const dmSerif = DM_Serif_Display({
+const notoSans = Noto_Sans_SC({
+  weight: ["400"],
   subsets: ["latin"],
-  weight: "400",
+  display: "swap",
 });
 
 export interface NavBarTitleProps {
@@ -83,7 +84,7 @@ export const Navbar = () => {
 
             {showTitle ? (
               <span
-                className={`ml-4 transition-opacity duration-300 ease-in-out ${titleShownOnce ? "opacity-100" : "opacity-0"} ${dmSerif.className} text-lg font-medium`}
+                className={`ml-4 transition-opacity duration-300 ease-in-out ${titleShownOnce ? "opacity-100" : "opacity-0"} ${notoSans.className} text-lg font-medium`}
               >
                 {titleContext.title}
               </span>

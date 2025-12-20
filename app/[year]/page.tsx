@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import Link from "next/link";
 import CollectionList from "@/components/collectionList";
+import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import Timeline from "@/components/timeline";
 import type { Article, Collection } from "@/models/collection";
 import { TimelineEvent, TimelineMeta } from "@/models/timeline";
@@ -91,32 +92,35 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
   const entries = await collectFilesRecursively(CONTENT_DIR);
 
   return (
-    <div className="container mx-auto mt-16 mb-8 px-12 flex flex-col gap-y-24">
-      <div className="flex flex-col gap-y-12">
-        <h1 className="text-5xl font-bold font-serif">{year}</h1>
-        <ul className="ml-2 gap-y-2 flex flex-col">
-          {entries.map((entry) => (
-            <li key={entry.slug}>
-              <Link
-                href={`/${year}/${entry.slug}`}
-                className="hover:underline hover:text-black text-neutral-700 w-fit"
-              >
-                {entry.title}
-              </Link>
-              {"entries" in entry && entry.entries.length > 0 && (
-                <CollectionList
-                  collections={[entry as Collection]}
-                  isTopLevel={false}
-                />
-              )}
-            </li>
-          ))}
-        </ul>
+    <>
+      <NavbarTitleSetter title={year} />
+      <div className="container mx-auto mt-16 mb-8 px-12 flex flex-col gap-y-24">
+        <div className="flex flex-col gap-y-12">
+          <h1 className="text-5xl font-bold font-serif">{year}</h1>
+          <ul className="ml-2 gap-y-2 flex flex-col">
+            {entries.map((entry) => (
+              <li key={entry.slug}>
+                <Link
+                  href={`/${year}/${entry.slug}`}
+                  className="hover:underline hover:text-black text-neutral-700 w-fit"
+                >
+                  {entry.title}
+                </Link>
+                {"entries" in entry && entry.entries.length > 0 && (
+                  <CollectionList
+                    collections={[entry as Collection]}
+                    isTopLevel={false}
+                  />
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="flex flex-col gap-y-24">
+          <h1 className="text-5xl font-bold font-serif">Timeline {year}</h1>
+          <Timeline timeline={exampleTimeline} />
+        </div>
       </div>
-      <div className="flex flex-col gap-y-24">
-        <h1 className="text-5xl font-bold font-serif">Timeline {year}</h1>
-        <Timeline timeline={exampleTimeline} />
-      </div>
-    </div>
+    </>
   );
 }
