@@ -1,4 +1,4 @@
-h1,
+.prose h1,
 h2,
 h3,
 h4,
@@ -21,4 +21,8 @@ code .line::before {
   display: inline-block;
   text-align: right;
   color: var(--color-neutral-400);
+}
+
+.prose p {
+  text-indent: 2em;
 }
