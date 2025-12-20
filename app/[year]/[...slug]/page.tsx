@@ -27,7 +27,7 @@ export interface PageProps {
   slug: string[];
 }
 
-export function generateStaticParams() {
+export async function generateStaticParams() {
   const params: PageProps[] = [];
   const CONTENT_DIR = path.join(process.cwd(), "content");
 
@@ -39,7 +39,7 @@ export function generateStaticParams() {
         getAllMdxFiles(path.join(dir, entry.name), [...basePath, entry.name]);
       } else if (entry.name.endsWith(".mdx")) {
         const fileName = entry.name.replace(".mdx", "");
-        params.push({
+        const model = {
           year: basePath[0],
           slug:
             fileName === "index" && basePath.length > 1
@@ -47,7 +47,11 @@ export function generateStaticParams() {
               : basePath.length > 0
                 ? [...basePath.slice(1), fileName]
                 : [fileName],
-        });
+        };
+
+        if (model.year && model.slug.length > 0) {
+          params.push(model);
+        }
       }
     }
   }

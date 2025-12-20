@@ -3,7 +3,9 @@ import path from "node:path";
 import matter from "gray-matter";
 import Link from "next/link";
 import CollectionList from "@/components/collectionList";
+import Timeline from "@/components/timeline";
 import type { Article, Collection } from "@/models/collection";
+import { TimelineEvent, TimelineMeta } from "@/models/timeline";
 
 interface PageProps {
   year: string;
@@ -48,6 +50,40 @@ async function collectFilesRecursively(
   return entries;
 }
 
+const exampleTimeline = new TimelineMeta(
+  "Example Timeline",
+  "example-timeline",
+  [
+    new TimelineEvent(
+      "event-1",
+      "event-1-fragment",
+      "Category A",
+      "Event One",
+      2024,
+      1,
+      15,
+    ),
+    new TimelineEvent(
+      "event-2",
+      "event-2-fragment",
+      "Category B",
+      "Event Two",
+      2024,
+      3,
+      10,
+    ),
+    new TimelineEvent(
+      "event-3",
+      "event-3-fragment",
+      "Category A",
+      "Event Three",
+      2024,
+      6,
+      5,
+    ),
+  ],
+);
+
 export default async function Page({ params }: { params: Promise<PageProps> }) {
   const { year } = await params;
   const CONTENT_DIR = path.join(process.cwd(), "content", year);
@@ -55,7 +91,7 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
   const entries = await collectFilesRecursively(CONTENT_DIR);
 
   return (
-    <div className="container mx-auto mt-16 mb-8 px-12">
+    <div className="container mx-auto mt-16 mb-8 px-12 flex flex-col gap-y-24">
       <div className="flex flex-col gap-y-12">
         <h1 className="text-5xl font-bold font-serif">{year}</h1>
         <ul className="ml-2 gap-y-2 flex flex-col">
@@ -76,6 +112,10 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
             </li>
           ))}
         </ul>
+      </div>
+      <div className="flex flex-col gap-y-24">
+        <h1 className="text-5xl font-bold font-serif">Timeline {year}</h1>
+        <Timeline timeline={exampleTimeline} />
       </div>
     </div>
   );
