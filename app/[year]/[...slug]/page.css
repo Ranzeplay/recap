@@ -29,6 +29,10 @@ code .line::before {
   @apply indent-[2em];
 }
 
+.prose li > p:first-child {
+  @apply indent-0;
+}
+
 .prose img {
-  @apply max-w-xl mx-auto rounded-xl shadow-sm;
+  @apply max-w-xl mx-auto rounded-xl shadow-sm max-h-[60vh];
 }
