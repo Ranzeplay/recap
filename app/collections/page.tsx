@@ -5,7 +5,7 @@ import CollectionList from "@/components/collectionList";
 import type { Article, Collection } from "@/models/collection";
 
 async function collectFilesRecursively(
-  dirPath: string
+  dirPath: string,
 ): Promise<(Collection | Article)[]> {
   const entries: (Collection | Article)[] = [];
   const items = await fs.readdir(dirPath, { withFileTypes: true });
@@ -48,7 +48,7 @@ export default async function Page() {
       entries,
     });
   }
-  
+
   return (
     <div className="container mx-auto mt-16 mb-8 px-12">
       <div className="flex flex-col gap-y-12">

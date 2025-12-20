@@ -23,7 +23,7 @@ export async function generateStaticParams() {
 }
 
 async function collectFilesRecursively(
-  dirPath: string
+  dirPath: string,
 ): Promise<(Collection | Article)[]> {
   const entries: (Collection | Article)[] = [];
   const items = await fs.readdir(dirPath, { withFileTypes: true });

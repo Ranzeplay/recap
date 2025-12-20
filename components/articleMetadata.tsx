@@ -1,4 +1,8 @@
-import { Disclosure, DisclosureButton, DisclosurePanel } from '@headlessui/react'
+import {
+  Disclosure,
+  DisclosureButton,
+  DisclosurePanel,
+} from "@headlessui/react";
 import { ChevronUp } from "lucide-react";
 import { Noto_Sans_SC } from "next/font/google";
 import type FrontMatter from "@/models/frontMatter";
@@ -17,10 +21,15 @@ export const ArticleMetadata = ({ props }: { props: FrontMatter }) => {
       <Disclosure>
         <DisclosureButton className="group w-full px-4 py-4 font-semibold text-left hover:bg-neutral-200 rounded-md transition-colors flex flex-row justify-between items-center">
           <h5>Metadata</h5>
-          <ChevronUp size={16} className="group-data-open:rotate-180 transition-transform" />
+          <ChevronUp
+            size={16}
+            className="group-data-open:rotate-180 transition-transform"
+          />
         </DisclosureButton>
-        <DisclosurePanel transition
-          className="origin-top transition duration-200 ease-out data-closed:-translate-y-6 data-closed:opacity-0 px-4 pb-4">
+        <DisclosurePanel
+          transition
+          className="origin-top transition duration-200 ease-out data-closed:-translate-y-6 data-closed:opacity-0 px-4 pb-4"
+        >
           <ul className="ml-4 list-inside space-y-2">
             {props.title && (
               <li className="flex flex-row gap-x-1">
