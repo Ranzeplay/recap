@@ -10,11 +10,11 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
   return (
     <div className="relative w-full min-h-screen">
       {/* Category headers - fixed at top */}
-      <div className="sticky top-14 z-20 bg-white/95 backdrop-blur-sm border-b border-neutral-200 py-4">
+      <div className="sticky top-14 z-20 bg-white/70 backdrop-blur-sm py-4">
         <div className="flex justify-center gap-6">
           {categories.map((category) => (
             <div key={category} className="flex-1 max-w-xs">
-              <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-neutral-600 bg-neutral-100 rounded-full">
+              <span className="inline-block px-3 py-1 font-semibold tracking-wider">
                 {category}
               </span>
             </div>
@@ -32,8 +32,8 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
               className="absolute left-0 w-full flex items-center"
               style={{ top: `${(i / 12) * 100}%` }}
             >
-              <span className="text-sm font-medium text-neutral-400 tracking-wide">
-                {month.slice(0, 3).toUpperCase()}
+              <span className="font-medium text-neutral-400 tracking-wide">
+                {month}
               </span>
             </div>
           ))}
@@ -44,7 +44,7 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
           {dayjs.months().map((month, i) => (
             <div
               key={month}
-              className="absolute left-0 right-0 border-t border-neutral-200 border-dashed"
+              className="absolute left-0 right-0 border-t border-neutral-300 border-dashed ml-[8em]"
               style={{ top: `${(i / 12) * 100}%` }}
             />
           ))}

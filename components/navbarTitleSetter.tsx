@@ -8,11 +8,12 @@ export interface NavbarTitleSetterProps {
 }
 
 export default function NavbarTitleSetter({ title }: NavbarTitleSetterProps) {
-  const titleContext = useContext(NavBarContext);
+  const { setTitle } = useContext(NavBarContext);
 
   useEffect(() => {
-    titleContext.title = title;
-  }, [title, titleContext]);
+    setTitle(title);
+    return () => setTitle("");
+  }, [title, setTitle]);
 
   return null;
 }

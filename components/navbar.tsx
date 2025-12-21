@@ -21,6 +21,7 @@ const notoSans = Noto_Sans_SC({
 
 export interface NavBarTitleProps {
   title: string;
+  setTitle: (title: string) => void;
   description?: string;
   createdAt?: string;
   updatedAt?: string;
@@ -28,7 +29,18 @@ export interface NavBarTitleProps {
 
 export const NavBarContext = createContext<NavBarTitleProps>({
   title: "",
+  setTitle: () => {},
 });
+
+export const NavbarProvider = ({ children }: { children: React.ReactNode }) => {
+  const [title, setTitle] = useState("");
+
+  return (
+    <NavBarContext.Provider value={{ title, setTitle }}>
+      {children}
+    </NavBarContext.Provider>
+  );
+};
 
 export const Navbar = () => {
   const [scrollY, setScrollY] = useState(0);
@@ -36,7 +48,7 @@ export const Navbar = () => {
   const [showTitle, setShowTitle] = useState(false);
   const [titleShownOnce, setTitleShownOnce] = useState(false);
 
-  const titleContext = useContext(NavBarContext);
+  const { title } = useContext(NavBarContext);
 
   useEffect(() => {
     const onScroll = () => {
@@ -52,7 +64,7 @@ export const Navbar = () => {
     if (
       scrollY > window.innerHeight * 0.3 &&
       scrollDirection !== ScrollDirection.UP &&
-      titleContext.title.trim() !== ""
+      title.trim() !== ""
     ) {
       setShowTitle(true);
       if (!titleShownOnce) {
@@ -61,14 +73,14 @@ export const Navbar = () => {
     } else {
       setShowTitle(false);
     }
-  }, [scrollY, scrollDirection, titleContext.title, titleShownOnce]);
+  }, [scrollY, scrollDirection, title, titleShownOnce]);
 
   useEffect(() => {
     document.title =
-      titleContext.title.trim() === ""
+      title.trim() === ""
         ? "Ranzeplay's Recap"
-        : `${titleContext.title} - Ranzeplay's Recap`;
-  });
+        : `${title} - Ranzeplay's Recap`;
+  }, [title]);
 
   return (
     <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70">
@@ -86,7 +98,7 @@ export const Navbar = () => {
               <span
                 className={`ml-4 transition-opacity duration-300 ease-in-out ${titleShownOnce ? "opacity-100" : "opacity-0"} ${notoSans.className} text-lg font-medium`}
               >
-                {titleContext.title}
+                {title}
               </span>
             ) : (
               <div

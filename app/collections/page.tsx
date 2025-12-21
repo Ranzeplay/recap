@@ -3,6 +3,7 @@ import path from "node:path";
 import matter from "gray-matter";
 import { Noto_Serif_SC } from "next/font/google";
 import CollectionList from "@/components/collectionList";
+import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import type { Article, Collection } from "@/models/collection";
 
 const notoSerif = Noto_Serif_SC({
@@ -70,18 +71,21 @@ export default async function Page() {
   }
 
   return (
-    <div className="container mx-auto mt-16 mb-8 px-12">
-      <div className="flex flex-col gap-y-12">
-        <h1 className={`text-5xl font-bold ${notoSerif.className}`}>
-          Collections
-        </h1>
+    <>
+      <NavbarTitleSetter title="Collections" />
+      <div className="container mx-auto mt-16 mb-8 px-12">
+        <div className="flex flex-col gap-y-12">
+          <h1 className={`text-5xl font-bold ${notoSerif.className}`}>
+            Collections
+          </h1>
 
-        <div className="h-1 w-full bg-neutral-300"></div>
+          <div className="h-1 w-full bg-neutral-300"></div>
 
-        <div className="ml-2">
-          <CollectionList collections={collections} isTopLevel={true} />
+          <div className="ml-2">
+            <CollectionList collections={collections} isTopLevel={true} />
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

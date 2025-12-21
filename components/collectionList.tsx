@@ -26,12 +26,12 @@ function CollectionList({
             {collection.title}
           </Link>
           {collection.entries.length > 0 && (
-            <ul className="ml-2 space-y-2">
+            <ul className="ml-2 space-y-3 mt-2">
               {collection.entries.map((entry) => (
                 <li key={entry.slug}>
                   <Link
                     href={`/${collection.slug}/${entry.slug}`}
-                    className="hover:underline hover:text-black text-neutral-700 w-fit"
+                    className="hover:underline hover:text-black text-neutral-700 w-fit transition-colors"
                   >
                     {entry.title}
                   </Link>
