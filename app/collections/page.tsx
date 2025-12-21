@@ -1,8 +1,15 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
+import { Noto_Serif_SC } from "next/font/google";
 import CollectionList from "@/components/collectionList";
 import type { Article, Collection } from "@/models/collection";
+
+const notoSerif = Noto_Serif_SC({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
 async function collectFilesRecursively(
   dirPath: string,
@@ -42,9 +49,22 @@ export default async function Page() {
     const collectionPath = path.join(CONTENT_DIR, dir.name);
     const entries = await collectFilesRecursively(collectionPath);
 
+    const collectionMetaPath = path.join(collectionPath, "meta.json");
+    let collectionTitle = dir.name;
+
+    try {
+      const metaContent = await fs.readFile(collectionMetaPath, "utf-8");
+      const meta = JSON.parse(metaContent) as { title?: string };
+      if (meta.title) {
+        collectionTitle = meta.title;
+      }
+    } catch {
+      // If meta.json doesn't exist or is invalid, we just use the directory name
+    }
+
     collections.push({
       slug: dir.name,
-      title: dir.name,
+      title: collectionTitle,
       entries,
     });
   }
@@ -52,7 +72,12 @@ export default async function Page() {
   return (
     <div className="container mx-auto mt-16 mb-8 px-12">
       <div className="flex flex-col gap-y-12">
-        <h1 className="text-5xl font-bold font-serif">Collections</h1>
+        <h1 className={`text-5xl font-bold ${notoSerif.className}`}>
+          Collections
+        </h1>
+
+        <div className="h-1 w-full bg-neutral-300"></div>
+
         <div className="ml-2">
           <CollectionList collections={collections} isTopLevel={true} />
         </div>

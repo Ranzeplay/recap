@@ -8,3 +8,7 @@ export interface Article {
   title: string;
   slug: string;
 }
+
+export interface CollectionMeta {
+  title?: string;
+}

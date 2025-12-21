@@ -108,7 +108,7 @@ export default async function ArticlePage({
       <NavbarTitleSetter title={frontmatter?.title || ""} />
       <div className="container mx-auto mt-16 mb-8 px-12">
         <div className="flex gap-x-20">
-          <div className="flex flex-col flex-1 min-w-0">
+          <div className="flex flex-col flex-1 min-w-0 *:max-w-4xl">
             {frontmatter && (
               <div className="mb-8 flex flex-col gap-y-4">
                 <h1
@@ -153,7 +153,7 @@ export default async function ArticlePage({
               <div
                 className={`mt-16 border-t pt-4 text-neutral-500 ${notoSans.className}`}
               >
-                Last updated on{" "}
+                Last updated at{" "}
                 {dayjs(frontmatter.updatedAt).format("MMMM D, YYYY HH:mm")}
               </div>
             )}

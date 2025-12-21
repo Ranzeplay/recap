@@ -1,5 +1,12 @@
+import { Noto_Serif_SC } from "next/font/google";
 import Link from "next/link";
 import type { Collection } from "@/models/collection";
+
+const notoSerif = Noto_Serif_SC({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
 function CollectionList({
   collections,
@@ -14,7 +21,7 @@ function CollectionList({
         <li key={collection.slug} className="flex flex-col gap-y-2">
           <Link
             href={`/${collection.slug}`}
-            className={`font-semibold hover:underline w-fit ${isTopLevel ? "text-3xl font-serif" : "texLink"}`}
+            className={`font-semibold hover:underline w-fit ${isTopLevel ? `text-3xl ${notoSerif.className}` : "texLink"}`}
           >
             {collection.title}
           </Link>
