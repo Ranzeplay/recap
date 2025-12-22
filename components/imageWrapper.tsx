@@ -49,7 +49,7 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
       <img
         src={src}
         alt={alt}
-        className={`cursor-pointer object-contain ${className ?? ""}`}
+        className={`cursor-pointer object-contain w-full ${className ?? ""}`}
         style={style}
         onClick={handleImageClick}
       />
@@ -57,7 +57,7 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
         <button
           type="button"
           onClick={handleOverlayClick}
-          className="fixed inset-0 w-screen h-screen bg-black/30 bg-opacity-50 backdrop-blur-xl flex items-center justify-center z-[9999] cursor-zoom-out transition-all animate-fade-in"
+          className="fixed inset-0 w-screen h-screen bg-black/30 bg-opacity-50 backdrop-blur-xl flex items-center justify-center z-9999 cursor-zoom-out transition-all animate-fade-in"
           style={{ animation: isFullscreen ? "fade-in 0.2s" : "fade-out 0.2s" }}
         >
           <img

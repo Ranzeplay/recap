@@ -73,7 +73,7 @@ export default async function Page() {
   return (
     <>
       <NavbarTitleSetter title="Collections" />
-      <div className="container mx-auto mt-16 mb-8 px-12">
+      <div className="container mx-auto mt-16 mb-8 px-4 md:px-12">
         <div className="flex flex-col gap-y-12">
           <h1 className={`text-5xl font-bold ${notoSerif.className}`}>
             Collections

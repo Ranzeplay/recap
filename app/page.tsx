@@ -19,14 +19,14 @@ export default function Home() {
       </h1>
       <div className="flex flex-row items-center">
         <Link
-          href="/collection/2023"
+          href="/2023"
           className="btn btn-primary flex flex-row gap-x-2 items-center justify-center"
         >
           <span>2023</span>
         </Link>
         <Dot />
         <Link
-          href="/collection/2024"
+          href="/2024"
           className="btn btn-primary flex flex-row gap-x-2 items-center justify-center"
         >
           <span>2024</span>

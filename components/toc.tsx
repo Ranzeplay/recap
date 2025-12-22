@@ -4,6 +4,7 @@ import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { ArrowUp, Loader } from "lucide-react";
 import { Noto_Sans_SC } from "next/font/google";
 import { useEffect, useState } from "react";
+import ReturnToTop from "./returnToTop";
 
 const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
@@ -71,16 +72,10 @@ export const TableOfContents = ({ toc }: { toc: Toc }) => {
           <span>{Math.round(progress)}% read</span>
         </div>
 
-        {progress > 15 && (
-          <button
-            type="button"
-            className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
-            onClick={backToTop}
-          >
-            <ArrowUp size={16} />
-            <span>Back to top</span>
-          </button>
-        )}
+        <ReturnToTop thresholdPercentage={15} className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm">
+          <ArrowUp size={16} />
+          <span className="text-sm">Back to top</span>
+        </ReturnToTop>
       </div>
     </div>
   );

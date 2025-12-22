@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import dayjs from "dayjs";
-import { Calendar, PencilRuler } from "lucide-react";
+import { ArrowUp, Calendar, PencilRuler } from "lucide-react";
 import NotFound from "@/app/not-found";
 import ArticleMetadata from "@/components/articleMetadata";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
@@ -10,6 +10,7 @@ import type FrontMatter from "@/models/frontMatter";
 
 import "./page.css";
 import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
+import ReturnToTop from "@/components/returnToTop";
 
 const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
@@ -106,13 +107,13 @@ export default async function ArticlePage({
   return (
     <>
       <NavbarTitleSetter title={frontmatter?.title || ""} />
-      <div className="container mx-auto mt-16 mb-8 px-12">
+      <div className="container mx-auto mt-8 lg:mt-16 mb-8 px-4 md:px-12">
         <div className="flex gap-x-20">
           <div className="flex flex-col flex-1 min-w-0 *:max-w-4xl">
             {frontmatter && (
               <div className="mb-8 flex flex-col gap-y-4">
                 <h1
-                  className={`text-5xl font-serif ${notoSerif.className} font-bold`}
+                  className={`text-3xl sm:text-4xl lg:text-5xl font-serif ${notoSerif.className} font-bold`}
                 >
                   {frontmatter.title}
                 </h1>
@@ -143,8 +144,9 @@ export default async function ArticlePage({
                 )}
               </div>
             )}
+
             <article
-              className={` prose prose-neutral max-w-none ${notoSerif.className}`}
+              className={`prose prose-sm sm:prose md:prose-lg lg:prose-xl 2xl:prose-2xl prose-neutral max-w-none ${notoSerif.className}`}
             >
               <Content />
             </article>
@@ -160,11 +162,17 @@ export default async function ArticlePage({
 
             <ArticleMetadata props={frontmatter} />
           </div>
-          <aside className="sticky top-30 h-fit w-64 shrink-0">
+          <aside className="sticky top-30 h-fit w-64 shrink-0 max-lg:hidden">
             <TableOfContents toc={toc ?? []} />
           </aside>
         </div>
       </div>
+      <ReturnToTop
+        thresholdPercentage={15}
+        className="fixed bottom-8 right-8 shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 transition-colors cursor-pointer md:hidden"
+      >
+        <ArrowUp size={16} />
+      </ReturnToTop>
     </>
   );
 }
