@@ -20,25 +20,25 @@ const nextConfig: NextConfig = {
 const withMDX = createMDX({
   options: {
     remarkPlugins: [
-      'remark-gfm',
-      'remark-frontmatter',
-      'remark-mdx-frontmatter'
+      "remark-gfm",
+      "remark-frontmatter",
+      "remark-mdx-frontmatter",
     ],
     rehypePlugins: [
       [
-        '@shikijs/rehype',
+        "@shikijs/rehype",
         {
           themes: {
-            light: 'vitesse-light',
-            dark: 'vitesse-dark',
-          }
-        }
+            light: "vitesse-light",
+            dark: "vitesse-dark",
+          },
+        },
       ],
-      'rehype-slug',
-      ['rehype-katex', { strict: true, throwOnError: true }],
-      '@stefanprobst/rehype-extract-toc',
-      '@stefanprobst/rehype-extract-toc/mdx'
-    ]
+      "rehype-slug",
+      ["rehype-katex", { strict: true, throwOnError: true }],
+      "@stefanprobst/rehype-extract-toc",
+      "@stefanprobst/rehype-extract-toc/mdx",
+    ],
   },
   extension: /\.(md|mdx)$/,
 });

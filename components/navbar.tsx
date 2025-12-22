@@ -3,7 +3,13 @@
 import { FolderGit2, MenuIcon, X } from "lucide-react";
 import { Inter, Noto_Sans_SC } from "next/font/google";
 import Link from "next/link";
-import { createContext, type TouchEventHandler, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  type TouchEventHandler,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import {
   ScrollDirection,
   useScrollingDirection,
@@ -261,6 +267,6 @@ function MobileNavbar({
       </div>
     </>
   );
-};
+}
 
 export default Navbar;

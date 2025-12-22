@@ -56,10 +56,6 @@ export const TableOfContents = ({ toc }: { toc: Toc }) => {
     };
   });
 
-  const backToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <div className={`flex flex-col gap-y-8 ${notoSans.className}`}>
       <TocList items={toc} activeId={activeId} />
@@ -72,7 +68,10 @@ export const TableOfContents = ({ toc }: { toc: Toc }) => {
           <span>{Math.round(progress)}% read</span>
         </div>
 
-        <ReturnToTop thresholdPercentage={15} className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm">
+        <ReturnToTop
+          thresholdPercentage={15}
+          className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
+        >
           <ArrowUp size={16} />
           <span className="text-sm">Back to top</span>
         </ReturnToTop>
