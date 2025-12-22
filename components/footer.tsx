@@ -12,7 +12,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const Footer = () => {
   return (
     <footer
-      className={`py-5 flex flex-row items-baseline justify-between px-12 bg-neutral-200 text-neutral-800 mt-auto ${inter.className}`}
+      className={`py-5 flex flex-col md:flex-row gap-2 items-baseline justify-between px-12 bg-neutral-200 text-neutral-800 mt-auto ${inter.className}`}
     >
       <p>
         Copyright &copy;{" "}

@@ -1,9 +1,9 @@
 "use client";
 
-import { FolderGit2 } from "lucide-react";
+import { FolderGit2, MenuIcon, X } from "lucide-react";
 import { Inter, Noto_Sans_SC } from "next/font/google";
 import Link from "next/link";
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, type TouchEventHandler, useContext, useEffect, useState } from "react";
 import {
   ScrollDirection,
   useScrollingDirection,
@@ -82,6 +82,8 @@ export const Navbar = () => {
         : `${title} - Ranzeplay's Recap`;
   }, [title]);
 
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
     <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70">
       <div className="h-14 w-full backdrop-blur-md bg-neutral-50/30">
@@ -102,7 +104,7 @@ export const Navbar = () => {
               </span>
             ) : (
               <div
-                className={`flex grow items-center gap-x-5 ${inter.className}`}
+                className={`flex grow items-center gap-x-5 max-md:hidden ${inter.className}`}
               >
                 <Link
                   href="/timeline"
@@ -127,10 +129,133 @@ export const Navbar = () => {
             >
               <FolderGit2 size={20} />
             </Link>
+            <button
+              type="button"
+              className="max-md:flex text-neutral-500 hover:text-neutral-900 transition-all p-2 md:hidden"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Open menu"
+            >
+              <MenuIcon size={24} />
+            </button>
           </div>
         </div>
       </div>
+
+      <MobileNavbar isOpen={mobileMenuOpen} setIsOpen={setMobileMenuOpen} />
     </header>
+  );
+};
+
+function MobileNavbar({
+  isOpen,
+  setIsOpen,
+}: {
+  isOpen: boolean;
+  setIsOpen: (isOpen: boolean) => void;
+}) {
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
+  const [swipeOffset, setSwipeOffset] = useState(0);
+  const [isSwipeActive, setIsSwipeActive] = useState(false);
+
+  const minSwipeDistance = 50;
+
+  const onTouchStart: TouchEventHandler<HTMLDivElement> = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+    setIsSwipeActive(true);
+  };
+
+  const onTouchMove: TouchEventHandler<HTMLDivElement> = (e) => {
+    const currentX = e.targetTouches[0].clientX;
+    setTouchEnd(currentX);
+
+    if (touchStart && isSwipeActive) {
+      const distance = currentX - touchStart;
+      // Only allow rightward swipe (positive distance)
+      const offset = Math.max(0, distance);
+      setSwipeOffset(offset);
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) {
+      setSwipeOffset(0);
+      setIsSwipeActive(false);
+      return;
+    }
+
+    const distance = touchEnd - touchStart;
+    const isRightSwipe = distance > minSwipeDistance;
+
+    if (isRightSwipe) {
+      setIsOpen(false);
+    }
+
+    setSwipeOffset(0);
+    setIsSwipeActive(false);
+  };
+
+  return (
+    <>
+      {/* Backdrop overlay */}
+      <div
+        className={`fixed inset-0 bg-white/50 backdrop-blur z-40 transition-all duration-300 ${
+          isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
+        }`}
+        onClick={() => setIsOpen(false)}
+        aria-hidden="true"
+      />
+
+      {/* Drawer navigation */}
+      <div
+        className={`fixed top-0 right-0 bottom-0 w-70 sm:w-87.5 bg-white/70 backdrop-blur-2xl border-l border-l-black/10 z-50 shadow-xl ${
+          isSwipeActive ? "" : "transition-transform duration-300 ease-in-out"
+        } transform ${isOpen ? "translate-x-0" : "translate-x-full"}`}
+        style={{
+          transform:
+            isOpen && isSwipeActive
+              ? `translateX(${swipeOffset}px)`
+              : isOpen
+                ? "translateX(0)"
+                : "translateX(100%)",
+        }}
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
+        <div className="flex flex-row-reverse justify-between p-4 items-center">
+          <button
+            onClick={() => setIsOpen(false)}
+            className="p-2"
+            aria-label="Close menu"
+            type="button"
+          >
+            <X size={24} />
+          </button>
+        </div>
+        <div className="p-6 space-y-4 overflow-y-auto max-h-[calc(100vh-70px)] underline flex flex-col gap-y-4">
+          <Link
+            href="/"
+            className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+          >
+            Home
+          </Link>
+          <Link
+            href="/timeline"
+            className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+          >
+            Timeline
+          </Link>
+          <Link
+            href="/collections"
+            className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+          >
+            Collections
+          </Link>
+        </div>
+      </div>
+    </>
   );
 };
 

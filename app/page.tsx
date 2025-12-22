@@ -17,7 +17,7 @@ export default function Home() {
       <h1 className="mb-6 md:mb-8 text-3xl md:text-4xl lg:text-5xl font-bold">
         Ranzeplay's Recap
       </h1>
-      <div className="flex flex-col sm:flex-row gap-4 sm:gap-x-4 items-center">
+      <div className="flex flex-row items-center">
         <Link
           href="/collection/2023"
           className="btn btn-primary flex flex-row gap-x-2 items-center justify-center"
