@@ -1,14 +1,6 @@
 import cp from "node:child_process";
 import createMDX from "@next/mdx";
-import rehypeShiki from "@shikijs/rehype";
-import withToc from "@stefanprobst/rehype-extract-toc";
-import withTocExport from "@stefanprobst/rehype-extract-toc/mdx";
 import type { NextConfig } from "next";
-import rehypeKatex from "rehype-katex";
-import withSlugs from "rehype-slug";
-import remarkFrontmatter from "remark-frontmatter";
-import remarkGfm from "remark-gfm";
-import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 
 const nextConfig: NextConfig = {
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
@@ -21,28 +13,32 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_COPYRIGHT_YEAR: new Date().getFullYear().toString(),
     NEXT_PUBLIC_NODE_ENV: process.env.NODE_ENV || "development",
   },
-  serverExternalPackages: ["@shikijs/core", "@shikijs/rehype", "shiki"],
   output: "export",
+  staticPageGenerationTimeout: 120,
 };
 
 const withMDX = createMDX({
   options: {
-    remarkPlugins: [remarkGfm, remarkFrontmatter, remarkMdxFrontmatter],
+    remarkPlugins: [
+      'remark-gfm',
+      'remark-frontmatter',
+      'remark-mdx-frontmatter'
+    ],
     rehypePlugins: [
       [
-        rehypeShiki,
+        '@shikijs/rehype',
         {
           themes: {
-            light: "vitesse-light",
-            dark: "vitesse-dark",
-          },
-        },
+            light: 'vitesse-light',
+            dark: 'vitesse-dark',
+          }
+        }
       ],
-      withSlugs,
-      [rehypeKatex, { strict: true, throwOnError: true }],
-      withToc,
-      withTocExport,
-    ],
+      'rehype-slug',
+      ['rehype-katex', { strict: true, throwOnError: true }],
+      '@stefanprobst/rehype-extract-toc',
+      '@stefanprobst/rehype-extract-toc/mdx'
+    ]
   },
   extension: /\.(md|mdx)$/,
 });
