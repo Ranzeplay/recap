@@ -6,8 +6,9 @@ import Link from "next/link";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import Timeline from "@/components/timeline";
-import type { Article, Collection } from "@/models/collection";
+import type { Article, Collection, CollectionMeta } from "@/models/collection";
 import { TimelineEvent, TimelineMeta } from "@/models/timeline";
+import TimelineOverlay from "@/components/timelineOverlay";
 
 const notoSerif = Noto_Serif_SC({
   weight: ["400", "700"],
@@ -58,40 +59,6 @@ async function collectFilesRecursively(
   return entries;
 }
 
-const exampleTimeline = new TimelineMeta(
-  "Example Timeline",
-  "example-timeline",
-  [
-    new TimelineEvent(
-      "event-1",
-      "event-1-fragment",
-      "Category A",
-      "Event One",
-      2024,
-      1,
-      15,
-    ),
-    new TimelineEvent(
-      "event-2",
-      "event-2-fragment",
-      "Category B",
-      "Event Two",
-      2024,
-      3,
-      10,
-    ),
-    new TimelineEvent(
-      "event-3",
-      "event-3-fragment",
-      "Category A",
-      "Event Three",
-      2024,
-      6,
-      5,
-    ),
-  ],
-);
-
 export default async function Page({ params }: { params: Promise<PageProps> }) {
   const { year } = await params;
   const CONTENT_DIR = path.join(process.cwd(), "content", year);
@@ -101,11 +68,17 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
   const collectionMetaPath = path.join(CONTENT_DIR, "meta.json");
   let collectionTitle = year;
 
+  let collectionTimeline: TimelineMeta | null = null;
+
   try {
     const metaContent = await fs.readFile(collectionMetaPath, "utf-8");
-    const meta = JSON.parse(metaContent) as { title?: string };
+    const meta = JSON.parse(metaContent) as CollectionMeta;
     if (meta.title) {
       collectionTitle = meta.title;
+    }
+
+    if (meta.timeline) {
+      collectionTimeline = TimelineMeta.fromJSON(meta.timeline);
     }
   } catch {
     // If meta.json doesn't exist or is invalid, we just use the directory name
@@ -144,12 +117,15 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
             ))}
           </ul>
         </div>
-        <div className="flex flex-col gap-y-24">
-          <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
-            Timeline
-          </h2>
-          <Timeline timeline={exampleTimeline} />
-        </div>
+        {collectionTimeline && (
+          <div className="flex flex-col gap-y-24">
+            <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
+              Timeline
+            </h2>
+            <TimelineOverlay timelineEnc={JSON.stringify(collectionTimeline)} />
+            <Timeline timeline={collectionTimeline} />
+          </div>
+        )}
       </div>
     </>
   );

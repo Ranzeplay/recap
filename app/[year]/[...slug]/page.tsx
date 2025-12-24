@@ -146,7 +146,7 @@ export default async function ArticlePage({
             )}
 
             <article
-              className={`prose prose-sm sm:prose md:prose-lg lg:prose-xl 2xl:prose-2xl prose-neutral max-w-none ${notoSerif.className}`}
+              className={`prose prose-neutral max-w-none ${notoSerif.className}`}
             >
               <Content />
             </article>

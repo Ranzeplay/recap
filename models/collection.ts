@@ -1,3 +1,5 @@
+import type { TimelineMeta } from "./timeline";
+
 export interface Collection {
   title: string;
   slug: string;
@@ -11,4 +13,5 @@ export interface Article {
 
 export interface CollectionMeta {
   title?: string;
+  timeline?: TimelineMeta;
 }

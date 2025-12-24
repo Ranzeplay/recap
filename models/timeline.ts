@@ -22,6 +22,24 @@ export class TimelineMeta {
 
     return this.events.filter((event) => event.year)[0].year;
   }
+
+  public static fromJSON(json: Partial<TimelineMeta>): TimelineMeta {
+    const events = (json.events as Array<Partial<TimelineEvent>>).map((eventJson) =>
+      new TimelineEvent(
+        eventJson.slug || "",
+        eventJson.fragment || "",
+        eventJson.category || "",
+        eventJson.title || "",
+        eventJson.year || 0,
+        eventJson.beginMonth || 0,
+        eventJson.beginDay || 0,
+        eventJson.endMonth || 0,
+        eventJson.endDay || 0,
+      ),
+    );
+
+    return new TimelineMeta(json.title ?? "", json.slug ?? "", events);
+  }
 }
 
 export class TimelineEvent {

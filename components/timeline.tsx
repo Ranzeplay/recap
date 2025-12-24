@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 import localeData from "dayjs/plugin/localeData";
+import Link from "next/link";
 import type { TimelineMeta } from "@/models/timeline";
 
 dayjs.extend(localeData);
@@ -61,22 +62,17 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
               {timeline.eventsByCategory(category).map((event) => (
                 <div
                   key={event.slug}
-                  className="absolute left-0 right-0 pl-8"
+                  className="absolute left-0 right-0 pl-8 hover:z-100 transition-all"
                   style={{ top: `${event.beginDatePercentage * 100}%` }}
                 >
                   {/* Connection dot */}
                   <div className="absolute left-2.5 top-4 w-3.5 h-3.5 rounded-full bg-neutral-400 border-2 border-white shadow-sm" />
 
                   {/* Event card */}
-                  <div className="group bg-white border border-neutral-200 rounded-xl p-4 shadow-sm hover:shadow-md hover:border-neutral-300 transition-all duration-200 cursor-pointer">
-                    <p className="text-xs font-medium text-neutral-400 mb-1">
-                      {dayjs(
-                        `${event.year}-${event.beginMonth}-${event.beginDay}`,
-                      ).format("MMM D")}
-                    </p>
-                    <h3 className="font-semibold text-neutral-800 text-sm leading-snug group-hover:text-neutral-900">
+                  <div className="group bg-white border border-neutral-200 rounded-xl p-4 shadow-sm hover:border-neutral-300 duration-200 hover:shadow-lg transition-all">
+                    <Link href={`/${timeline.year}/${event.slug}#${event.fragment}`} className="font-semibold text-neutral-800 text-sm leading-snug group-hover:text-neutral-900 hover:underline">
                       {event.title}
-                    </h3>
+                    </Link>
                   </div>
                 </div>
               ))}
