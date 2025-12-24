@@ -70,7 +70,10 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
 
                   {/* Event card */}
                   <div className="group bg-white border border-neutral-200 rounded-xl p-4 shadow-sm hover:border-neutral-300 duration-200 hover:shadow-lg transition-all">
-                    <Link href={`/${timeline.year}/${event.slug}#${event.fragment}`} className="font-semibold text-neutral-800 text-sm leading-snug group-hover:text-neutral-900 hover:underline">
+                    <Link
+                      href={`/${timeline.year}/${event.slug}#${event.fragment}`}
+                      className="font-semibold text-neutral-800 text-sm leading-snug group-hover:text-neutral-900 hover:underline"
+                    >
                       {event.title}
                     </Link>
                   </div>
