@@ -4,6 +4,7 @@ import Link from "next/link";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import Timeline from "@/components/timeline";
+import type { Collection } from "@/models/collection";
 import { TimelineMeta } from "@/models/timeline";
 import {
   collectFilesRecursively,
