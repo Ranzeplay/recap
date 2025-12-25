@@ -1,5 +1,3 @@
-import fs from "node:fs";
-import path from "node:path";
 import dayjs from "dayjs";
 import { ArrowUp, Calendar, Menu, PencilRuler } from "lucide-react";
 import NotFound from "@/app/not-found";
@@ -12,7 +10,12 @@ import "./page.css";
 import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import ReturnToTop from "@/components/returnToTop";
 import TimelineOverlay from "@/components/timelineOverlay";
-import { TimelineMeta } from "@/models/timeline";
+import type { TimelineMeta } from "@/models/timeline";
+import {
+  getAllMdxFiles,
+  getCollectionTimeline,
+  type PageProps,
+} from "@/utils/filesystem";
 
 const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
@@ -26,42 +29,8 @@ const notoSerif = Noto_Serif_SC({
   display: "swap",
 });
 
-export interface PageProps {
-  year: string;
-  slug: string[];
-}
-
 export async function generateStaticParams() {
-  const params: PageProps[] = [];
-  const CONTENT_DIR = path.join(process.cwd(), "content");
-
-  function getAllMdxFiles(dir: string, basePath: string[] = []): void {
-    const entries = fs.readdirSync(dir, { withFileTypes: true });
-
-    for (const entry of entries) {
-      if (entry.isDirectory()) {
-        getAllMdxFiles(path.join(dir, entry.name), [...basePath, entry.name]);
-      } else if (entry.name.endsWith(".mdx")) {
-        const fileName = entry.name.replace(".mdx", "");
-        const model = {
-          year: basePath[0],
-          slug:
-            fileName === "index" && basePath.length > 1
-              ? basePath.slice(1)
-              : basePath.length > 0
-                ? [...basePath.slice(1), fileName]
-                : [fileName],
-        };
-
-        if (model.year && model.slug.length > 0) {
-          params.push(model);
-        }
-      }
-    }
-  }
-
-  getAllMdxFiles(CONTENT_DIR);
-  return params;
+  return getAllMdxFiles();
 }
 
 export async function generateMetadata({
@@ -107,21 +76,8 @@ export default async function ArticlePage({
   }
 
   let collectionTimeline: TimelineMeta | null = null;
-  const collectionMetaPath = path.join(
-    process.cwd(),
-    "content",
-    year,
-    "meta.json",
-  );
   try {
-    const metaContent = await fs.promises.readFile(collectionMetaPath, "utf-8");
-    const meta = JSON.parse(metaContent) as {
-      timeline?: TimelineMeta;
-    };
-    if (meta.timeline) {
-      // biome-ignore lint/style/noNonNullAssertion: meta.timeline existence checked
-      collectionTimeline = TimelineMeta.fromJSON(meta.timeline!);
-    }
+    collectionTimeline = await getCollectionTimeline(year);
   } catch (_e) {
     // Ignore errors - collection timeline is optional
   }

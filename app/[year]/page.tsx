@@ -1,13 +1,15 @@
-import fs from "node:fs/promises";
 import path from "node:path";
-import matter from "gray-matter";
 import { Noto_Serif_SC } from "next/font/google";
 import Link from "next/link";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import Timeline from "@/components/timeline";
-import type { Article, Collection, CollectionMeta } from "@/models/collection";
 import { TimelineMeta } from "@/models/timeline";
+import {
+  collectFilesRecursively,
+  getCollectionMeta,
+  getCollectionYears,
+} from "@/utils/filesystem";
 
 const notoSerif = Noto_Serif_SC({
   weight: ["400", "700"],
@@ -20,42 +22,8 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const params: PageProps[] = [];
-  const CONTENT_DIR = path.join(process.cwd(), "content");
-
-  const entries = await fs.readdir(CONTENT_DIR, { withFileTypes: true });
-
-  for (const entry of entries) {
-    params.push({ year: entry.name });
-  }
-
-  return params;
-}
-
-async function collectFilesRecursively(
-  dirPath: string,
-): Promise<(Collection | Article)[]> {
-  const entries: (Collection | Article)[] = [];
-  const items = await fs.readdir(dirPath, { withFileTypes: true });
-
-  for (const item of items) {
-    const fullPath = path.join(dirPath, item.name);
-
-    if (item.isDirectory()) {
-      const subEntries = await collectFilesRecursively(fullPath);
-      entries.push(...subEntries);
-    } else if (item.name.endsWith(".md") || item.name.endsWith(".mdx")) {
-      const content = await fs.readFile(fullPath, "utf-8");
-      const { data } = matter(content);
-
-      entries.push({
-        slug: item.name.replace(".mdx", "").replace(".md", ""),
-        title: data.title || item.name,
-      });
-    }
-  }
-
-  return entries;
+  const years = await getCollectionYears();
+  return years.map((year) => ({ year }));
 }
 
 export default async function Page({ params }: { params: Promise<PageProps> }) {
@@ -64,24 +32,11 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
 
   const entries = await collectFilesRecursively(CONTENT_DIR);
 
-  const collectionMetaPath = path.join(CONTENT_DIR, "meta.json");
-  let collectionTitle = year;
-
-  let collectionTimeline: TimelineMeta | null = null;
-
-  try {
-    const metaContent = await fs.readFile(collectionMetaPath, "utf-8");
-    const meta = JSON.parse(metaContent) as CollectionMeta;
-    if (meta.title) {
-      collectionTitle = meta.title;
-    }
-
-    if (meta.timeline) {
-      collectionTimeline = TimelineMeta.fromJSON(meta.timeline);
-    }
-  } catch {
-    // If meta.json doesn't exist or is invalid, we just use the directory name
-  }
+  const meta = await getCollectionMeta(year);
+  const collectionTitle = meta?.title || year;
+  const collectionTimeline = meta?.timeline
+    ? TimelineMeta.fromJSON(meta.timeline)
+    : null;
 
   return (
     <>

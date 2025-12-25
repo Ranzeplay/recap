@@ -59,9 +59,9 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
               <div className="absolute left-4 top-0 -bottom-20 w-0.5 bg-linear-to-b from-neutral-300 to-neutral-50" />
 
               {/* Events */}
-              {timeline.eventsByCategory(category).map((event) => (
+              {timeline.eventsByCategory(category).map((event, i) => (
                 <div
-                  key={event.slug}
+                  key={i.toString()}
                   className="absolute left-0 right-0 pl-8 hover:z-100 transition-all"
                   style={{ top: `${event.beginDatePercentage * 100}%` }}
                 >
