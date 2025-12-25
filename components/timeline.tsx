@@ -1,9 +1,43 @@
 import dayjs from "dayjs";
 import localeData from "dayjs/plugin/localeData";
 import Link from "next/link";
-import type { TimelineMeta } from "@/models/timeline";
+import type { TimelineMeta, TimelineEvent } from "@/models/timeline";
 
 dayjs.extend(localeData);
+
+function overlaps(a: TimelineEvent, b: TimelineEvent): boolean {
+  const aEnd = a.endDatePercentage ?? a.beginDatePercentage;
+  const bEnd = b.endDatePercentage ?? b.beginDatePercentage;
+  const actualOverlap = a.beginDatePercentage < bEnd && b.beginDatePercentage < aEnd;
+  const gap = Math.max(0, b.beginDatePercentage - aEnd, a.beginDatePercentage - bEnd);
+  return actualOverlap || gap < 10 / 365;
+}
+
+function assignColumns(events: TimelineEvent[]): number[] {
+  const sorted = [...events].sort((a, b) => a.beginDatePercentage - b.beginDatePercentage);
+  const columns: TimelineEvent[][] = [];
+  const colIndices: number[] = new Array(events.length);
+
+  for (const event of sorted) {
+    let assigned = false;
+    for (let i = 0; i < columns.length; i++) {
+      const col = columns[i];
+      const last = col[col.length - 1];
+      if (!last || !overlaps(last, event)) {
+        col.push(event);
+        colIndices[events.indexOf(event)] = i;
+        assigned = true;
+        break;
+      }
+    }
+    if (!assigned) {
+      columns.push([event]);
+      colIndices[events.indexOf(event)] = columns.length - 1;
+    }
+  }
+
+  return colIndices;
+}
 
 export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
   const categories = Array.from(timeline.categories);
@@ -11,7 +45,7 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
   return (
     <div className="relative w-full min-h-screen mb-18">
       {/* Category headers - fixed at top */}
-      <div className="sticky top-14 z-20 bg-white/70 backdrop-blur-sm py-4">
+      <div className="sticky top-14 z-100 bg-white/70 backdrop-blur-sm py-4">
         <div className="flex justify-center gap-6">
           {categories.map((category) => (
             <div key={category} className="flex-1 max-w-xs">
@@ -53,34 +87,45 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
 
         {/* Category columns */}
         <div className="relative h-full flex justify-center gap-6">
-          {categories.map((category) => (
-            <div key={category} className="flex-1 max-w-xs relative">
-              {/* Vertical line */}
-              <div className="absolute left-4 top-0 -bottom-20 w-0.5 bg-linear-to-b from-neutral-300 to-neutral-50" />
+          {categories.map((category) => {
+            const events = timeline.eventsByCategory(category);
+            const colIndices = assignColumns(events);
+            const maxCols = colIndices.length > 0 ? Math.max(...colIndices) + 1 : 1;
 
-              {/* Events */}
-              {timeline.eventsByCategory(category).map((event, i) => (
-                <div
-                  key={i.toString()}
-                  className="absolute left-0 right-0 pl-8 hover:z-100 transition-all"
-                  style={{ top: `${event.beginDatePercentage * 100}%` }}
-                >
-                  {/* Connection dot */}
-                  <div className="absolute left-2.5 top-4 w-3.5 h-3.5 rounded-full bg-neutral-400 border-2 border-white shadow-sm" />
-
-                  {/* Event card */}
-                  <div className="group bg-white border border-neutral-200 rounded-xl p-4 shadow-sm hover:border-neutral-300 duration-200 hover:shadow-lg transition-all">
-                    <Link
-                      href={`/${timeline.year}/${event.slug}#${event.fragment}`}
-                      className="text-neutral-800 text-sm leading-snug group-hover:text-neutral-900 hover:underline"
+            return (
+              <div key={category} className="flex-1 max-w-xs relative">
+                {/* Events */}
+                {events.map((event, i) => {
+                  const colIndex = colIndices[i];
+                  return (
+                    <div
+                      key={i.toString()}
+                      className="absolute hover:z-40 transition-all"
+                      style={{ 
+                        left: `${(colIndex / maxCols) * 100}%`,
+                        width: `${100 / maxCols}%`,
+                        top: `${event.beginDatePercentage * 100}%`,
+                        height: event.endDatePercentage ? `${(event.endDatePercentage - event.beginDatePercentage) * 100}%` : 'auto'
+                      }}
                     >
-                      {event.title}
-                    </Link>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ))}
+                      {/* Event card */}
+                      <div 
+                        className="group bg-white border border-neutral-200 rounded-xl p-4 shadow-sm hover:border-neutral-300 duration-200 hover:shadow-lg transition-all min-h-16 left-1/2 ml-2"
+                        style={{ height: event.endDatePercentage ? '100%' : 'auto' }}
+                      >
+                        <Link
+                          href={`/${timeline.year}/${event.slug}#${event.fragment}`}
+                          className={`text-neutral-800 text-sm leading-snug group-hover:text-neutral-900 hover:underline ${event.endDatePercentage ? 'sticky top-36' : ''}`}
+                        >
+                          {event.title}
+                        </Link>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
         </div>
       </div>
     </div>
