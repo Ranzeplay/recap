@@ -92,7 +92,7 @@ export const Navbar = () => {
 
   return (
     <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70">
-      <div className="h-14 w-full backdrop-blur-md bg-neutral-50/30">
+      <div className="h-14 w-full backdrop-blur-md bg-neutral-100/60">
         <div className="flex flex-row items-center justify-between mx-auto w-full h-full px-4 md:px-6">
           <div className="flex grow items-center md:gap-x-5 w-full translate-y-0.5 text-sm">
             <Link

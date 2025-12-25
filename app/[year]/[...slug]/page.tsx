@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import dayjs from "dayjs";
-import { ArrowUp, Calendar, PencilRuler } from "lucide-react";
+import { ArrowUp, Calendar, Menu, PencilRuler } from "lucide-react";
 import NotFound from "@/app/not-found";
 import ArticleMetadata from "@/components/articleMetadata";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
@@ -11,6 +11,8 @@ import type FrontMatter from "@/models/frontMatter";
 import "./page.css";
 import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import ReturnToTop from "@/components/returnToTop";
+import TimelineOverlay from "@/components/timelineOverlay";
+import { TimelineMeta } from "@/models/timeline";
 
 const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
@@ -85,7 +87,7 @@ export default async function ArticlePage({
     return <NotFound />;
   }
 
-  const path = `${year}/${slug.join("/")}`;
+  const docPath = `${year}/${slug.join("/")}`;
 
   // Direct static import - Next.js will handle this at build time
   // biome-ignore lint/suspicious/noExplicitAny: dynamic import result
@@ -95,13 +97,33 @@ export default async function ArticlePage({
     // biome-ignore lint/style/noNonNullAssertion: frontmatter can be null
     frontmatter: FrontMatter = null!;
   try {
-    const module = await import(`@/content/${path}.mdx`);
+    const module = await import(`@/content/${docPath}.mdx`);
     Content = module.default;
     toc = module.tableOfContents || [];
     frontmatter = module.frontmatter || null;
   } catch (e) {
     console.log(e);
     return <NotFound />;
+  }
+
+  let collectionTimeline: TimelineMeta | null = null;
+  const collectionMetaPath = path.join(
+    process.cwd(),
+    "content",
+    year,
+    "meta.json",
+  );
+  try {
+    const metaContent = await fs.promises.readFile(collectionMetaPath, "utf-8");
+    const meta = JSON.parse(metaContent) as {
+      timeline?: TimelineMeta;
+    };
+    if (meta.timeline) {
+      // biome-ignore lint/style/noNonNullAssertion: meta.timeline existence checked
+      collectionTimeline = TimelineMeta.fromJSON(meta.timeline!);
+    }
+  } catch (_e) {
+    // Ignore errors - collection timeline is optional
   }
 
   return (
@@ -162,17 +184,28 @@ export default async function ArticlePage({
 
             <ArticleMetadata props={frontmatter} />
           </div>
-          <aside className="sticky top-30 h-fit w-64 shrink-0 max-lg:hidden">
-            <TableOfContents toc={toc ?? []} />
+          <aside className="sticky top-30 h-fit w-64 shrink-0 max-lg:hidden flex flex-col gap-y-8">
+            <TableOfContents
+              toc={toc ?? []}
+              collectionTimelineJson={JSON.stringify(collectionTimeline)}
+            />
           </aside>
         </div>
       </div>
-      <ReturnToTop
-        thresholdPercentage={15}
-        className="fixed bottom-8 right-8 shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 transition-colors cursor-pointer md:hidden"
-      >
-        <ArrowUp size={16} />
-      </ReturnToTop>
+      <div className="fixed bottom-8 right-8 md:hidden inline-flex flex-col gap-y-2 z-50">
+        <ReturnToTop
+          thresholdPercentage={15}
+          className="shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 transition-colors cursor-pointer"
+        >
+          <ArrowUp size={16} />
+        </ReturnToTop>
+        <TimelineOverlay
+          timelineEnc={JSON.stringify(collectionTimeline)}
+          className="shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 transition-colors cursor-pointer"
+        >
+          <Menu size={16} />
+        </TimelineOverlay>
+      </div>
     </>
   );
 }

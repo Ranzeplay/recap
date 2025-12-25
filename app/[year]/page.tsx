@@ -6,9 +6,8 @@ import Link from "next/link";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import Timeline from "@/components/timeline";
-import TimelineOverlay from "@/components/timelineOverlay";
 import type { Article, Collection, CollectionMeta } from "@/models/collection";
-import { TimelineEvent, TimelineMeta } from "@/models/timeline";
+import { TimelineMeta } from "@/models/timeline";
 
 const notoSerif = Noto_Serif_SC({
   weight: ["400", "700"],
@@ -122,7 +121,6 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
             <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
               Timeline
             </h2>
-            <TimelineOverlay timelineEnc={JSON.stringify(collectionTimeline)} />
             <Timeline timeline={collectionTimeline} />
           </div>
         )}

@@ -9,14 +9,24 @@ import {
 } from "@headlessui/react";
 import dayjs from "dayjs";
 import localeData from "dayjs/plugin/localeData";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { TimelineMeta } from "@/models/timeline";
 
 dayjs.extend(localeData);
 
-function Scrubber({ timeline }: { timeline: TimelineMeta }) {
+function Scrubber({
+  timeline,
+  visible,
+  setVisible,
+  closeDialog,
+}: {
+  timeline: TimelineMeta;
+  visible: boolean;
+  setVisible: (v: boolean) => void;
+  closeDialog: () => void;
+}) {
   const [markerX, setMarkerX] = useState<number | null>(null);
-  const [visible, setVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   const eventsPerMonth = Array.from({ length: 12 }, (_, i) => {
@@ -38,7 +48,7 @@ function Scrubber({ timeline }: { timeline: TimelineMeta }) {
       const start = (i / 12) * 100;
       const end = ((i + 1) / 12) * 100;
       const intensity = maxEvents > 0 ? count / maxEvents : 0;
-      const opacity = 0.2 + intensity * 0.6; // from 0.2 to 0.8
+      const opacity = 0.05 + intensity * 0.3; // from 0.05 to 0.35
       const color = `rgba(0,0,0,${opacity})`;
       return `${color} ${start}% ${end}%`;
     })
@@ -80,6 +90,17 @@ function Scrubber({ timeline }: { timeline: TimelineMeta }) {
       style={{
         backgroundColor: "#e5e5e5",
         backgroundImage: `linear-gradient(to right, ${backgroundStops})`,
+      }}
+      onClick={(e) => {
+        e.stopPropagation();
+        if (visible) {
+          setVisible(false);
+        } else {
+          updateFromClientX(e.clientX, e.currentTarget as HTMLElement);
+        }
+      }}
+      onPointerEnter={(e) => {
+        updateFromClientX(e.clientX, e.currentTarget as HTMLElement);
       }}
       onPointerMove={(e) => {
         updateFromClientX(e.clientX, e.currentTarget as HTMLElement);
@@ -124,21 +145,22 @@ function Scrubber({ timeline }: { timeline: TimelineMeta }) {
       />
       {visible && markerX != null && eventsInMonth.length > 0 && (
         <div
-          className="absolute top-6 bg-white border border-neutral-300 rounded shadow-lg p-3 z-100 max-h-40 overflow-y-auto min-w-50"
+          className="absolute top-6 bg-white border border-neutral-300 rounded shadow-lg p-3 z-100 max-h-40 overflow-y-auto min-w-50 flex flex-col gap-y-1"
           style={{
             left: `${markerX}px`,
             transform: "translateX(-50%)",
           }}
         >
-          <p className="mb-2">{dayjs.months()[selectedMonth - 1]}</p>
-          {eventsInMonth.map((event) => (
-            <a
-              key={event.slug}
-              href={`/${timeline.year}/${event.slug}`}
+          <p className="mb-1">{dayjs.months()[selectedMonth - 1]}</p>
+          {eventsInMonth.map((event, i) => (
+            <Link
+              key={i.toString()}
+              href={`/${timeline.year}/${event.slug}#${event.fragment}`}
               className="block text-sm text-neutral-600 hover:text-neutral-800 transition-all hover:underline"
+              onClick={closeDialog}
             >
               {event.title}
-            </a>
+            </Link>
           ))}
         </div>
       )}
@@ -148,30 +170,45 @@ function Scrubber({ timeline }: { timeline: TimelineMeta }) {
 
 export default function TimelineOverlay({
   timelineEnc,
+  children,
+  className,
 }: {
   timelineEnc: string;
+  className?: string;
+  children?: React.ReactNode;
 }) {
   const timeline = TimelineMeta.fromJSON(JSON.parse(timelineEnc));
 
   const [isOpen, setIsOpen] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Open dialog</Button>
+      <Button onClick={() => setIsOpen(true)} className={className}>
+        {children || <span className="underline">View Timeline</span>}
+      </Button>
       <Dialog
         open={isOpen}
         onClose={() => setIsOpen(false)}
         className="relative z-9999"
       >
         <div className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-white/50 backdrop-blur-sm">
-          <DialogPanel className="space-y-8 bg-white p-6 rounded-xl border border-neutral-200 shadow-lg">
+          <DialogPanel
+            className="space-y-8 bg-white p-6 rounded-xl border border-neutral-200 shadow-lg"
+            onClick={() => setVisible(false)}
+          >
             <div className="flex flex-col gap-y-2">
               <DialogTitle className="font-bold">Time Travel</DialogTitle>
               <Description className="text-neutral-500">
                 Time shift to explore different events.
               </Description>
             </div>
-            <Scrubber timeline={timeline} />
+            <Scrubber
+              timeline={timeline}
+              visible={visible}
+              setVisible={setVisible}
+              closeDialog={() => setIsOpen(false)}
+            />
             <div className="flex flex-row-reverse gap-4">
               <Button
                 className="px-4 py-2 bg-neutral-50 rounded cursor-pointer hover:bg-neutral-100 shadow transition-all"

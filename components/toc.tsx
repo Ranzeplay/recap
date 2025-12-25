@@ -1,10 +1,11 @@
 "use client";
 
 import type { Toc } from "@stefanprobst/rehype-extract-toc";
-import { ArrowUp, Loader } from "lucide-react";
+import { ArrowUp, Loader, Menu } from "lucide-react";
 import { Noto_Sans_SC } from "next/font/google";
 import { useEffect, useState } from "react";
 import ReturnToTop from "./returnToTop";
+import TimelineOverlay from "./timelineOverlay";
 
 const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
@@ -12,7 +13,13 @@ const notoSans = Noto_Sans_SC({
   display: "swap",
 });
 
-export const TableOfContents = ({ toc }: { toc: Toc }) => {
+export const TableOfContents = ({
+  toc,
+  collectionTimelineJson,
+}: {
+  toc: Toc;
+  collectionTimelineJson: string;
+}) => {
   const [activeId, setActiveId] = useState<string>("");
   const [progress, setProgress] = useState<number>(0);
 
@@ -67,6 +74,14 @@ export const TableOfContents = ({ toc }: { toc: Toc }) => {
           <Loader size={16} />
           <span>{Math.round(progress)}% read</span>
         </div>
+
+        <TimelineOverlay
+          timelineEnc={collectionTimelineJson}
+          className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
+        >
+          <Menu size={16} />
+          <span className="text-sm">Timeline</span>
+        </TimelineOverlay>
 
         <ReturnToTop
           thresholdPercentage={15}

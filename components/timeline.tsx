@@ -9,7 +9,7 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
   const categories = Array.from(timeline.categories);
 
   return (
-    <div className="relative w-full min-h-screen">
+    <div className="relative w-full min-h-screen mb-18">
       {/* Category headers - fixed at top */}
       <div className="sticky top-14 z-20 bg-white/70 backdrop-blur-sm py-4">
         <div className="flex justify-center gap-6">
@@ -56,7 +56,7 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
           {categories.map((category) => (
             <div key={category} className="flex-1 max-w-xs relative">
               {/* Vertical line */}
-              <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-linear-to-b from-neutral-300 to-transparent" />
+              <div className="absolute left-4 top-0 -bottom-20 w-0.5 bg-linear-to-b from-neutral-300 to-neutral-50" />
 
               {/* Events */}
               {timeline.eventsByCategory(category).map((event) => (
@@ -72,7 +72,7 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
                   <div className="group bg-white border border-neutral-200 rounded-xl p-4 shadow-sm hover:border-neutral-300 duration-200 hover:shadow-lg transition-all">
                     <Link
                       href={`/${timeline.year}/${event.slug}#${event.fragment}`}
-                      className="font-semibold text-neutral-800 text-sm leading-snug group-hover:text-neutral-900 hover:underline"
+                      className="text-neutral-800 text-sm leading-snug group-hover:text-neutral-900 hover:underline"
                     >
                       {event.title}
                     </Link>
