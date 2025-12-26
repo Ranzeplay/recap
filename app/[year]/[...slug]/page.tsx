@@ -39,9 +39,19 @@ export async function generateMetadata({
   params: Promise<PageProps>;
 }) {
   const { year, slug } = await params;
-  return {
-    title: `Page for ${year} - ${slug.join("/")}`,
-  };
+  const docPath = `${year}/${slug.join("/")}`;
+
+  try {
+    const module = await import(`@/content/${docPath}.mdx`);
+    const frontmatter = module.frontmatter as FrontMatter;
+    return {
+      title: `${frontmatter.title} - ${year} - Ranzeplay's Recap`,
+    };
+  } catch {
+    return {
+      title: `${slug.join("/")} - ${year} - Ranzeplay's Recap`,
+    };
+  }
 }
 
 export default async function ArticlePage({
