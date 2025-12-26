@@ -2,10 +2,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { type NextRequest, NextResponse } from "next/server";
 import {
-  isValidAssetPath,
-  resolveAssetPath,
   getDefaultConfig,
   getYearAssets,
+  isValidAssetPath,
+  resolveAssetPath,
 } from "@/utils/assetMapper";
 import { getAllMdxFiles } from "@/utils/filesystem";
 
@@ -83,10 +83,7 @@ export async function GET(
 
   // Validate the asset path to prevent directory traversal attacks
   if (!isValidAssetPath(year, assetFilename)) {
-    return NextResponse.json(
-      { error: "Invalid asset path" },
-      { status: 400 },
-    );
+    return NextResponse.json({ error: "Invalid asset path" }, { status: 400 });
   }
 
   // Resolve the actual file path
@@ -99,10 +96,7 @@ export async function GET(
   const normalizedAssetsDir = path.normalize(assetsDir);
 
   if (!normalizedFilePath.startsWith(normalizedAssetsDir)) {
-    return NextResponse.json(
-      { error: "Access denied" },
-      { status: 403 },
-    );
+    return NextResponse.json({ error: "Access denied" }, { status: 403 });
   }
 
   try {
@@ -110,10 +104,7 @@ export async function GET(
     const stats = await fs.promises.stat(filePath);
 
     if (!stats.isFile()) {
-      return NextResponse.json(
-        { error: "Not a file" },
-        { status: 400 },
-      );
+      return NextResponse.json({ error: "Not a file" }, { status: 400 });
     }
 
     // Read the file
@@ -133,14 +124,8 @@ export async function GET(
       },
     });
   } catch (error) {
-    if (
-      error instanceof Error &&
-      error.message.includes("ENOENT")
-    ) {
-      return NextResponse.json(
-        { error: "Asset not found" },
-        { status: 404 },
-      );
+    if (error instanceof Error && error.message.includes("ENOENT")) {
+      return NextResponse.json({ error: "Asset not found" }, { status: 404 });
     }
 
     console.error("Asset serving error:", error);

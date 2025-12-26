@@ -6,7 +6,7 @@ import path from "node:path";
  *
  * Maps content/[year]/assets/* to route /[year]/assets/(slug)/assets*
  * All articles in the same year share the same asset directory.
- * 
+ *
  * Supports both:
  * 1. Absolute URLs: /[year]/assets/[slug]/assets/[filename]
  * 2. Relative URLs: ./assets/[filename] (for MDX files)
