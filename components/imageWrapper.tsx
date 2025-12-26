@@ -3,8 +3,15 @@
 
 "use client";
 
+import { Noto_Sans_SC } from "next/font/google";
 import type React from "react";
 import { useRef, useState } from "react";
+
+const notoSans = Noto_Sans_SC({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
 
 type ImageWrapperProps = {
   src?: string;
@@ -46,13 +53,22 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
 
   return (
     <>
-      <img
-        src={src}
-        alt={alt}
-        className={`cursor-pointer object-contain w-full ${className ?? ""}`}
-        style={style}
-        onClick={handleImageClick}
-      />
+      <span className="not-prose flex flex-col items-center self-center w-full gap-y-2 my-6">
+        <img
+          src={src}
+          alt={alt}
+          className={`cursor-pointer object-contain hover:shadow-md ${className ?? ""}`}
+          style={style}
+          onClick={handleImageClick}
+        />
+        {alt && (
+          <span
+            className={`text-sm text-neutral-400 font-sans text-center max-w-md ${notoSans.className}`}
+          >
+            {alt}
+          </span>
+        )}
+      </span>
       {isFullscreen && (
         <button
           type="button"
