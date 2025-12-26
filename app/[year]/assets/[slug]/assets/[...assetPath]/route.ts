@@ -65,7 +65,7 @@ export async function generateStaticParams() {
  */
 
 export async function GET(
-  request: NextRequest,
+  _request: NextRequest,
   {
     params,
   }: {
