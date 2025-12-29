@@ -14,4 +14,5 @@ export interface Article {
 export interface CollectionMeta {
   title?: string;
   timeline?: TimelineMeta;
+  remark?: string;
 }

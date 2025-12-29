@@ -1,5 +1,7 @@
+/** biome-ignore-all lint/security/noDangerouslySetInnerHtml: support multi-line remark */
 import path from "node:path";
-import { Noto_Serif_SC } from "next/font/google";
+import { PencilRuler } from "lucide-react";
+import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import Link from "next/link";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
@@ -13,6 +15,12 @@ import {
 } from "@/utils/filesystem";
 
 const notoSerif = Noto_Serif_SC({
+  weight: ["400", "700"],
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
@@ -62,36 +70,55 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
             {collectionTitle}
           </h1>
 
-          <div className="h-1 w-full bg-neutral-300"></div>
+          {meta?.remark ? (
+            <div
+              className={`border border-gray-300 rounded-md p-4 bg-gray-50 flex flex-row gap-x-2 ${notoSans.className}`}
+            >
+              <PencilRuler />
+              <div className="flex flex-col gap-y-2">
+                <h4 className="text-neutral-800">Remark</h4>
+                <p
+                  className="text-neutral-500"
+                  dangerouslySetInnerHTML={{
+                    __html: meta.remark.replace(/\n/g, "<br />"),
+                  }}
+                ></p>
+              </div>
+            </div>
+          ) : (
+            <div className="h-1 w-full bg-neutral-300"></div>
+          )}
 
-          <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
-            Articles
-          </h2>
-          <ul className="ml-2 gap-y-2 flex flex-col">
-            {entries.map((entry) => (
-              <li key={entry.slug}>
-                <Link
-                  href={`/${year}/${entry.slug}`}
-                  className="hover:underline hover:text-black text-neutral-700 w-fit"
-                >
-                  {entry.title}
-                </Link>
-                {"entries" in entry && entry.entries.length > 0 && (
-                  <CollectionList
-                    collections={[entry as Collection]}
-                    isTopLevel={false}
-                  />
-                )}
-              </li>
-            ))}
-          </ul>
+          <div className="flex flex-col gap-y-8">
+            <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
+              Articles
+            </h2>
+            <ul className="ml-2 gap-y-2 flex flex-col">
+              {entries.map((entry) => (
+                <li key={entry.slug}>
+                  <Link
+                    href={`/${year}/${entry.slug}`}
+                    className="hover:underline hover:text-black text-neutral-700 w-fit"
+                  >
+                    {entry.title}
+                  </Link>
+                  {"entries" in entry && entry.entries.length > 0 && (
+                    <CollectionList
+                      collections={[entry as Collection]}
+                      isTopLevel={false}
+                    />
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         {(collectionTimeline?.events?.length || 0) > 0 && (
           <div className="flex flex-col gap-y-24">
             <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
               Timeline
             </h2>
-            <Timeline timeline={collectionTimeline ?? {} as TimelineMeta} />
+            <Timeline timeline={collectionTimeline ?? ({} as TimelineMeta)} />
           </div>
         )}
       </div>
