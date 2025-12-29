@@ -154,6 +154,7 @@ export default async function ArticlePage({
             <TableOfContents
               toc={toc ?? []}
               collectionTimelineJson={JSON.stringify(collectionTimeline)}
+              showTimelineControl={!!collectionTimeline && collectionTimeline.events.length > 0}
             />
           </aside>
         </div>

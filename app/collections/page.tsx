@@ -9,6 +9,12 @@ const notoSerif = Noto_Serif_SC({
   display: "swap",
 });
 
+export async function generateMetadata() {
+  return {
+    title: `Collections - Ranzeplay's Recap`,
+  };
+}
+
 export default async function Page() {
   const collections = await getCollections();
 

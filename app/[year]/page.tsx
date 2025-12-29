@@ -27,6 +27,20 @@ export async function generateStaticParams() {
   return years.map((year) => ({ year }));
 }
 
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<PageProps>;
+}) {
+  const { year } = await params;
+  const meta = await getCollectionMeta(year);
+  const collectionTitle = meta?.title || year;
+
+  return {
+    title: `${collectionTitle} - Ranzeplay's Recap`,
+  };
+}
+
 export default async function Page({ params }: { params: Promise<PageProps> }) {
   const { year } = await params;
   const CONTENT_DIR = path.join(process.cwd(), "content", year);
@@ -72,12 +86,12 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
             ))}
           </ul>
         </div>
-        {collectionTimeline && (
+        {(collectionTimeline?.events?.length || 0) > 0 && (
           <div className="flex flex-col gap-y-24">
             <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
               Timeline
             </h2>
-            <Timeline timeline={collectionTimeline} />
+            <Timeline timeline={collectionTimeline ?? {} as TimelineMeta} />
           </div>
         )}
       </div>

@@ -16,9 +16,11 @@ const notoSans = Noto_Sans_SC({
 export const TableOfContents = ({
   toc,
   collectionTimelineJson,
+  showTimelineControl
 }: {
   toc: Toc;
   collectionTimelineJson: string;
+  showTimelineControl?: boolean;
 }) => {
   const [activeId, setActiveId] = useState<string>("");
   const [progress, setProgress] = useState<number>(0);
@@ -75,13 +77,15 @@ export const TableOfContents = ({
           <span>{Math.round(progress)}% read</span>
         </div>
 
-        <TimelineOverlay
-          timelineEnc={collectionTimelineJson}
-          className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
-        >
-          <Menu size={16} />
-          <span className="text-sm">Timeline</span>
-        </TimelineOverlay>
+        {showTimelineControl && (
+          <TimelineOverlay
+            timelineEnc={collectionTimelineJson}
+            className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
+          >
+            <Menu size={16} />
+            <span className="text-sm">Timeline</span>
+          </TimelineOverlay>
+        )}
 
         <ReturnToTop
           thresholdPercentage={15}
