@@ -1,21 +1,23 @@
 import dayjs from "dayjs";
 import { ArrowUp, Calendar, Menu, PencilRuler } from "lucide-react";
+import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
+import type { ComponentType } from "react";
 import NotFound from "@/app/not-found";
 import ArticleMetadata from "@/components/articleMetadata";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
-import TableOfContents from "@/components/toc";
-import type FrontMatter from "@/models/frontMatter";
-
-import "./page.css";
-import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import ReturnToTop from "@/components/returnToTop";
+import TableOfContents from "@/components/toc";
 import TimelineOverlay from "@/components/timelineOverlay";
+import type FrontMatter from "@/models/frontMatter";
 import type { TimelineMeta } from "@/models/timeline";
+import { dayjsLocaleMap, locales, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/getDictionary";
 import {
   getAllMdxFiles,
   getCollectionTimeline,
   type PageProps,
 } from "@/utils/filesystem";
+import "dayjs/locale/zh-cn";
 
 const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
@@ -29,27 +31,39 @@ const notoSerif = Noto_Serif_SC({
   display: "swap",
 });
 
+interface ArticlePageParams extends PageProps {
+  locale: Locale;
+}
+
 export async function generateStaticParams() {
-  return getAllMdxFiles();
+  const mdxFiles = getAllMdxFiles();
+  return locales.flatMap((locale) =>
+    mdxFiles.map((file) => ({
+      locale,
+      year: file.year,
+      slug: file.slug,
+    })),
+  );
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<PageProps>;
+  params: Promise<ArticlePageParams>;
 }) {
-  const { year, slug } = await params;
+  const { year, slug, locale } = await params;
   const docPath = `${year}/${slug.join("/")}`;
+  const dictionary = await getDictionary(locale);
 
   try {
     const module = await import(`@/content/${docPath}.mdx`);
     const frontmatter = module.frontmatter as FrontMatter;
     return {
-      title: `${frontmatter.title} - ${year} - Ranzeplay's Recap`,
+      title: `${frontmatter.title} - ${year} - ${dictionary.common.brandFull}`,
     };
   } catch {
     return {
-      title: `${slug.join("/")} - ${year} - Ranzeplay's Recap`,
+      title: `${slug.join("/")} - ${year} - ${dictionary.common.brandFull}`,
     };
   }
 }
@@ -57,24 +71,21 @@ export async function generateMetadata({
 export default async function ArticlePage({
   params,
 }: {
-  params: Promise<PageProps>;
+  params: Promise<ArticlePageParams>;
 }) {
-  const { year, slug } = await params;
+  const { year, slug, locale } = await params;
 
-  // Filter out non-content paths (e.g., .well-known, favicon.ico, etc.)
   if (year.startsWith(".") || year.includes(".")) {
     return <NotFound />;
   }
 
+  const dictionary = await getDictionary(locale);
+  const dayjsLocale = dayjsLocaleMap[locale];
   const docPath = `${year}/${slug.join("/")}`;
 
-  // Direct static import - Next.js will handle this at build time
-  // biome-ignore lint/suspicious/noExplicitAny: dynamic import result
-  let Content: any,
-    // biome-ignore lint/suspicious/noExplicitAny: dynamic import result
-    toc: any = [],
-    // biome-ignore lint/style/noNonNullAssertion: frontmatter can be null
-    frontmatter: FrontMatter = null!;
+  let Content: ComponentType | null = null;
+  let toc: any = [];
+  let frontmatter: FrontMatter | null = null;
   try {
     const module = await import(`@/content/${docPath}.mdx`);
     Content = module.default;
@@ -92,6 +103,17 @@ export default async function ArticlePage({
     // Ignore errors - collection timeline is optional
   }
 
+  const formattedCreatedAt = frontmatter?.createdAt
+    ? dayjs(frontmatter.createdAt)
+        .locale(dayjsLocale)
+        .format(dictionary.articlePage.createdAtFormat)
+    : null;
+  const formattedUpdatedAt = frontmatter?.updatedAt
+    ? dayjs(frontmatter.updatedAt)
+        .locale(dayjsLocale)
+        .format(dictionary.articlePage.updatedAtFormat)
+    : null;
+
   return (
     <>
       <NavbarTitleSetter title={frontmatter?.title || ""} />
@@ -106,12 +128,12 @@ export default async function ArticlePage({
                   {frontmatter.title}
                 </h1>
 
-                {frontmatter.createdAt && (
+                {formattedCreatedAt && (
                   <div
                     className={`flex flex-row gap-x-2 text-neutral-500 items-center ${notoSans.className}`}
                   >
                     <Calendar size={20} />
-                    <p>{dayjs(frontmatter.createdAt).format("MMMM D, YYYY")}</p>
+                    <p>{formattedCreatedAt}</p>
                   </div>
                 )}
 
@@ -121,7 +143,9 @@ export default async function ArticlePage({
                   >
                     <PencilRuler className="translate-y-1" />
                     <div className="flex flex-col gap-y-2">
-                      <h4 className="text-neutral-800">Description</h4>
+                      <h4 className="text-neutral-800">
+                        {dictionary.articlePage.descriptionLabel}
+                      </h4>
                       <p className="text-neutral-500">
                         {frontmatter.description}
                       </p>
@@ -136,25 +160,35 @@ export default async function ArticlePage({
             <article
               className={`prose prose-neutral max-w-none ${notoSerif.className}`}
             >
-              <Content />
+              {Content && <Content />}
             </article>
 
-            {frontmatter?.updatedAt && (
+            {formattedUpdatedAt && (
               <div
                 className={`mt-16 border-t pt-4 text-neutral-500 ${notoSans.className}`}
               >
-                Last updated at{" "}
-                {dayjs(frontmatter.updatedAt).format("MMMM D, YYYY HH:mm")}
+                {dictionary.articlePage.lastUpdatedPrefix}{" "}
+                {formattedUpdatedAt}
               </div>
             )}
 
-            <ArticleMetadata props={frontmatter} />
+            {frontmatter && (
+              <ArticleMetadata
+                props={frontmatter}
+                labels={dictionary.articleMetadata}
+              />
+            )}
           </div>
           <aside className="sticky top-30 h-fit w-64 shrink-0 max-lg:hidden flex flex-col gap-y-8">
             <TableOfContents
               toc={toc ?? []}
               collectionTimelineJson={JSON.stringify(collectionTimeline)}
-              showTimelineControl={!!collectionTimeline && collectionTimeline.events.length > 0}
+              showTimelineControl={
+                !!collectionTimeline && collectionTimeline.events.length > 0
+              }
+              locale={locale}
+              labels={dictionary.toc}
+              timelineOverlayLabels={dictionary.timelineOverlay}
             />
           </aside>
         </div>
@@ -163,15 +197,21 @@ export default async function ArticlePage({
         <ReturnToTop
           thresholdPercentage={15}
           className="shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 transition-colors cursor-pointer"
+          ariaLabel={dictionary.toc.backToTopLabel}
         >
           <ArrowUp size={16} />
         </ReturnToTop>
-        <TimelineOverlay
-          timelineEnc={JSON.stringify(collectionTimeline)}
-          className="shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 transition-colors cursor-pointer"
-        >
-          <Menu size={16} />
-        </TimelineOverlay>
+        {collectionTimeline && collectionTimeline.events.length > 0 && (
+          <TimelineOverlay
+            timelineEnc={JSON.stringify(collectionTimeline)}
+            className="shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 transition-colors cursor-pointer"
+            locale={locale}
+            labels={dictionary.timelineOverlay}
+            ariaLabel={dictionary.timelineOverlay.buttonLabel}
+          >
+            <Menu size={16} />
+          </TimelineOverlay>
+        )}
       </div>
     </>
   );

@@ -6,10 +6,12 @@ export default function ReturnToTop({
   thresholdPercentage = 15,
   children,
   className = "",
+  ariaLabel,
 }: {
   thresholdPercentage?: number;
   children: React.ReactNode;
   className?: string;
+  ariaLabel?: string;
 }) {
   const [isVisible, setIsVisible] = useState(false);
 
@@ -39,7 +41,12 @@ export default function ReturnToTop({
   }
 
   return (
-    <button type="button" onClick={scrollToTop} className={className}>
+    <button
+      type="button"
+      onClick={scrollToTop}
+      className={className}
+      aria-label={ariaLabel}
+    >
       {children}
     </button>
   );

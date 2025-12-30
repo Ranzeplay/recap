@@ -11,7 +11,10 @@ import dayjs from "dayjs";
 import localeData from "dayjs/plugin/localeData";
 import Link from "next/link";
 import { useRef, useState } from "react";
+import { dayjsLocaleMap, type Locale } from "@/lib/i18n/config";
+import { buildLocalePath } from "@/lib/i18n/routing";
 import { TimelineMeta } from "@/models/timeline";
+import "dayjs/locale/zh-cn";
 
 dayjs.extend(localeData);
 
@@ -20,11 +23,15 @@ function Scrubber({
   visible,
   setVisible,
   closeDialog,
+  locale,
+  ariaLabel,
 }: {
   timeline: TimelineMeta;
   visible: boolean;
   setVisible: (v: boolean) => void;
   closeDialog: () => void;
+  locale: Locale;
+  ariaLabel: string;
 }) {
   const [markerX, setMarkerX] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null);
@@ -78,11 +85,11 @@ function Scrubber({
   })();
 
   return (
-    <div
-      ref={ref}
-      className="w-[75vw] h-6 rounded-md relative cursor-crosshair"
-      role="slider"
-      aria-label="Timeline scrubber"
+      <div
+        ref={ref}
+        className="w-[75vw] h-6 rounded-md relative cursor-crosshair"
+        role="slider"
+        aria-label={ariaLabel}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(percent)}
@@ -155,7 +162,7 @@ function Scrubber({
           {eventsInMonth.map((event, i) => (
             <Link
               key={i.toString()}
-              href={`/${timeline.year}/${event.slug}#${event.fragment}`}
+              href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
               className="block text-sm text-neutral-600 hover:text-neutral-800 transition-all hover:underline"
               onClick={closeDialog}
             >
@@ -172,20 +179,37 @@ export default function TimelineOverlay({
   timelineEnc,
   children,
   className,
+  locale,
+  labels,
+  ariaLabel,
 }: {
   timelineEnc: string;
   className?: string;
   children?: React.ReactNode;
+  locale: Locale;
+  labels: {
+    buttonLabel: string;
+    title: string;
+    description: string;
+    close: string;
+    scrubberAriaLabel: string;
+  };
+  ariaLabel?: string;
 }) {
   const timeline = TimelineMeta.fromJSON(JSON.parse(timelineEnc));
 
   const [isOpen, setIsOpen] = useState(false);
   const [visible, setVisible] = useState(false);
+  dayjs.locale(dayjsLocaleMap[locale]);
 
   return (
     <>
-      <Button onClick={() => setIsOpen(true)} className={className}>
-        {children || <span className="underline">View Timeline</span>}
+      <Button
+        onClick={() => setIsOpen(true)}
+        className={className}
+        aria-label={ariaLabel ?? labels.buttonLabel}
+      >
+        {children || <span className="underline">{labels.buttonLabel}</span>}
       </Button>
       <Dialog
         open={isOpen}
@@ -198,9 +222,9 @@ export default function TimelineOverlay({
             onClick={() => setVisible(false)}
           >
             <div className="flex flex-col gap-y-2">
-              <DialogTitle className="font-bold">Time Travel</DialogTitle>
+              <DialogTitle className="font-bold">{labels.title}</DialogTitle>
               <Description className="text-neutral-500">
-                Time shift to explore different events.
+                {labels.description}
               </Description>
             </div>
             <Scrubber
@@ -208,13 +232,15 @@ export default function TimelineOverlay({
               visible={visible}
               setVisible={setVisible}
               closeDialog={() => setIsOpen(false)}
+              locale={locale}
+              ariaLabel={labels.scrubberAriaLabel}
             />
             <div className="flex flex-row-reverse gap-4">
               <Button
                 className="px-4 py-2 bg-neutral-50 rounded cursor-pointer hover:bg-neutral-100 shadow transition-all"
                 onClick={() => setIsOpen(false)}
               >
-                Close
+                {labels.close}
               </Button>
             </div>
           </DialogPanel>

@@ -13,14 +13,26 @@ const notoSans = Noto_Sans_SC({
   display: "swap",
 });
 
-export const ArticleMetadata = ({ props }: { props: FrontMatter }) => {
+export const ArticleMetadata = ({
+  props,
+  labels,
+}: {
+  props: FrontMatter;
+  labels: {
+    heading: string;
+    title: string;
+    description: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+}) => {
   return (
     <div
       className={`mt-8 bg-neutral-100 shadow-md rounded-md border border-neutral-200 ${notoSans.className}`}
     >
       <Disclosure>
         <DisclosureButton className="group w-full px-4 py-4 font-semibold text-left hover:bg-neutral-200 rounded-md transition-colors flex flex-row justify-between items-center">
-          <h5>Metadata</h5>
+          <h5>{labels.heading}</h5>
           <ChevronUp
             size={16}
             className="group-data-open:rotate-180 transition-transform"
@@ -33,25 +45,25 @@ export const ArticleMetadata = ({ props }: { props: FrontMatter }) => {
           <ul className="ml-4 list-inside space-y-2">
             {props.title && (
               <li className="flex flex-row gap-x-1">
-                <p className="font-bold">Title:</p>
+                <p className="font-bold">{labels.title}:</p>
                 <p>{props.title}</p>
               </li>
             )}
             {props.description && (
               <li className="flex flex-row gap-x-1">
-                <p className="font-bold">Description:</p>
+                <p className="font-bold">{labels.description}:</p>
                 <p>{props.description}</p>
               </li>
             )}
             {props.createdAt && (
               <li className="flex flex-row gap-x-1">
-                <p className="font-bold">Created At:</p>
+                <p className="font-bold">{labels.createdAt}:</p>
                 <p>{new Date(props.createdAt).toLocaleDateString()}</p>
               </li>
             )}
             {props.updatedAt && (
               <li className="flex flex-row gap-x-1">
-                <p className="font-bold">Updated At:</p>
+                <p className="font-bold">{labels.updatedAt}:</p>
                 <p>{new Date(props.updatedAt).toLocaleDateString()}</p>
               </li>
             )}

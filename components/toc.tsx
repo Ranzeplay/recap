@@ -4,6 +4,7 @@ import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { ArrowUp, Loader, Menu } from "lucide-react";
 import { Noto_Sans_SC } from "next/font/google";
 import { useEffect, useState } from "react";
+import type { Locale } from "@/lib/i18n/config";
 import ReturnToTop from "./returnToTop";
 import TimelineOverlay from "./timelineOverlay";
 
@@ -16,11 +17,27 @@ const notoSans = Noto_Sans_SC({
 export const TableOfContents = ({
   toc,
   collectionTimelineJson,
-  showTimelineControl
+  showTimelineControl,
+  locale,
+  labels,
+  timelineOverlayLabels,
 }: {
   toc: Toc;
   collectionTimelineJson: string;
   showTimelineControl?: boolean;
+  locale: Locale;
+  labels: {
+    readSuffix: string;
+    timelineLabel: string;
+    backToTopLabel: string;
+  };
+  timelineOverlayLabels: {
+    buttonLabel: string;
+    title: string;
+    description: string;
+    close: string;
+    scrubberAriaLabel: string;
+  };
 }) => {
   const [activeId, setActiveId] = useState<string>("");
   const [progress, setProgress] = useState<number>(0);
@@ -74,25 +91,30 @@ export const TableOfContents = ({
       <div className="flex flex-col gap-y-4">
         <div className="flex flex-row items-center gap-x-1 text-sm text-neutral-500">
           <Loader size={16} />
-          <span>{Math.round(progress)}% read</span>
+          <span>
+            {Math.round(progress)}% {labels.readSuffix}
+          </span>
         </div>
 
         {showTimelineControl && (
           <TimelineOverlay
             timelineEnc={collectionTimelineJson}
             className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
+            locale={locale}
+            labels={timelineOverlayLabels}
           >
             <Menu size={16} />
-            <span className="text-sm">Timeline</span>
+            <span className="text-sm">{labels.timelineLabel}</span>
           </TimelineOverlay>
         )}
 
         <ReturnToTop
           thresholdPercentage={15}
           className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
+          ariaLabel={labels.backToTopLabel}
         >
           <ArrowUp size={16} />
-          <span className="text-sm">Back to top</span>
+          <span className="text-sm">{labels.backToTopLabel}</span>
         </ReturnToTop>
       </div>
     </div>

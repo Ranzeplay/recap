@@ -1,0 +1,47 @@
+import type { ReactNode } from "react";
+import Footer from "@/components/footer";
+import Navbar, { NavbarProvider } from "@/components/navbar";
+import { getDictionary } from "@/lib/i18n/getDictionary";
+import { isLocale, type Locale } from "@/lib/i18n/config";
+import { notFound } from "next/navigation";
+
+interface LayoutParams {
+  locale: string;
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: ReactNode;
+  params: Promise<LayoutParams>;
+}) {
+  const { locale: localeParam } = await params;
+  const normalized = localeParam.toLowerCase();
+  if (!isLocale(normalized)) {
+    notFound();
+  }
+  const locale = normalized as Locale;
+  const dictionary = await getDictionary(locale);
+
+  return (
+    <NavbarProvider>
+      <div className="min-h-screen flex flex-col">
+        <Navbar
+          locale={locale}
+          siteTitle={dictionary.common.brandFull}
+          brandShort={dictionary.common.brandShort}
+          labels={dictionary.navbar}
+        />
+        <div className="flex-1 mt-14 flex flex-col *:grow *:flex-col *:flex">
+          {children}
+        </div>
+        <Footer
+          brandName={dictionary.common.brandFull}
+          copyrightLabel={dictionary.common.copyrightLabel}
+          labels={dictionary.footer}
+        />
+      </div>
+    </NavbarProvider>
+  );
+}

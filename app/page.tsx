@@ -1,37 +1,7 @@
-import { Dot } from "lucide-react";
-import Link from "next/dist/client/link";
-import { Noto_Sans } from "next/font/google";
-import NavbarTitleSetter from "@/components/navbarTitleSetter";
+import { redirect } from "next/navigation";
+import { defaultLocale } from "@/lib/i18n/config";
+import { buildLocalePath } from "@/lib/i18n/routing";
 
-const notoSans = Noto_Sans({
-  subsets: ["latin"],
-});
-
-export default function Home() {
-  return (
-    <main
-      className={`${notoSans.className} flex flex-1 flex-col my-8 justify-center container px-4 md:px-6 lg:px-8 mx-auto -translate-y-12`}
-    >
-      <NavbarTitleSetter title="Ranzeplay's Recap" />
-      <h2 className="mb-2 text-lg md:text-xl">Welcome to</h2>
-      <h1 className="mb-6 md:mb-8 text-3xl md:text-4xl lg:text-5xl font-bold">
-        Ranzeplay's Recap
-      </h1>
-      <div className="flex flex-row items-center">
-        <Link
-          href="/2023"
-          className="btn btn-primary flex flex-row gap-x-2 items-center justify-center"
-        >
-          <span>2023</span>
-        </Link>
-        <Dot />
-        <Link
-          href="/2024"
-          className="btn btn-primary flex flex-row gap-x-2 items-center justify-center"
-        >
-          <span>2024</span>
-        </Link>
-      </div>
-    </main>
-  );
+export default function RootRedirect() {
+  redirect(buildLocalePath(defaultLocale));
 }

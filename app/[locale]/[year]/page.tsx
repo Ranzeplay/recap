@@ -8,6 +8,9 @@ import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import Timeline from "@/components/timeline";
 import type { Collection } from "@/models/collection";
 import { TimelineMeta } from "@/models/timeline";
+import { locales, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/getDictionary";
+import { buildLocalePath } from "@/lib/i18n/routing";
 import {
   collectFilesRecursively,
   getCollectionMeta,
@@ -26,31 +29,37 @@ const notoSans = Noto_Sans_SC({
   display: "swap",
 });
 
-interface PageProps {
+interface PageParams {
+  locale: Locale;
   year: string;
 }
 
 export async function generateStaticParams() {
   const years = await getCollectionYears();
-  return years.map((year) => ({ year }));
+  return locales.flatMap((locale) => years.map((year) => ({ locale, year })));
 }
 
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<PageProps>;
+  params: Promise<PageParams>;
 }) {
-  const { year } = await params;
+  const { year, locale } = await params;
   const meta = await getCollectionMeta(year);
   const collectionTitle = meta?.title || year;
+  const dictionary = await getDictionary(locale);
 
   return {
-    title: `${collectionTitle} - Ranzeplay's Recap`,
+    title: `${collectionTitle} - ${dictionary.common.brandFull}`,
   };
 }
 
-export default async function Page({ params }: { params: Promise<PageProps> }) {
-  const { year } = await params;
+export default async function Page({
+  params,
+}: {
+  params: Promise<PageParams>;
+}) {
+  const { year, locale } = await params;
   const CONTENT_DIR = path.join(process.cwd(), "content", year);
 
   const entries = await collectFilesRecursively(CONTENT_DIR);
@@ -60,6 +69,7 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
   const collectionTimeline = meta?.timeline
     ? TimelineMeta.fromJSON(meta.timeline)
     : null;
+  const dictionary = await getDictionary(locale);
 
   return (
     <>
@@ -76,7 +86,9 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
             >
               <PencilRuler />
               <div className="flex flex-col gap-y-2">
-                <h4 className="text-neutral-800">Remark</h4>
+                <h4 className="text-neutral-800">
+                  {dictionary.yearPage.remarkLabel}
+                </h4>
                 <p
                   className="text-neutral-500"
                   dangerouslySetInnerHTML={{
@@ -91,13 +103,13 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
 
           <div className="flex flex-col gap-y-8">
             <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
-              Articles
+              {dictionary.yearPage.articlesHeading}
             </h2>
             <ul className="ml-2 gap-y-2 flex flex-col">
               {entries.map((entry) => (
                 <li key={entry.slug}>
                   <Link
-                    href={`/${year}/${entry.slug}`}
+                    href={buildLocalePath(locale, year, entry.slug)}
                     className="hover:underline hover:text-black text-neutral-700 w-fit"
                   >
                     {entry.title}
@@ -106,6 +118,7 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
                     <CollectionList
                       collections={[entry as Collection]}
                       isTopLevel={false}
+                      locale={locale}
                     />
                   )}
                 </li>
@@ -116,9 +129,12 @@ export default async function Page({ params }: { params: Promise<PageProps> }) {
         {(collectionTimeline?.events?.length || 0) > 0 && (
           <div className="flex flex-col gap-y-24">
             <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
-              Timeline
+              {dictionary.yearPage.timelineHeading}
             </h2>
-            <Timeline timeline={collectionTimeline ?? ({} as TimelineMeta)} />
+            <Timeline
+              timeline={collectionTimeline ?? ({} as TimelineMeta)}
+              locale={locale}
+            />
           </div>
         )}
       </div>

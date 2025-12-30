@@ -14,6 +14,8 @@ import {
   ScrollDirection,
   useScrollingDirection,
 } from "@/hooks/useScrollDirection";
+import type { Locale } from "@/lib/i18n/config";
+import { buildLocalePath } from "@/lib/i18n/routing";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -48,7 +50,25 @@ export const NavbarProvider = ({ children }: { children: React.ReactNode }) => {
   );
 };
 
-export const Navbar = () => {
+interface NavbarProps {
+  locale: Locale;
+  siteTitle: string;
+  brandShort: string;
+  labels: {
+    home: string;
+    timeline: string;
+    collections: string;
+    openMenu: string;
+    closeMenu: string;
+  };
+}
+
+export const Navbar = ({
+  locale,
+  siteTitle,
+  brandShort,
+  labels,
+}: NavbarProps) => {
   const [scrollY, setScrollY] = useState(0);
   const scrollDirection = useScrollingDirection({ threshold: 10 });
   const [showTitle, setShowTitle] = useState(false);
@@ -83,12 +103,14 @@ export const Navbar = () => {
 
   useEffect(() => {
     document.title =
-      title.trim() === ""
-        ? "Ranzeplay's Recap"
-        : `${title} - Ranzeplay's Recap`;
-  }, [title]);
+      title.trim() === "" ? siteTitle : `${title} - ${siteTitle}`;
+  }, [title, siteTitle]);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const homeHref = buildLocalePath(locale);
+  const timelineHref = buildLocalePath(locale, "timeline");
+  const collectionsHref = buildLocalePath(locale, "collections");
 
   return (
     <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70">
@@ -96,10 +118,10 @@ export const Navbar = () => {
         <div className="flex flex-row items-center justify-between mx-auto w-full h-full px-4 md:px-6">
           <div className="flex grow items-center md:gap-x-5 w-full translate-y-0.5 text-sm">
             <Link
-              href="/"
+              href={homeHref}
               className="font-semibold font-serif text-xl text-black mr-4"
             >
-              Recap
+              {brandShort}
             </Link>
 
             {showTitle ? (
@@ -114,16 +136,16 @@ export const Navbar = () => {
                 className={`flex grow items-center gap-x-5 max-md:hidden ${inter.className}`}
               >
                 <Link
-                  href="/timeline"
+                  href={timelineHref}
                   className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
                 >
-                  Timeline
+                  {labels.timeline}
                 </Link>
                 <Link
-                  href="/collections"
+                  href={collectionsHref}
                   className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
                 >
-                  Collections
+                  {labels.collections}
                 </Link>
               </div>
             )}
@@ -140,7 +162,7 @@ export const Navbar = () => {
               type="button"
               className="max-md:flex text-neutral-500 hover:text-neutral-900 transition-all p-2 md:hidden"
               onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open menu"
+              aria-label={labels.openMenu}
             >
               <MenuIcon size={24} />
             </button>
@@ -148,7 +170,14 @@ export const Navbar = () => {
         </div>
       </div>
 
-      <MobileNavbar isOpen={mobileMenuOpen} setIsOpen={setMobileMenuOpen} />
+      <MobileNavbar
+        isOpen={mobileMenuOpen}
+        setIsOpen={setMobileMenuOpen}
+        labels={labels}
+        homeHref={homeHref}
+        timelineHref={timelineHref}
+        collectionsHref={collectionsHref}
+      />
     </header>
   );
 };
@@ -156,9 +185,17 @@ export const Navbar = () => {
 function MobileNavbar({
   isOpen,
   setIsOpen,
+  labels,
+  homeHref,
+  timelineHref,
+  collectionsHref,
 }: {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
+  labels: NavbarProps["labels"];
+  homeHref: string;
+  timelineHref: string;
+  collectionsHref: string;
 }) {
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
@@ -235,7 +272,7 @@ function MobileNavbar({
           <button
             onClick={() => setIsOpen(false)}
             className="p-2"
-            aria-label="Close menu"
+            aria-label={labels.closeMenu}
             type="button"
           >
             <X size={24} />
@@ -243,25 +280,25 @@ function MobileNavbar({
         </div>
         <div className="p-6 space-y-4 overflow-y-auto max-h-[calc(100vh-70px)] underline flex flex-col gap-y-4">
           <Link
-            href="/"
+            href={homeHref}
             className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
             onClick={() => setIsOpen(false)}
           >
-            Home
+            {labels.home}
           </Link>
           <Link
-            href="/timeline"
+            href={timelineHref}
             className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
             onClick={() => setIsOpen(false)}
           >
-            Timeline
+            {labels.timeline}
           </Link>
           <Link
-            href="/collections"
+            href={collectionsHref}
             className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
             onClick={() => setIsOpen(false)}
           >
-            Collections
+            {labels.collections}
           </Link>
         </div>
       </div>

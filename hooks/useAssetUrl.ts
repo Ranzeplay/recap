@@ -7,6 +7,7 @@
 "use client";
 
 import { useParams } from "next/navigation";
+import { resolveLocaleParam } from "@/lib/i18n/routing";
 import { getAssetUrl } from "@/utils/assetMapper";
 
 /**
@@ -26,13 +27,14 @@ export function useAssetUrl(): (filename: string) => string {
   return (filename: string): string => {
     const year = params.year as string;
     const slug = params.slug as string[];
+    const locale = resolveLocaleParam(params.locale as string | string[] | undefined);
 
     if (!year || !slug) {
       console.warn("useAssetUrl: year or slug not available in params");
       return "";
     }
 
-    return getAssetUrl(year, slug, filename);
+    return getAssetUrl(locale, year, slug, filename);
   };
 }
 
@@ -55,12 +57,13 @@ export function useAssets(): {
   const params = useParams();
   const year = (params.year as string) || null;
   const slug = (params.slug as string[]) || null;
+  const locale = resolveLocaleParam(params.locale as string | string[] | undefined);
 
   const getAssetUrlFn = (filename: string): string => {
     if (!year || !slug) {
       return "";
     }
-    return getAssetUrl(year, slug, filename);
+    return getAssetUrl(locale, year, slug, filename);
   };
 
   return {

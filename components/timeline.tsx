@@ -1,7 +1,10 @@
 import dayjs from "dayjs";
 import localeData from "dayjs/plugin/localeData";
 import Link from "next/link";
+import { dayjsLocaleMap, type Locale } from "@/lib/i18n/config";
+import { buildLocalePath } from "@/lib/i18n/routing";
 import type { TimelineEvent, TimelineMeta } from "@/models/timeline";
+import "dayjs/locale/zh-cn";
 
 dayjs.extend(localeData);
 
@@ -46,7 +49,14 @@ function assignColumns(events: TimelineEvent[]): number[] {
   return colIndices;
 }
 
-export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
+export default function Timeline({
+  timeline,
+  locale,
+}: {
+  timeline: TimelineMeta;
+  locale: Locale;
+}) {
+  dayjs.locale(dayjsLocaleMap[locale]);
   const categories = Array.from(timeline.categories);
 
   return (
@@ -126,7 +136,7 @@ export default function Timeline({ timeline }: { timeline: TimelineMeta }) {
                         }}
                       >
                         <Link
-                          href={`/${timeline.year}/${event.slug}#${event.fragment}`}
+                          href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
                           className={`text-neutral-800 text-sm leading-snug group-hover:text-neutral-900 hover:underline ${event.endDatePercentage ? "sticky top-36" : ""}`}
                         >
                           {event.title}

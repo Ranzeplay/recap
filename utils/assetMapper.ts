@@ -1,5 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
+import { defaultLocale, type Locale } from "@/lib/i18n/config";
+import { buildLocalePath } from "@/lib/i18n/routing";
 
 /**
  * Asset Mapper Configuration
@@ -77,12 +79,13 @@ export function getRelativeAssetPath(filename: string): string {
  * @returns The public URL for the asset
  */
 export function getAssetUrl(
+  locale: Locale,
   year: string,
   slug: string | string[],
   assetFilename: string,
 ): string {
-  const slugPath = Array.isArray(slug) ? slug.join("/") : slug;
-  return `/${year}/assets/${slugPath}/assets/${assetFilename}`;
+  const pathSegments = Array.isArray(slug) ? slug : slug.split("/");
+  return buildLocalePath(locale, year, "assets", pathSegments, "assets", assetFilename);
 }
 
 /**
@@ -222,6 +225,7 @@ export function isValidAssetPath(year: string, assetFilename: string): boolean {
 export async function getYearAssetInfo(
   year: string,
   config: AssetMapperConfig = getDefaultConfig(),
+  locale: Locale = defaultLocale,
 ): Promise<AssetInfo[]> {
   const assets = await getYearAssets(year, config);
   const assetInfos: AssetInfo[] = [];
@@ -229,7 +233,7 @@ export async function getYearAssetInfo(
   for (const asset of assets) {
     // Use a generic slug since all slugs share the same assets
     // You can use any slug; it doesn't matter for resolving the asset
-    const publicUrl = getAssetUrl(year, "assets", asset);
+    const publicUrl = getAssetUrl(locale, year, "assets", asset);
     const assetPath = resolveAssetPath(year, "assets", asset, config);
 
     assetInfos.push({
