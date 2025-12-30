@@ -18,6 +18,8 @@ import {
   type PageProps,
 } from "@/utils/filesystem";
 import "dayjs/locale/zh-cn";
+import type { Toc } from "@stefanprobst/rehype-extract-toc";
+import { buildLocalePath } from "@/lib/i18n/routing";
 
 const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
@@ -84,7 +86,7 @@ export default async function ArticlePage({
   const docPath = `${year}/${slug.join("/")}`;
 
   let Content: ComponentType | null = null;
-  let toc: unknown = [];
+  let toc: Toc = [];
   let frontmatter: FrontMatter | null = null;
   try {
     const module = await import(`@/content/${docPath}.mdx`);
@@ -116,7 +118,11 @@ export default async function ArticlePage({
 
   return (
     <>
-      <NavbarTitleSetter title={frontmatter?.title || ""} />
+      <NavbarTitleSetter
+        title={frontmatter?.title || ""}
+        collection={year}
+        collectionHref={buildLocalePath(locale, year)}
+      />
       <div className="container mx-auto mt-8 lg:mt-16 mb-8 px-4 md:px-12">
         <div className="flex gap-x-20">
           <div className="flex flex-col flex-1 min-w-0 *:max-w-4xl">

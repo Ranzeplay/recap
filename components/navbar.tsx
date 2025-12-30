@@ -1,8 +1,10 @@
 "use client";
 
-import { FolderGit2, MenuIcon, X } from "lucide-react";
+import { Button, Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import { CheckIcon, Languages, MenuIcon, X } from "lucide-react";
 import { Inter, Noto_Sans_SC } from "next/font/google";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   createContext,
   type TouchEventHandler,
@@ -33,18 +35,29 @@ export interface NavBarTitleProps {
   description?: string;
   createdAt?: string;
   updatedAt?: string;
+  collection?: string;
+  setCollection?: (collection: string, href?: string) => void;
+  collectionHref?: string;
 }
 
 export const NavBarContext = createContext<NavBarTitleProps>({
   title: "",
   setTitle: () => {},
+  setCollection: () => {},
 });
 
 export const NavbarProvider = ({ children }: { children: React.ReactNode }) => {
   const [title, setTitle] = useState("");
+  const [collection, setCollection] = useState<string | undefined>();
+  const [collectionHref, setCollectionHref] = useState<string | undefined>();
+
+  const handleSetCollection = (collectionName: string, href?: string) => {
+    setCollection(collectionName);
+    setCollectionHref(href);
+  };
 
   return (
-    <NavBarContext.Provider value={{ title, setTitle }}>
+    <NavBarContext.Provider value={{ title, setTitle, collection, setCollection: handleSetCollection, collectionHref }}>
       {children}
     </NavBarContext.Provider>
   );
@@ -60,6 +73,7 @@ interface NavbarProps {
     collections: string;
     openMenu: string;
     closeMenu: string;
+    language: string;
   };
 }
 
@@ -74,7 +88,7 @@ export const Navbar = ({
   const [showTitle, setShowTitle] = useState(false);
   const [titleShownOnce, setTitleShownOnce] = useState(false);
 
-  const { title } = useContext(NavBarContext);
+  const { title, collection, collectionHref } = useContext(NavBarContext);
 
   useEffect(() => {
     const onScroll = () => {
@@ -136,28 +150,24 @@ export const Navbar = ({
                 className={`flex grow items-center gap-x-5 max-md:hidden ${inter.className}`}
               >
                 <Link
-                  href={timelineHref}
-                  className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
-                >
-                  {labels.timeline}
-                </Link>
-                <Link
                   href={collectionsHref}
                   className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
                 >
                   {labels.collections}
                 </Link>
+                {collection && collectionHref && (
+                  <Link
+                    href={collectionHref}
+                    className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all truncate min-w-0"
+                  >
+                    {collection}
+                  </Link>
+                )}
               </div>
             )}
           </div>
           <div className="flex items-center gap-x-5 translate-y-0.5">
-            <Link
-              href="https://github.com/Ranzeplay/recap"
-              className="text-neutral-500 hover:text-neutral-900 transition-all max-md:hidden"
-              target="_blank"
-            >
-              <FolderGit2 size={20} />
-            </Link>
+            <LanguageMenu locale={locale} labels={labels} />
             <button
               type="button"
               className="max-md:flex text-neutral-500 hover:text-neutral-900 transition-all p-2 md:hidden"
@@ -177,6 +187,9 @@ export const Navbar = ({
         homeHref={homeHref}
         timelineHref={timelineHref}
         collectionsHref={collectionsHref}
+        collection={collection}
+        collectionHref={collectionHref}
+        locale={locale}
       />
     </header>
   );
@@ -189,6 +202,9 @@ function MobileNavbar({
   homeHref,
   timelineHref,
   collectionsHref,
+  collection,
+  collectionHref,
+  locale,
 }: {
   isOpen: boolean;
   setIsOpen: (isOpen: boolean) => void;
@@ -196,6 +212,9 @@ function MobileNavbar({
   homeHref: string;
   timelineHref: string;
   collectionsHref: string;
+  collection?: string;
+  collectionHref?: string;
+  locale: Locale;
 }) {
   const [touchStart, setTouchStart] = useState<number | null>(null);
   const [touchEnd, setTouchEnd] = useState<number | null>(null);
@@ -268,38 +287,55 @@ function MobileNavbar({
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
       >
-        <div className="flex flex-row-reverse justify-between p-4 items-center">
-          <button
-            onClick={() => setIsOpen(false)}
-            className="p-2"
-            aria-label={labels.closeMenu}
-            type="button"
-          >
-            <X size={24} />
-          </button>
-        </div>
-        <div className="p-6 space-y-4 overflow-y-auto max-h-[calc(100vh-70px)] underline flex flex-col gap-y-4">
-          <Link
-            href={homeHref}
-            className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
-            onClick={() => setIsOpen(false)}
-          >
-            {labels.home}
-          </Link>
-          <Link
-            href={timelineHref}
-            className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
-            onClick={() => setIsOpen(false)}
-          >
-            {labels.timeline}
-          </Link>
-          <Link
-            href={collectionsHref}
-            className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
-            onClick={() => setIsOpen(false)}
-          >
-            {labels.collections}
-          </Link>
+        <div className="flex flex-col h-full">
+          <div className="flex flex-row-reverse justify-between p-4 items-center">
+            <button
+              onClick={() => setIsOpen(false)}
+              className="p-2"
+              aria-label={labels.closeMenu}
+              type="button"
+            >
+              <X size={24} />
+            </button>
+          </div>
+          <div className="p-6 space-y-4 overflow-y-auto flex-1 underline flex flex-col gap-y-4">
+            <Link
+              href={homeHref}
+              className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+              onClick={() => setIsOpen(false)}
+            >
+              {labels.home}
+            </Link>
+            <Link
+              href={timelineHref}
+              className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+              onClick={() => setIsOpen(false)}
+            >
+              {labels.timeline}
+            </Link>
+            <Link
+              href={collectionsHref}
+              className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+              onClick={() => setIsOpen(false)}
+            >
+              {labels.collections}
+            </Link>
+            {collection && collectionHref && (
+              <>
+                <span className="text-neutral-400">/</span>
+                <Link
+                  href={collectionHref}
+                  className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+                  onClick={() => setIsOpen(false)}
+                >
+                  {collection}
+                </Link>
+              </>
+            )}
+          </div>
+          <div className="p-4 flex justify-end">
+            <LanguageMenu locale={locale} labels={labels} />
+          </div>
         </div>
       </div>
     </>
@@ -307,3 +343,63 @@ function MobileNavbar({
 }
 
 export default Navbar;
+
+function LanguageMenu({
+  locale,
+  labels,
+}: {
+  locale: Locale;
+  labels: NavbarProps["labels"];
+}) {
+  void labels;
+
+  const router = useRouter();
+  const languages: Array<{ code: Locale; name: string }> = [
+    { code: "en-us", name: "English" },
+    { code: "zh-cn", name: "中文" },
+  ];
+
+  const handleLanguageChange = (newLocale: Locale) => {
+    const currentPath = window.location.pathname;
+    const pathSegments = currentPath.split("/").filter(Boolean);
+
+    // Replace the first segment (current locale) with new locale
+    if (pathSegments.length > 0 && ["en-us", "zh-cn"].includes(pathSegments[0])) {
+      pathSegments[0] = newLocale;
+    } else {
+      pathSegments.unshift(newLocale);
+    }
+
+    router.push(`/${pathSegments.join("/")}`);
+  };
+
+  return (
+    <Menu as="div" className="relative inline-block text-left">
+      <MenuButton className="flex items-center gap-2 px-3 py-2 text-sm text-neutral-500 hover:text-neutral-900 transition-all rounded hover:bg-neutral-100/50">
+        <Languages size={20} />
+      </MenuButton>
+
+      <MenuItems
+        anchor="bottom end"
+        className="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none"
+        transition
+      >
+        {languages.map((lang) => (
+          <MenuItem key={lang.code}>
+            <Button
+              onClick={() => handleLanguageChange(lang.code)}
+              className={`w-full text-left px-4 py-2 text-sm flex items-center justify-between transition-all ${
+                locale === lang.code
+                  ? "bg-neutral-100 text-neutral-900 font-semibold"
+                  : "text-neutral-700 hover:bg-neutral-50"
+              }`}
+            >
+              {lang.name}
+              {locale === lang.code && <CheckIcon size={16} />}
+            </Button>
+          </MenuItem>
+        ))}
+      </MenuItems>
+    </Menu>
+  );
+}

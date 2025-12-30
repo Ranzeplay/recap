@@ -2,7 +2,7 @@ export const locales = ["en-us", "zh-cn"] as const;
 
 export type Locale = (typeof locales)[number];
 
-export const defaultLocale: Locale = "en-us";
+export const defaultLocale: Locale = "zh-cn";
 
 export function normalizeLocale(value?: string | null): Locale {
   if (!value) {

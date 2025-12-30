@@ -73,7 +73,11 @@ export default async function Page({
 
   return (
     <>
-      <NavbarTitleSetter title={collectionTitle} />
+      <NavbarTitleSetter
+        title={collectionTitle}
+        collection={year}
+        collectionHref={buildLocalePath(locale, year)}
+      />
       <div className="container mx-auto mt-16 mb-8 px-4 md:px-12 flex flex-col gap-y-24">
         <div className="flex flex-col gap-y-12">
           <h1 className={`text-5xl font-bold ${notoSerif.className}`}>
