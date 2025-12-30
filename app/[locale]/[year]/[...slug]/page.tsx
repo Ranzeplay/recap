@@ -17,6 +17,7 @@ import {
   getCollectionTimeline,
   type PageProps,
 } from "@/utils/filesystem";
+import { getFileTimes } from "@/utils/git";
 import "dayjs/locale/zh-cn";
 import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { buildLocalePath } from "@/lib/i18n/routing";
@@ -105,16 +106,17 @@ export default async function ArticlePage({
     // Ignore errors - collection timeline is optional
   }
 
-  const formattedCreatedAt = frontmatter?.createdAt
-    ? dayjs(frontmatter.createdAt)
-        .locale(dayjsLocale)
-        .format(dictionary.articlePage.createdAtFormat)
-    : null;
-  const formattedUpdatedAt = frontmatter?.updatedAt
-    ? dayjs(frontmatter.updatedAt)
-        .locale(dayjsLocale)
-        .format(dictionary.articlePage.updatedAtFormat)
-    : null;
+  // Determine timestamps: use frontmatter values if available, fallback to git history
+  const gitTimes = getFileTimes(`content/${docPath}.mdx`);
+  const createdAtValue = frontmatter?.createdAt || gitTimes.createdAt;
+  const updatedAtValue = frontmatter?.updatedAt || gitTimes.updatedAt;
+
+  const formattedCreatedAt = dayjs(createdAtValue)
+    .locale(dayjsLocale)
+    .format(dictionary.articlePage.createdAtFormat);
+  const formattedUpdatedAt = dayjs(updatedAtValue)
+    .locale(dayjsLocale)
+    .format(dictionary.articlePage.updatedAtFormat);
 
   return (
     <>

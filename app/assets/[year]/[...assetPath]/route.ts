@@ -1,37 +1,38 @@
 import fs from "node:fs";
 import path from "node:path";
 import { type NextRequest, NextResponse } from "next/server";
-import { type Locale, locales } from "@/lib/i18n/config";
 import {
   getDefaultConfig,
   getYearAssets,
   isValidAssetPath,
   resolveAssetPath,
 } from "@/utils/assetMapper";
-import { getAllMdxFiles } from "@/utils/filesystem";
 
 export const dynamic = "force-static";
 
 export async function generateStaticParams() {
-  const mdxFiles = getAllMdxFiles();
+  const config = getDefaultConfig();
+  const contentDir = config.contentDir;
+
   const params: Array<{
-    locale: Locale;
     year: string;
-    slug: string;
     assetPath: string[];
   }> = [];
 
-  for (const locale of locales) {
-    for (const file of mdxFiles) {
-      const year = file.year as string;
-      const slug = (file.slug as string[]).join("/");
+  try {
+    const entries = await fs.promises.readdir(contentDir, {
+      withFileTypes: true,
+    });
+
+    for (const entry of entries) {
+      if (!entry.isDirectory()) continue;
+      const year = entry.name;
+
       try {
         const assets = await getYearAssets(year);
         for (const asset of assets) {
           params.push({
-            locale,
             year,
-            slug,
             assetPath: [asset],
           });
         }
@@ -39,6 +40,8 @@ export async function generateStaticParams() {
         // Year might not have assets, skip
       }
     }
+  } catch (_e) {
+    // Ignore errors
   }
 
   return params;
@@ -50,9 +53,7 @@ export async function GET(
     params,
   }: {
     params: Promise<{
-      locale: string;
       year: string;
-      slug: string;
       assetPath: string[];
     }>;
   },

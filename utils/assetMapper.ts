@@ -6,11 +6,11 @@ import { buildLocalePath } from "@/lib/i18n/routing";
 /**
  * Asset Mapper Configuration
  *
- * Maps content/[year]/assets/* to route /[year]/assets/(slug)/assets*
+ * Maps content/[year]/assets/* to route /assets/[year]/[...assetPath]
  * All articles in the same year share the same asset directory.
  *
  * Supports both:
- * 1. Absolute URLs: /[year]/assets/[slug]/assets/[filename]
+ * 1. Absolute URLs: /assets/[year]/[filename]
  * 2. Relative URLs: ./assets/[filename] (for MDX files)
  */
 
@@ -61,38 +61,31 @@ export function getRelativeAssetPath(filename: string): string {
 }
 
 /**
- * Resolves an asset path for a given year and slug.
+ * Resolves an asset path for a given year.
  *
  * The asset mapper works by:
  * 1. All articles in the same year share the assets from content/[year]/assets/
- * 2. These assets are mapped to the route: /[year]/assets/(slug)/assets*
+ * 2. These assets are mapped to the route: /assets/[year]/[...assetPath]
  * 3. This allows all slugs in a year to reference the same assets
  *
  * Example:
  * - Content: content/2024/ep1.mdx and content/2024/ep2.mdx
- * - Both can reference assets from: /2024/assets/ep1/assets/image.jpg
+ * - Both can reference assets from: /assets/2024/image.jpg
  * - These resolve to the same physical directory: content/2024/assets/image.jpg
  *
+ * @param locale - The locale of the article (e.g., "en-us")
  * @param year - The year of the article (e.g., "2024")
- * @param slug - The article slug (e.g., "ep1" or "episode-1")
+ * @param slug - The article slug (ignored but kept for backward compatibility)
  * @param assetFilename - The asset filename (e.g., "image.jpg")
  * @returns The public URL for the asset
  */
 export function getAssetUrl(
   locale: Locale,
   year: string,
-  slug: string | string[],
+  _slug: string | string[],
   assetFilename: string,
 ): string {
-  const pathSegments = Array.isArray(slug) ? slug : slug.split("/");
-  return buildLocalePath(
-    locale,
-    year,
-    "assets",
-    pathSegments,
-    "assets",
-    assetFilename,
-  );
+  return buildLocalePath(locale, "assets", year, assetFilename);
 }
 
 /**
