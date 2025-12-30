@@ -10,6 +10,7 @@ export interface AppDictionary {
     collections: string;
     openMenu: string;
     closeMenu: string;
+    language: string;
   };
   home: {
     welcomeHeading: string;
@@ -72,6 +73,7 @@ const dictionary: AppDictionary = {
     collections: "Collections",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    language: "Language",
   },
   home: {
     welcomeHeading: "Welcome to",

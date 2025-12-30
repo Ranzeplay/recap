@@ -12,6 +12,7 @@ const dictionary: AppDictionary = {
     collections: "合集",
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
+    language: "语言",
   },
   home: {
     welcomeHeading: "欢迎来到",
