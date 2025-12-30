@@ -31,14 +31,11 @@ export function getFileCreationTime(filePath: string): string {
  */
 export function getFileUpdateTime(filePath: string): string {
   try {
-    const timestamp = execSync(
-      `git log -1 --format=%aI -- "${filePath}"`,
-      {
-        cwd: process.cwd(),
-        encoding: "utf-8",
-        stdio: ["pipe", "pipe", "ignore"],
-      },
-    ).trim();
+    const timestamp = execSync(`git log -1 --format=%aI -- "${filePath}"`, {
+      cwd: process.cwd(),
+      encoding: "utf-8",
+      stdio: ["pipe", "pipe", "ignore"],
+    }).trim();
 
     return timestamp || DEFAULT_TIMESTAMP;
   } catch {
@@ -51,9 +48,10 @@ export function getFileUpdateTime(filePath: string): string {
  * @param filePath - Relative path from repo root
  * @returns Object with createdAt and updatedAt timestamps, defaults to 1970-01-01 if not found
  */
-export function getFileTimes(
-  filePath: string,
-): { createdAt: string; updatedAt: string } {
+export function getFileTimes(filePath: string): {
+  createdAt: string;
+  updatedAt: string;
+} {
   return {
     createdAt: getFileCreationTime(filePath),
     updatedAt: getFileUpdateTime(filePath),

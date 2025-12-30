@@ -1,6 +1,12 @@
 "use client";
 
-import { Button, Menu, MenuButton, MenuItem, MenuItems } from "@headlessui/react";
+import {
+  Button,
+  Menu,
+  MenuButton,
+  MenuItem,
+  MenuItems,
+} from "@headlessui/react";
 import { CheckIcon, Languages, MenuIcon, X } from "lucide-react";
 import { Inter, Noto_Sans_SC } from "next/font/google";
 import Link from "next/link";
@@ -57,7 +63,15 @@ export const NavbarProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   return (
-    <NavBarContext.Provider value={{ title, setTitle, collection, setCollection: handleSetCollection, collectionHref }}>
+    <NavBarContext.Provider
+      value={{
+        title,
+        setTitle,
+        collection,
+        setCollection: handleSetCollection,
+        collectionHref,
+      }}
+    >
       {children}
     </NavBarContext.Provider>
   );
@@ -167,7 +181,11 @@ export const Navbar = ({
             )}
           </div>
           <div className="flex items-center gap-x-5 translate-y-0.5">
-            <LanguageMenu locale={locale} labels={labels} className="max-md:hidden" />
+            <LanguageMenu
+              locale={locale}
+              labels={labels}
+              className="max-md:hidden"
+            />
             <button
               type="button"
               className="max-md:flex text-neutral-500 hover:text-neutral-900 transition-all p-2 md:hidden"
@@ -366,7 +384,10 @@ function LanguageMenu({
     const pathSegments = currentPath.split("/").filter(Boolean);
 
     // Replace the first segment (current locale) with new locale
-    if (pathSegments.length > 0 && ["en-us", "zh-cn"].includes(pathSegments[0])) {
+    if (
+      pathSegments.length > 0 &&
+      ["en-us", "zh-cn"].includes(pathSegments[0])
+    ) {
       pathSegments[0] = newLocale;
     } else {
       pathSegments.unshift(newLocale);
@@ -377,7 +398,9 @@ function LanguageMenu({
 
   return (
     <Menu as="div" className="relative inline-block text-left">
-      <MenuButton className={`flex items-center gap-2 px-3 py-2 text-sm text-neutral-500 hover:text-neutral-900 transition-all rounded hover:bg-neutral-100/50 ${className}`}>
+      <MenuButton
+        className={`flex items-center gap-2 px-3 py-2 text-sm text-neutral-500 hover:text-neutral-900 transition-all rounded hover:bg-neutral-100/50 ${className}`}
+      >
         <Languages size={20} />
       </MenuButton>
 
