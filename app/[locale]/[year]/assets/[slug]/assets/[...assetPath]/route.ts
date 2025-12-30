@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { type NextRequest, NextResponse } from "next/server";
-import { locales, type Locale } from "@/lib/i18n/config";
+import { type Locale, locales } from "@/lib/i18n/config";
 import {
   getDefaultConfig,
   getYearAssets,

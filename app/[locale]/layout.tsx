@@ -1,9 +1,9 @@
+import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import Footer from "@/components/footer";
 import Navbar, { NavbarProvider } from "@/components/navbar";
-import { getDictionary } from "@/lib/i18n/getDictionary";
 import { isLocale, type Locale } from "@/lib/i18n/config";
-import { notFound } from "next/navigation";
+import { getDictionary } from "@/lib/i18n/getDictionary";
 
 interface LayoutParams {
   locale: string;

@@ -85,7 +85,14 @@ export function getAssetUrl(
   assetFilename: string,
 ): string {
   const pathSegments = Array.isArray(slug) ? slug : slug.split("/");
-  return buildLocalePath(locale, year, "assets", pathSegments, "assets", assetFilename);
+  return buildLocalePath(
+    locale,
+    year,
+    "assets",
+    pathSegments,
+    "assets",
+    assetFilename,
+  );
 }
 
 /**

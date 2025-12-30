@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { Noto_Sans } from "next/font/google";
+import Link from "next/link";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
+import { type Locale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
-import { locales, type Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import { getCollectionYears } from "@/utils/filesystem";
 
@@ -29,7 +29,9 @@ export default async function Home({
       className={`${notoSans.className} flex flex-1 flex-col my-8 justify-center container px-4 md:px-6 lg:px-8 mx-auto -translate-y-12`}
     >
       <NavbarTitleSetter title={dictionary.common.brandFull} />
-      <h2 className="mb-2 text-lg md:text-xl">{dictionary.home.welcomeHeading}</h2>
+      <h2 className="mb-2 text-lg md:text-xl">
+        {dictionary.home.welcomeHeading}
+      </h2>
       <h1 className="mb-6 md:mb-8 text-3xl md:text-4xl lg:text-5xl font-bold">
         {dictionary.home.heroTitle}
       </h1>

@@ -1,9 +1,9 @@
 import { Noto_Serif_SC } from "next/font/google";
-import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import CollectionList from "@/components/collectionList";
-import { getCollections } from "@/utils/filesystem";
+import NavbarTitleSetter from "@/components/navbarTitleSetter";
+import { type Locale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
-import { locales, type Locale } from "@/lib/i18n/config";
+import { getCollections } from "@/utils/filesystem";
 
 const notoSerif = Noto_Serif_SC({
   weight: ["400", "700"],

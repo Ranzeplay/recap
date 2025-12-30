@@ -1,5 +1,5 @@
-import { getDictionary } from "@/lib/i18n/getDictionary";
 import { defaultLocale, type Locale } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/getDictionary";
 
 export default async function LocaleNotFound({
   params,

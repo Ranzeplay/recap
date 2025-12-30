@@ -85,11 +85,11 @@ function Scrubber({
   })();
 
   return (
-      <div
-        ref={ref}
-        className="w-[75vw] h-6 rounded-md relative cursor-crosshair"
-        role="slider"
-        aria-label={ariaLabel}
+    <div
+      ref={ref}
+      className="w-[75vw] h-6 rounded-md relative cursor-crosshair"
+      role="slider"
+      aria-label={ariaLabel}
       aria-valuemin={0}
       aria-valuemax={100}
       aria-valuenow={Math.round(percent)}

@@ -18,11 +18,7 @@ interface FooterProps {
   };
 }
 
-export const Footer = ({
-  brandName,
-  copyrightLabel,
-  labels,
-}: FooterProps) => {
+export const Footer = ({ brandName, copyrightLabel, labels }: FooterProps) => {
   return (
     <footer
       className={`py-5 flex flex-col md:flex-row gap-2 items-baseline justify-between px-4 md:px-12 bg-neutral-200 text-neutral-800 mt-auto ${inter.className}`}
@@ -31,7 +27,7 @@ export const Footer = ({
         {copyrightLabel} &copy;{" "}
         {parseInt(process.env.NEXT_PUBLIC_COPYRIGHT_YEAR ?? "2025", 10) <= 2025
           ? "2025"
-          : `2025-${process.env.NEXT_PUBLIC_COPYRIGHT_YEAR}`} {" "}
+          : `2025-${process.env.NEXT_PUBLIC_COPYRIGHT_YEAR}`}{" "}
         - {brandName}
       </p>
       {process.env.NEXT_PUBLIC_NODE_ENV === "production" ? (

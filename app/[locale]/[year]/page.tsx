@@ -6,11 +6,11 @@ import Link from "next/link";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import Timeline from "@/components/timeline";
-import type { Collection } from "@/models/collection";
-import { TimelineMeta } from "@/models/timeline";
-import { locales, type Locale } from "@/lib/i18n/config";
+import { type Locale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { buildLocalePath } from "@/lib/i18n/routing";
+import type { Collection } from "@/models/collection";
+import { TimelineMeta } from "@/models/timeline";
 import {
   collectFilesRecursively,
   getCollectionMeta,

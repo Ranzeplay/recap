@@ -27,7 +27,9 @@ export function useAssetUrl(): (filename: string) => string {
   return (filename: string): string => {
     const year = params.year as string;
     const slug = params.slug as string[];
-    const locale = resolveLocaleParam(params.locale as string | string[] | undefined);
+    const locale = resolveLocaleParam(
+      params.locale as string | string[] | undefined,
+    );
 
     if (!year || !slug) {
       console.warn("useAssetUrl: year or slug not available in params");
@@ -57,7 +59,9 @@ export function useAssets(): {
   const params = useParams();
   const year = (params.year as string) || null;
   const slug = (params.slug as string[]) || null;
-  const locale = resolveLocaleParam(params.locale as string | string[] | undefined);
+  const locale = resolveLocaleParam(
+    params.locale as string | string[] | undefined,
+  );
 
   const getAssetUrlFn = (filename: string): string => {
     if (!year || !slug) {

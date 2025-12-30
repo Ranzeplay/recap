@@ -6,12 +6,12 @@ import NotFound from "@/app/not-found";
 import ArticleMetadata from "@/components/articleMetadata";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import ReturnToTop from "@/components/returnToTop";
-import TableOfContents from "@/components/toc";
 import TimelineOverlay from "@/components/timelineOverlay";
+import TableOfContents from "@/components/toc";
+import { dayjsLocaleMap, type Locale, locales } from "@/lib/i18n/config";
+import { getDictionary } from "@/lib/i18n/getDictionary";
 import type FrontMatter from "@/models/frontMatter";
 import type { TimelineMeta } from "@/models/timeline";
-import { dayjsLocaleMap, locales, type Locale } from "@/lib/i18n/config";
-import { getDictionary } from "@/lib/i18n/getDictionary";
 import {
   getAllMdxFiles,
   getCollectionTimeline,
@@ -84,7 +84,7 @@ export default async function ArticlePage({
   const docPath = `${year}/${slug.join("/")}`;
 
   let Content: ComponentType | null = null;
-  let toc: any = [];
+  let toc: unknown = [];
   let frontmatter: FrontMatter | null = null;
   try {
     const module = await import(`@/content/${docPath}.mdx`);
@@ -167,8 +167,7 @@ export default async function ArticlePage({
               <div
                 className={`mt-16 border-t pt-4 text-neutral-500 ${notoSans.className}`}
               >
-                {dictionary.articlePage.lastUpdatedPrefix}{" "}
-                {formattedUpdatedAt}
+                {dictionary.articlePage.lastUpdatedPrefix} {formattedUpdatedAt}
               </div>
             )}
 

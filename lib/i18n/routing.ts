@@ -24,7 +24,10 @@ export function resolveLocaleParam(value?: string | string[]): Locale {
   return normalized && isLocale(normalized) ? normalized : defaultLocale;
 }
 
-export function buildLocalePath(locale: Locale, ...segments: PathSegment[]): string {
+export function buildLocalePath(
+  locale: Locale,
+  ...segments: PathSegment[]
+): string {
   const flattened = segments.flatMap((segment) => flattenSegment(segment));
   return `/${[locale, ...flattened].join("/")}`.replace(/\/+/g, "/");
 }
