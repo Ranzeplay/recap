@@ -2,7 +2,7 @@ import type { AppDictionary } from "./en-us";
 
 const dictionary: AppDictionary = {
   common: {
-    brandShort: "回顾",
+    brandShort: "Recap",
     brandFull: "Ranzeplay 的年度回顾",
     copyrightLabel: "版权所有",
   },
