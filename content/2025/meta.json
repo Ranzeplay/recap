@@ -1,0 +1,327 @@
+{
+  "title": "2025：当时间过得越来越快",
+  "timeline": {
+    "title": "2025：当时间过得越来越快",
+    "slug": "timeline",
+    "events": [
+      {
+        "slug": "academic",
+        "fragment": "2024冬季学期的小尾巴",
+        "category": "主线",
+        "title": "2024冬季学期的小尾巴",
+        "year": 2025,
+        "beginMonth": 1,
+        "beginDay": 10,
+        "endMonth": 2,
+        "endDay": 6
+      },
+      {
+        "slug": "academic",
+        "fragment": "2025春季学期",
+        "category": "主线",
+        "title": "2025春季学期",
+        "year": 2025,
+        "beginMonth": 3,
+        "beginDay": 3
+      },
+      {
+        "slug": "academic",
+        "fragment": "不存在的2025夏季学期",
+        "category": "主线",
+        "title": "不存在的2025夏季学期",
+        "year": 2025,
+        "beginMonth": 7,
+        "beginDay": 1,
+        "endMonth": 8,
+        "endDay": 31
+      },
+      {
+        "slug": "academic",
+        "fragment": "2025冬季学期仍在进行",
+        "category": "主线",
+        "title": "2025冬季学期仍在进行",
+        "year": 2025,
+        "beginMonth": 9,
+        "beginDay": 1
+      },
+      {
+        "slug": "entertainment",
+        "fragment": "final-fantasy-vii-rebirth",
+        "category": "幕间",
+        "title": "Final Fantasy VII: Rebirth",
+        "year": 2025,
+        "beginMonth": 1,
+        "beginDay": 23
+      },
+      {
+        "slug": "entertainment",
+        "fragment": "the-newsroom",
+        "category": "幕间",
+        "title": "沉迷《The Newsroom》",
+        "year": 2025,
+        "beginMonth": 4,
+        "beginDay": 1
+      },
+      {
+        "slug": "entertainment",
+        "fragment": "f1-the-movie",
+        "category": "幕间",
+        "title": "《F1: The Movie》首刷",
+        "year": 2025,
+        "beginMonth": 6,
+        "beginDay": 27
+      },
+      {
+        "slug": "entertainment",
+        "fragment": "f1-the-movie",
+        "category": "幕间",
+        "title": "《F1: The Movie》二刷",
+        "year": 2025,
+        "beginMonth": 7,
+        "beginDay": 21
+      },
+      {
+        "slug": "entertainment",
+        "fragment": "a-minecraft-movie",
+        "category": "幕间",
+        "title": "看AMinecraftMovie",
+        "year": 2025,
+        "beginMonth": 2,
+        "beginDay": 1
+      },
+      {
+        "slug": "entertainment",
+        "fragment": "哪吒之魔童闹海",
+        "category": "幕间",
+        "title": "看《哪吒之魔童闹海》",
+        "year": 2025,
+        "beginMonth": 2,
+        "beginDay": 1
+      },
+      {
+        "slug": "entertainment",
+        "fragment": "惊天魔盗团3",
+        "category": "幕间",
+        "title": "看《惊天魔盗团3》",
+        "year": 2025,
+        "beginMonth": 10,
+        "beginDay": 1
+      },
+      {
+        "slug": "travel",
+        "fragment": "春节返校过惠州",
+        "category": "幕间",
+        "title": "春节返校途经惠州西湖",
+        "year": 2025,
+        "beginMonth": 2,
+        "beginDay": 3
+      },
+      {
+        "slug": "travel",
+        "fragment": "暑假海南行",
+        "category": "幕间",
+        "title": "暑假海南行",
+        "year": 2025,
+        "beginMonth": 7,
+        "beginDay": 15,
+        "endMonth": 7,
+        "endDay": 21
+      },
+      {
+        "slug": "travel",
+        "fragment": "幕间失败的夜追血月",
+        "category": "幕间",
+        "title": "“失败”的夜追血月",
+        "year": 2025,
+        "beginMonth": 9,
+        "beginDay": 8
+      },
+      {
+        "slug": "travel",
+        "fragment": "秋季杭州行",
+        "category": "幕间",
+        "title": "秋季杭州行",
+        "year": 2025,
+        "beginMonth": 9,
+        "beginDay": 12,
+        "endMonth": 9,
+        "endDay": 15
+      },
+      {
+        "slug": "travel",
+        "fragment": "幕间计划中的2026日本行",
+        "category": "幕间",
+        "title": "计划中的2026日本行",
+        "year": 2025,
+        "beginMonth": 2,
+        "beginDay": 1
+      },
+      {
+        "slug": "travel",
+        "fragment": "幕间计划中的2026日本行",
+        "category": "幕间",
+        "title": "计划中的2026日本行",
+        "year": 2025,
+        "beginMonth": 8,
+        "beginDay": 15
+      },
+      {
+        "slug": "travel",
+        "fragment": "2025国庆后西北自驾",
+        "category": "幕间",
+        "title": "国庆后西北自驾",
+        "year": 2025,
+        "beginMonth": 10,
+        "beginDay": 6,
+        "endMonth": 10,
+        "endDay": 11
+      },
+      {
+        "slug": "gear",
+        "fragment": "换了台iphone-16-pro",
+        "category": "杂事",
+        "title": "换了台 iPhone 16 Pro",
+        "year": 2025,
+        "beginMonth": 2,
+        "beginDay": 1
+      },
+      {
+        "slug": "gear",
+        "fragment": "买了台macbook-pro",
+        "category": "杂事",
+        "title": "买了台 MacBook Pro",
+        "year": 2025,
+        "beginMonth": 6,
+        "beginDay": 30
+      },
+      {
+        "slug": "gear",
+        "fragment": "osmo-action-4",
+        "category": "杂事",
+        "title": "入手 OSMO Action 4",
+        "year": 2025,
+        "beginMonth": 10,
+        "beginDay": 5
+      },
+      {
+        "slug": "gear",
+        "fragment": "一副蓝牙耳机",
+        "category": "杂事",
+        "title": "预购 AirPods Pro 3",
+        "year": 2025,
+        "beginMonth": 9,
+        "beginDay": 19
+      },
+      {
+        "slug": "practice",
+        "fragment": "cryo-em-lab学生助理",
+        "category": "主线",
+        "title": "Cryo-EM 实验室学生助理",
+        "year": 2025,
+        "beginMonth": 3,
+        "beginDay": 11,
+        "endMonth": 7,
+        "endDay": 14
+      },
+      {
+        "slug": "practice",
+        "fragment": "暑期实习",
+        "category": "主线",
+        "title": "暑期实习",
+        "year": 2025,
+        "beginMonth": 8,
+        "beginDay": 1,
+        "endMonth": 9,
+        "endDay": 1
+      },
+      {
+        "slug": "practice",
+        "fragment": "peer-tutor",
+        "category": "主线",
+        "title": "Peer Tutor 值班答疑",
+        "year": 2025,
+        "beginMonth": 9,
+        "beginDay": 1,
+        "endMonth": 12,
+        "endDay": 15
+      },
+      {
+        "slug": "projects",
+        "fragment": "the-arc-programming-language",
+        "category": "项目",
+        "title": "Arc：Hello, world!",
+        "year": 2025,
+        "beginMonth": 2,
+        "beginDay": 6
+      },
+      {
+        "slug": "projects",
+        "fragment": "the-arc-programming-language",
+        "category": "项目",
+        "title": "Arc：reboot 合并",
+        "year": 2025,
+        "beginMonth": 5,
+        "beginDay": 31
+      },
+      {
+        "slug": "projects",
+        "fragment": "lambdanodes",
+        "category": "项目",
+        "title": "LambdaNodes 48h 原型",
+        "year": 2025,
+        "beginMonth": 4,
+        "beginDay": 14,
+        "endMonth": 4,
+        "endDay": 15
+      },
+      {
+        "slug": "projects",
+        "fragment": "skat",
+        "category": "项目",
+        "title": "Skat 线上版开坑",
+        "year": 2025,
+        "beginMonth": 11,
+        "beginDay": 10
+      },
+      {
+        "slug": "learn",
+        "fragment": "rustchinaconf-2025",
+        "category": "幕间",
+        "title": "RustChinaConf 2025",
+        "year": 2025,
+        "beginMonth": 9,
+        "beginDay": 12,
+        "endMonth": 9,
+        "endDay": 15
+      },
+      {
+        "slug": "learn",
+        "fragment": "claws-2025",
+        "category": "幕间",
+        "title": "CLAWS 2025 讲座",
+        "year": 2025,
+        "beginMonth": 12,
+        "beginDay": 1
+      },
+      {
+        "slug": "learn",
+        "fragment": "摄影社的冬季摄影交流会",
+        "category": "幕间",
+        "title": "摄影社冬季交流会",
+        "year": 2025,
+        "beginMonth": 11,
+        "beginDay": 30
+      },
+      {
+        "slug": "learn",
+        "fragment": "skat卡牌游戏",
+        "category": "幕间",
+        "title": "Skat 卡牌入门",
+        "year": 2025,
+        "beginMonth": 11,
+        "beginDay": 1
+      }
+    ]
+  },
+  "remark": "需要提醒读者的是，年度总结由于需要公开，不会包含过多私人性质的内容，如对某人的观点或激进的看法。\n年度总结仅提供回忆的入口，正如《去月球》中探访更早的记忆需要一个媒介。"
+}
