@@ -125,13 +125,13 @@ export default async function ArticlePage({
         collection={year}
         collectionHref={buildLocalePath(locale, year)}
       />
-      <div className="container mx-auto mt-8 lg:mt-16 mb-8 px-4 md:px-12">
-        <div className="flex gap-x-20">
+      <div className="container mx-auto mt-6 sm:mt-8 lg:mt-16 mb-8 px-4 sm:px-6 md:px-12">
+        <div className="flex gap-x-12 lg:gap-x-20">
           <div className="flex flex-col flex-1 min-w-0 *:max-w-4xl">
             {frontmatter && (
-              <div className="mb-8 flex flex-col gap-y-4">
+              <div className="mb-6 sm:mb-8 flex flex-col gap-y-3 sm:gap-y-4">
                 <h1
-                  className={`text-3xl sm:text-4xl lg:text-5xl font-serif ${notoSerif.className} font-bold`}
+                  className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif ${notoSerif.className} font-bold leading-tight`}
                 >
                   {frontmatter.title}
                 </h1>
@@ -147,14 +147,14 @@ export default async function ArticlePage({
 
                 {frontmatter.description ? (
                   <div
-                    className={`border border-gray-300 rounded-md p-4 bg-gray-50 flex flex-row gap-x-2 ${notoSans.className}`}
+                    className={`border border-gray-300 rounded-md p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className}`}
                   >
-                    <PencilRuler className="translate-y-1" />
-                    <div className="flex flex-col gap-y-2">
-                      <h4 className="text-neutral-800">
+                    <PencilRuler className="translate-y-1 shrink-0 w-4 h-4 sm:w-5 sm:h-5" />
+                    <div className="flex flex-col gap-y-1.5 sm:gap-y-2 min-w-0">
+                      <h4 className="text-neutral-800 text-sm sm:text-base font-medium">
                         {dictionary.articlePage.descriptionLabel}
                       </h4>
-                      <p className="text-neutral-500">
+                      <p className="text-neutral-500 text-sm sm:text-base break-words">
                         {frontmatter.description}
                       </p>
                     </div>
@@ -190,7 +190,7 @@ export default async function ArticlePage({
               />
             )}
           </div>
-          <aside className="sticky top-30 h-fit w-64 shrink-0 max-lg:hidden flex flex-col gap-y-8">
+          <aside className="sticky top-20 h-fit w-56 lg:w-64 shrink-0 max-lg:hidden flex flex-col gap-y-6 lg:gap-y-8">
             <TableOfContents
               toc={toc ?? []}
               collectionTimelineJson={JSON.stringify(collectionTimeline)}
@@ -204,7 +204,7 @@ export default async function ArticlePage({
           </aside>
         </div>
       </div>
-      <div className="fixed bottom-8 right-8 md:hidden inline-flex flex-col gap-y-2 z-50">
+      <div className="fixed bottom-6 right-4 sm:bottom-8 sm:right-8 lg:hidden inline-flex flex-col gap-y-2 z-50 safe-area-inset-bottom">
         <ReturnToTop
           thresholdPercentage={15}
           className="shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 transition-colors cursor-pointer"

@@ -26,16 +26,16 @@ export default async function Home({
 
   return (
     <main
-      className={`${notoSans.className} flex flex-1 flex-col my-8 justify-center container px-4 md:px-6 lg:px-8 mx-auto -translate-y-12`}
+      className={`${notoSans.className} flex flex-1 flex-col my-6 sm:my-8 justify-center container px-4 sm:px-6 md:px-8 lg:px-12 mx-auto -translate-y-8 sm:-translate-y-12`}
     >
       <NavbarTitleSetter title={dictionary.common.brandFull} />
-      <h2 className="mb-2 text-lg md:text-xl">
+      <h2 className="mb-2 text-base sm:text-lg md:text-xl text-neutral-600">
         {dictionary.home.welcomeHeading}
       </h2>
-      <h1 className="mb-6 md:mb-8 text-3xl md:text-4xl lg:text-5xl font-bold">
+      <h1 className="mb-4 sm:mb-6 md:mb-8 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
         {dictionary.home.heroTitle}
       </h1>
-      <div className="flex flex-row items-center gap-x-3 flex-wrap">
+      <div className="flex flex-row items-center gap-2 sm:gap-x-3 flex-wrap">
         {years.map((year) => (
           <Link
             key={year}

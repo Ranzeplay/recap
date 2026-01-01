@@ -116,7 +116,7 @@ function Scrubber({
   return (
     <div
       ref={ref}
-      className="w-[75vw] h-6 rounded-md relative cursor-crosshair"
+      className="w-[85vw] sm:w-[75vw] h-5 sm:h-6 rounded-md relative cursor-crosshair touch-none"
       role="slider"
       aria-label={ariaLabel}
       aria-valuemin={0}
@@ -181,14 +181,14 @@ function Scrubber({
       />
       {visible && markerX != null && eventsInMonth.length > 0 && (
         <div
-          className="absolute top-6 bg-white border border-neutral-300 rounded shadow-lg p-3 z-100 min-w-50"
+          className="absolute top-5 sm:top-6 bg-white border border-neutral-300 rounded shadow-lg p-2 sm:p-3 z-100 min-w-40 sm:min-w-50"
           style={{
             left: `${markerX}px`,
             transform: "translateX(-50%)",
-            width: "min(75vw, 40rem)",
+            width: "min(85vw, 40rem)",
           }}
         >
-          <p className="mb-1">{dayjs.months()[selectedMonth - 1]}</p>
+          <p className="mb-1 text-sm sm:text-base font-medium">{dayjs.months()[selectedMonth - 1]}</p>
           <div
             ref={columnsRef}
             className="overflow-x-auto w-full"
@@ -204,18 +204,18 @@ function Scrubber({
               setScrollValue(nextValue);
             }}
           >
-            <div className="flex gap-4 flex-nowrap w-max">
+            <div className="flex gap-3 sm:gap-4 flex-nowrap w-max">
               {columns.map((columnEvents, columnIndex) => (
                 <div
                   key={`column-${columnIndex.toString()}`}
                   className="space-y-1"
-                  style={{ flex: "0 0 32rem" }}
+                  style={{ flex: "0 0 min(28rem, 70vw)" }}
                 >
                   {columnEvents.map((event, i) => (
                     <Link
                       key={`${columnIndex.toString()}-${i.toString()}`}
                       href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
-                      className="block text-sm text-neutral-600 hover:text-neutral-800 transition-all hover:underline whitespace-nowrap"
+                      className="block text-xs sm:text-sm text-neutral-600 hover:text-neutral-800 transition-all hover:underline truncate"
                       onClick={closeDialog}
                     >
                       {event.title}
@@ -286,14 +286,14 @@ export default function TimelineOverlay({
         onClose={() => setIsOpen(false)}
         className="relative z-9999"
       >
-        <div className="fixed inset-0 flex w-screen items-center justify-center p-4 bg-white/50 backdrop-blur-sm">
+        <div className="fixed inset-0 flex w-screen items-center justify-center p-3 sm:p-4 bg-white/50 backdrop-blur-sm">
           <DialogPanel
-            className="space-y-8 bg-white p-6 rounded-xl border border-neutral-200 shadow-lg"
+            className="space-y-4 sm:space-y-8 bg-white p-4 sm:p-6 rounded-xl border border-neutral-200 shadow-lg max-w-[95vw] sm:max-w-none overflow-hidden"
             onClick={() => setVisible(false)}
           >
-            <div className="flex flex-col gap-y-2">
-              <DialogTitle className="font-bold">{labels.title}</DialogTitle>
-              <Description className="text-neutral-500">
+            <div className="flex flex-col gap-y-1.5 sm:gap-y-2">
+              <DialogTitle className="font-bold text-base sm:text-lg">{labels.title}</DialogTitle>
+              <Description className="text-neutral-500 text-sm sm:text-base">
                 {labels.description}
               </Description>
             </div>
@@ -307,7 +307,7 @@ export default function TimelineOverlay({
             />
             <div className="flex flex-row-reverse gap-4">
               <Button
-                className="px-4 py-2 bg-neutral-50 rounded cursor-pointer hover:bg-neutral-100 shadow transition-all"
+                className="px-3 sm:px-4 py-2 bg-neutral-50 rounded cursor-pointer hover:bg-neutral-100 shadow transition-all text-sm sm:text-base touch-target"
                 onClick={() => setIsOpen(false)}
               >
                 {labels.close}

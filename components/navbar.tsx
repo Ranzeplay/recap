@@ -141,9 +141,9 @@ export const Navbar = ({
   const collectionsHref = buildLocalePath(locale, "collections");
 
   return (
-    <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70">
-      <div className="h-14 w-full backdrop-blur-md bg-neutral-100/60">
-        <div className="flex flex-row items-center justify-between mx-auto w-full h-full px-4 md:px-6">
+    <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70 safe-area-inset-top">
+      <div className="h-12 sm:h-14 w-full backdrop-blur-md bg-neutral-100/60">
+        <div className="flex flex-row items-center justify-between mx-auto w-full h-full px-3 sm:px-4 md:px-6">
           <div className="flex grow items-center md:gap-x-5 w-full translate-y-0.5 text-sm">
             <Link
               href={homeHref}
@@ -155,7 +155,7 @@ export const Navbar = ({
             {showTitle ? (
               <span
                 title={title}
-                className={`transition-opacity duration-300 ease-in-out truncate flex-1 min-w-0 ${titleShownOnce ? "opacity-100" : "opacity-0"} ${notoSans.className} text-lg font-medium`}
+                className={`transition-opacity duration-300 ease-in-out truncate flex-1 min-w-0 ${titleShownOnce ? "opacity-100" : "opacity-0"} ${notoSans.className} text-base sm:text-lg font-medium`}
               >
                 {title}
               </span>
@@ -188,11 +188,11 @@ export const Navbar = ({
             />
             <button
               type="button"
-              className="max-md:flex text-neutral-500 hover:text-neutral-900 transition-all p-2 md:hidden"
+              className="max-md:flex text-neutral-500 hover:text-neutral-900 transition-all p-2 md:hidden touch-target"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={labels.openMenu}
             >
-              <MenuIcon size={24} />
+              <MenuIcon size={22} className="sm:w-6 sm:h-6" />
             </button>
           </div>
         </div>
@@ -325,13 +325,6 @@ function MobileNavbar({
               {labels.home}
             </Link>
             <Link
-              href={timelineHref}
-              className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
-              onClick={() => setIsOpen(false)}
-            >
-              {labels.timeline}
-            </Link>
-            <Link
               href={collectionsHref}
               className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
               onClick={() => setIsOpen(false)}
@@ -339,16 +332,13 @@ function MobileNavbar({
               {labels.collections}
             </Link>
             {collection && collectionHref && (
-              <>
-                <span className="text-neutral-400">/</span>
-                <Link
-                  href={collectionHref}
-                  className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
-                  onClick={() => setIsOpen(false)}
-                >
-                  {collection}
-                </Link>
-              </>
+              <Link
+                href={collectionHref}
+                className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+                onClick={() => setIsOpen(false)}
+              >
+                {collection}
+              </Link>
             )}
           </div>
           <div className="p-4 flex justify-end">

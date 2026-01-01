@@ -99,19 +99,19 @@ export default function Timeline({
 
 
   return (
-    <div className="relative w-full mb-18">
+    <div className="relative w-full mb-12 sm:mb-18">
       <div className="flex">
         {/* Category labels - fixed on left, doesn't scroll */}
-        <div className="w-32 shrink-0 z-100 bg-neutral-100/40 backdrop-blur-lg">
+        <div className="w-20 sm:w-28 md:w-32 shrink-0 z-100 bg-neutral-100/40 backdrop-blur-lg">
           {/* Spacer for month header row */}
-          <div className="h-12 border-b border-neutral-300" />
+          <div className="h-10 sm:h-12 border-b border-neutral-300" />
           {categoryRowInfo.map(({ category, maxRows }) => (
             <div
               key={category}
               className="flex items-center border-b border-neutral-300"
               style={{ height: `${maxRows * rowHeight}px` }}
             >
-              <span className="px-3 py-1 font-semibold tracking-wider text-sm">
+              <span className="px-2 sm:px-3 py-1 font-semibold tracking-wider text-xs sm:text-sm line-clamp-2">
                 {category}
               </span>
             </div>
@@ -119,18 +119,19 @@ export default function Timeline({
         </div>
 
         {/* Timeline content area - scrollable horizontally */}
-        <div className="overflow-x-auto flex-1">
-          <div className="min-w-[300vw] relative">
+        <div className="overflow-x-auto flex-1 scrollbar-hide">
+          <div className="min-w-[500vw] sm:min-w-[400vw] md:min-w-[300vw] relative">
           {/* Month markers at top */}
-          <div className="h-12 relative border-b border-neutral-300">
+          <div className="h-10 sm:h-12 relative border-b border-neutral-300">
             {dayjs.months().map((month, i) => (
               <div
                 key={month}
                 className="absolute top-0 h-full flex items-center"
                 style={{ left: `${(i / 12) * 100}%` }}
               >
-                <span className="font-medium text-neutral-400 tracking-wide text-sm pl-3">
-                  {month}
+                <span className="font-medium text-neutral-400 tracking-wide text-xs sm:text-sm pl-2 sm:pl-3">
+                  <span className="hidden sm:inline">{month}</span>
+                  <span className="sm:hidden">{month.slice(0, 3)}</span>
                 </span>
               </div>
             ))}

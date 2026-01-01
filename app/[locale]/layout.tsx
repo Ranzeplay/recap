@@ -33,7 +33,7 @@ export default async function LocaleLayout({
           brandShort={dictionary.common.brandShort}
           labels={dictionary.navbar}
         />
-        <div className="flex-1 mt-14 flex flex-col *:grow *:flex-col *:flex">
+        <div className="flex-1 mt-12 sm:mt-14 flex flex-col *:grow *:flex-col *:flex">
           {children}
         </div>
         <Footer

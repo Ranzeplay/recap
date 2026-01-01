@@ -78,23 +78,23 @@ export default async function Page({
         collection={year}
         collectionHref={buildLocalePath(locale, year)}
       />
-      <div className="container mx-auto mt-16 mb-8 px-4 md:px-12 flex flex-col gap-y-24">
-        <div className="flex flex-col gap-y-12">
-          <h1 className={`text-5xl font-bold ${notoSerif.className}`}>
+      <div className="container mx-auto mt-8 sm:mt-12 lg:mt-16 mb-8 px-4 sm:px-6 md:px-12 flex flex-col gap-y-12 sm:gap-y-16 lg:gap-y-24">
+        <div className="flex flex-col gap-y-8 sm:gap-y-12">
+          <h1 className={`text-3xl sm:text-4xl lg:text-5xl font-bold ${notoSerif.className}`}>
             {collectionTitle}
           </h1>
 
           {meta?.remark ? (
             <div
-              className={`border border-gray-300 rounded-md p-4 bg-gray-50 flex flex-row gap-x-2 ${notoSans.className}`}
+              className={`border border-gray-300 rounded-md p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className}`}
             >
-              <PencilRuler />
-              <div className="flex flex-col gap-y-2">
-                <h4 className="text-neutral-800">
+              <PencilRuler className="shrink-0 w-4 h-4 sm:w-5 sm:h-5" />
+              <div className="flex flex-col gap-y-1.5 sm:gap-y-2 min-w-0">
+                <h4 className="text-neutral-800 text-sm sm:text-base font-medium">
                   {dictionary.yearPage.remarkLabel}
                 </h4>
                 <p
-                  className="text-neutral-500"
+                  className="text-neutral-500 text-sm sm:text-base overflow-wrap-break-word"
                   dangerouslySetInnerHTML={{
                     __html: meta.remark.replace(/\n/g, "<br />"),
                   }}
@@ -102,19 +102,19 @@ export default async function Page({
               </div>
             </div>
           ) : (
-            <div className="h-1 w-full bg-neutral-300"></div>
+            <div className="h-0.5 sm:h-1 w-full bg-neutral-300"></div>
           )}
 
-          <div className="flex flex-col gap-y-8">
-            <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
+          <div className="flex flex-col gap-y-4 sm:gap-y-6 lg:gap-y-8">
+            <h2 className={`text-2xl sm:text-3xl font-bold ${notoSerif.className}`}>
               {dictionary.yearPage.articlesHeading}
             </h2>
-            <ul className="ml-2 gap-y-2 flex flex-col">
+            <ul className="ml-2 gap-y-2 sm:gap-y-3 flex flex-col">
               {entries.map((entry) => (
                 <li key={entry.slug}>
                   <Link
                     href={buildLocalePath(locale, year, entry.slug)}
-                    className="hover:underline hover:text-black text-neutral-700 w-fit"
+                    className="underline hover:text-black text-neutral-700 w-fit transition-colors"
                   >
                     {entry.title}
                   </Link>
@@ -131,8 +131,8 @@ export default async function Page({
           </div>
         </div>
         {(collectionTimeline?.events?.length || 0) > 0 && (
-          <div className="flex flex-col gap-y-24">
-            <h2 className={`text-3xl font-bold ${notoSerif.className}`}>
+          <div className="flex flex-col gap-y-8 sm:gap-y-6 lg:gap-y-12">
+            <h2 className={`text-2xl sm:text-3xl font-bold ${notoSerif.className}`}>
               {dictionary.yearPage.timelineHeading}
             </h2>
             <Timeline
