@@ -5,6 +5,7 @@ import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import Link from "next/link";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
+import { ScrollReveal } from "@/components/scrollReveal";
 import Timeline from "@/components/timeline";
 import { type Locale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
@@ -80,13 +81,13 @@ export default async function Page({
       />
       <div className="container mx-auto mt-8 sm:mt-12 lg:mt-16 mb-8 px-4 sm:px-6 md:px-12 flex flex-col gap-y-12 sm:gap-y-16 lg:gap-y-24">
         <div className="flex flex-col gap-y-8 sm:gap-y-12">
-          <h1 className={`text-3xl sm:text-4xl lg:text-5xl font-bold ${notoSerif.className}`}>
+          <h1 className={`text-3xl sm:text-4xl lg:text-5xl font-bold ${notoSerif.className} animate-fade-in-up opacity-0`}>
             {collectionTitle}
           </h1>
 
           {meta?.remark ? (
             <div
-              className={`border border-gray-300 rounded-md p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className}`}
+              className={`border border-gray-300 rounded-md p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-100 card-hover`}
             >
               <PencilRuler className="shrink-0 w-4 h-4 sm:w-5 sm:h-5" />
               <div className="flex flex-col gap-y-1.5 sm:gap-y-2 min-w-0">
@@ -106,40 +107,49 @@ export default async function Page({
           )}
 
           <div className="flex flex-col gap-y-4 sm:gap-y-6 lg:gap-y-8">
-            <h2 className={`text-2xl sm:text-3xl font-bold ${notoSerif.className}`}>
+            <h2 className={`text-2xl sm:text-3xl font-bold ${notoSerif.className} animate-fade-in-up opacity-0 animation-delay-200`}>
               {dictionary.yearPage.articlesHeading}
             </h2>
             <ul className="ml-2 gap-y-2 sm:gap-y-3 flex flex-col">
-              {entries.map((entry) => (
-                <li key={entry.slug}>
-                  <Link
-                    href={buildLocalePath(locale, year, entry.slug)}
-                    className="underline hover:text-black text-neutral-700 w-fit transition-colors"
-                  >
-                    {entry.title}
-                  </Link>
-                  {"entries" in entry && entry.entries.length > 0 && (
-                    <CollectionList
-                      collections={[entry as Collection]}
-                      isTopLevel={false}
-                      locale={locale}
-                    />
-                  )}
-                </li>
+              {entries.map((entry, index) => (
+                <ScrollReveal
+                  key={entry.slug}
+                  animation="fade-in-left"
+                  delay={index * 50}
+                  className=""
+                >
+                  <li>
+                    <Link
+                      href={buildLocalePath(locale, year, entry.slug)}
+                      className="link-underline hover:text-black text-neutral-700 w-fit transition-colors"
+                    >
+                      {entry.title}
+                    </Link>
+                    {"entries" in entry && entry.entries.length > 0 && (
+                      <CollectionList
+                        collections={[entry as Collection]}
+                        isTopLevel={false}
+                        locale={locale}
+                      />
+                    )}
+                  </li>
+                </ScrollReveal>
               ))}
             </ul>
           </div>
         </div>
         {(collectionTimeline?.events?.length || 0) > 0 && (
-          <div className="flex flex-col gap-y-8 sm:gap-y-6 lg:gap-y-12">
-            <h2 className={`text-2xl sm:text-3xl font-bold ${notoSerif.className}`}>
-              {dictionary.yearPage.timelineHeading}
-            </h2>
-            <Timeline
-              timeline={collectionTimeline ?? ({} as TimelineMeta)}
-              locale={locale}
-            />
-          </div>
+          <ScrollReveal animation="fade-in-up" delay={100}>
+            <div className="flex flex-col gap-y-8 sm:gap-y-6 lg:gap-y-12">
+              <h2 className={`text-2xl sm:text-3xl font-bold ${notoSerif.className}`}>
+                {dictionary.yearPage.timelineHeading}
+              </h2>
+              <Timeline
+                timeline={collectionTimeline ?? ({} as TimelineMeta)}
+                locale={locale}
+              />
+            </div>
+          </ScrollReveal>
         )}
       </div>
     </>

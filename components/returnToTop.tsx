@@ -44,7 +44,7 @@ export default function ReturnToTop({
     <button
       type="button"
       onClick={scrollToTop}
-      className={className}
+      className={`${className} animate-fade-in-up btn-press`}
       aria-label={ariaLabel}
     >
       {children}

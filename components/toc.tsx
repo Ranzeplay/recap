@@ -99,21 +99,21 @@ export const TableOfContents = ({
         {showTimelineControl && (
           <TimelineOverlay
             timelineEnc={collectionTimelineJson}
-            className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
+            className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm group"
             locale={locale}
             labels={timelineOverlayLabels}
           >
-            <Menu size={16} />
+            <Menu size={16} className="group-hover:animate-bounce-subtle" />
             <span className="text-sm">{labels.timelineLabel}</span>
           </TimelineOverlay>
         )}
 
         <ReturnToTop
           thresholdPercentage={15}
-          className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm"
+          className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm group"
           ariaLabel={labels.backToTopLabel}
         >
-          <ArrowUp size={16} />
+          <ArrowUp size={16} className="group-hover:animate-bounce-subtle" />
           <span className="text-sm">{labels.backToTopLabel}</span>
         </ReturnToTop>
       </div>
@@ -134,12 +134,16 @@ const TocList = ({
     <ul
       className={`flex flex-col gap-y-1.5 text-sm text-neutral-400 ${className ?? ""}`}
     >
-      {items.map((item) => (
-        <li key={item.id} className="flex flex-col gap-y-1.5">
+      {items.map((item, index) => (
+        <li
+          key={item.id}
+          className="flex flex-col gap-y-1.5 animate-fade-in-left opacity-0"
+          style={{ animationDelay: `${index * 50}ms` }}
+        >
           <a
             href={`#${item.id}`}
-            className={`hover:text-neutral-700 transition-colors hover:underline ${
-              activeId === item.id ? "text-neutral-800" : ""
+            className={`link-underline transition-all duration-200 ${
+              activeId === item.id ? "text-neutral-800 translate-x-1" : "hover:text-neutral-700"
             }`}
           >
             {item.value}

@@ -163,7 +163,7 @@ export default function Timeline({
                   return (
                     <div
                       key={i.toString()}
-                      className="absolute hover:z-40 transition-all py-1"
+                      className="absolute hover:z-40 transition-all py-1 animate-fade-in opacity-0"
                       style={{
                         top: `${rowIndex * rowHeight}px`,
                         height: `${rowHeight}px`,
@@ -173,11 +173,12 @@ export default function Timeline({
                           : "auto",
                         minWidth: "120px",
                         maxWidth: hasEndDate ? undefined : "180px",
+                        animationDelay: `${i * 50}ms`,
                       }}
                     >
                       {/* Event card */}
                       <div
-                        className="group bg-white border border-neutral-200 rounded-xl p-3 shadow-sm hover:border-neutral-300 duration-200 hover:shadow-lg transition-all h-full overflow-hidden"
+                        className="group bg-white border border-neutral-200 rounded-xl p-3 shadow-sm hover:border-neutral-300 duration-200 hover:shadow-lg hover:-translate-y-0.5 transition-all h-full overflow-hidden"
                       >
                         <Link
                           href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}

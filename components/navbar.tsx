@@ -147,7 +147,7 @@ export const Navbar = ({
           <div className="flex grow items-center md:gap-x-5 w-full translate-y-0.5 text-sm">
             <Link
               href={homeHref}
-              className="font-semibold font-serif text-xl text-black mr-4"
+              className="font-semibold font-serif text-xl text-black mr-4 transition-transform duration-200 hover:scale-105"
             >
               {brandShort}
             </Link>
@@ -165,14 +165,14 @@ export const Navbar = ({
               >
                 <Link
                   href={collectionsHref}
-                  className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+                  className="link-underline text-neutral-600 hover:text-neutral-900 transition-colors"
                 >
                   {labels.collections}
                 </Link>
                 {collection && collectionHref && (
                   <Link
                     href={collectionHref}
-                    className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all truncate min-w-0"
+                    className="link-underline text-neutral-600 hover:text-neutral-900 transition-colors truncate min-w-0"
                   >
                     {collection}
                   </Link>
@@ -309,24 +309,26 @@ function MobileNavbar({
           <div className="flex flex-row-reverse justify-between p-4 items-center">
             <button
               onClick={() => setIsOpen(false)}
-              className="p-2"
+              className="p-2 transition-transform duration-200 hover:rotate-90"
               aria-label={labels.closeMenu}
               type="button"
             >
               <X size={24} />
             </button>
           </div>
-          <div className="p-6 space-y-4 overflow-y-auto flex-1 underline flex flex-col gap-y-4">
+          <div className="p-6 space-y-4 overflow-y-auto flex-1 flex flex-col gap-y-4">
             <Link
               href={homeHref}
-              className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+              className="link-underline text-neutral-600 hover:text-neutral-900 transition-all animate-fade-in-left opacity-0"
+              style={{ animationDelay: '100ms' }}
               onClick={() => setIsOpen(false)}
             >
               {labels.home}
             </Link>
             <Link
               href={collectionsHref}
-              className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+              className="link-underline text-neutral-600 hover:text-neutral-900 transition-all animate-fade-in-left opacity-0"
+              style={{ animationDelay: '150ms' }}
               onClick={() => setIsOpen(false)}
             >
               {labels.collections}
@@ -334,7 +336,8 @@ function MobileNavbar({
             {collection && collectionHref && (
               <Link
                 href={collectionHref}
-                className="hover:underline text-neutral-600 hover:text-neutral-900 transition-all"
+                className="link-underline text-neutral-600 hover:text-neutral-900 transition-all animate-fade-in-left opacity-0"
+                style={{ animationDelay: '200ms' }}
                 onClick={() => setIsOpen(false)}
               >
                 {collection}

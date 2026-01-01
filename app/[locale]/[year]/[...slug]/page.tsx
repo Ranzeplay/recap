@@ -3,9 +3,11 @@ import { ArrowUp, Calendar, Menu, PencilRuler } from "lucide-react";
 import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import type { ComponentType } from "react";
 import NotFound from "@/app/not-found";
+import ArticleContent from "@/components/articleContent";
 import ArticleMetadata from "@/components/articleMetadata";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import ReturnToTop from "@/components/returnToTop";
+import { ScrollReveal } from "@/components/scrollReveal";
 import TimelineOverlay from "@/components/timelineOverlay";
 import TableOfContents from "@/components/toc";
 import { dayjsLocaleMap, type Locale, locales } from "@/lib/i18n/config";
@@ -131,14 +133,14 @@ export default async function ArticlePage({
             {frontmatter && (
               <div className="mb-6 sm:mb-8 flex flex-col gap-y-3 sm:gap-y-4">
                 <h1
-                  className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif ${notoSerif.className} font-bold leading-tight`}
+                  className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif ${notoSerif.className} font-bold leading-tight animate-fade-in-up opacity-0`}
                 >
                   {frontmatter.title}
                 </h1>
 
                 {formattedCreatedAt && (
                   <div
-                    className={`flex flex-row gap-x-2 text-neutral-500 items-center ${notoSans.className}`}
+                    className={`flex flex-row gap-x-2 text-neutral-500 items-center ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-100`}
                   >
                     <Calendar size={20} />
                     <p>{formattedCreatedAt}</p>
@@ -147,7 +149,7 @@ export default async function ArticlePage({
 
                 {frontmatter.description ? (
                   <div
-                    className={`border border-gray-300 rounded-md p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className}`}
+                    className={`border border-gray-300 rounded-md p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-200 card-hover`}
                   >
                     <PencilRuler className="translate-y-1 shrink-0 w-4 h-4 sm:w-5 sm:h-5" />
                     <div className="flex flex-col gap-y-1.5 sm:gap-y-2 min-w-0">
@@ -165,29 +167,35 @@ export default async function ArticlePage({
               </div>
             )}
 
-            <article
-              className={`prose prose-neutral max-w-none ${notoSerif.className}`}
-            >
-              {Content && <Content />}
-            </article>
+            <ArticleContent>
+              <article
+                className={`prose prose-neutral max-w-none ${notoSerif.className}`}
+              >
+                {Content && <Content />}
+              </article>
+            </ArticleContent>
 
             {formattedUpdatedAt && (
-              <div
-                className={`mt-16 border-t pt-4 text-neutral-500 ${notoSans.className}`}
-              >
-                {dictionary.articlePage.lastUpdatedPrefix} {formattedUpdatedAt}
-              </div>
+              <ScrollReveal animation="fade-in-up" delay={100}>
+                <div
+                  className={`mt-16 border-t pt-4 text-neutral-500 ${notoSans.className}`}
+                >
+                  {dictionary.articlePage.lastUpdatedPrefix} {formattedUpdatedAt}
+                </div>
+              </ScrollReveal>
             )}
 
             {frontmatter && (
-              <ArticleMetadata
-                props={{
-                  ...frontmatter,
-                  createdAt: createdAtValue,
-                  updatedAt: updatedAtValue,
-                }}
-                labels={dictionary.articleMetadata}
-              />
+              <ScrollReveal animation="fade-in-up" delay={200}>
+                <ArticleMetadata
+                  props={{
+                    ...frontmatter,
+                    createdAt: createdAtValue,
+                    updatedAt: updatedAtValue,
+                  }}
+                  labels={dictionary.articleMetadata}
+                />
+              </ScrollReveal>
             )}
           </div>
           <aside className="sticky top-20 h-fit w-56 lg:w-64 shrink-0 max-lg:hidden flex flex-col gap-y-6 lg:gap-y-8">
