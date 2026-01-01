@@ -58,13 +58,13 @@ export const ArticleMetadata = ({
             {props.createdAt && (
               <li className="flex flex-row gap-x-1">
                 <p className="font-bold">{labels.createdAt}:</p>
-                <p>{new Date(props.createdAt).toLocaleDateString()}</p>
+                <p>{new Date(props.createdAt).toLocaleString()}</p>
               </li>
             )}
             {props.updatedAt && (
               <li className="flex flex-row gap-x-1">
                 <p className="font-bold">{labels.updatedAt}:</p>
-                <p>{new Date(props.updatedAt).toLocaleDateString()}</p>
+                <p>{new Date(props.updatedAt).toLocaleString()}</p>
               </li>
             )}
           </ul>

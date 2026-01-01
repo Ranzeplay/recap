@@ -181,7 +181,11 @@ export default async function ArticlePage({
 
             {frontmatter && (
               <ArticleMetadata
-                props={frontmatter}
+                props={{
+                  ...frontmatter,
+                  createdAt: createdAtValue,
+                  updatedAt: updatedAtValue,
+                }}
                 labels={dictionary.articleMetadata}
               />
             )}
