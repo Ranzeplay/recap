@@ -31,12 +31,16 @@ export const Footer = ({ brandName, copyrightLabel, labels }: FooterProps) => {
         - {brandName}
       </p>
       {process.env.NEXT_PUBLIC_NODE_ENV === "production" ? (
-        <p className={`text-xs ${jetbrainsMono.className} text-neutral-500 text-center md:text-right`}>
+        <p
+          className={`text-xs ${jetbrainsMono.className} text-neutral-500 text-center md:text-right`}
+        >
           {labels.revisionLabel}: {process.env.NEXT_PUBLIC_COMMIT_HASH} @{" "}
           {process.env.NEXT_PUBLIC_BUILD_TIME}
         </p>
       ) : (
-        <p className={`text-xs ${jetbrainsMono.className} text-neutral-500 text-center md:text-right`}>
+        <p
+          className={`text-xs ${jetbrainsMono.className} text-neutral-500 text-center md:text-right`}
+        >
           {labels.developmentBuild}
         </p>
       )}

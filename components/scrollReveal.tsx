@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 
 type AnimationType =
   | "fade-in"
@@ -55,7 +55,7 @@ export function ScrollReveal({
       {
         threshold,
         rootMargin: "0px 0px -50px 0px",
-      }
+      },
     );
 
     observer.observe(element);
@@ -90,9 +90,10 @@ export function ScrollReveal({
       style={{
         opacity: isVisible ? 1 : 0,
         transform: isVisible ? "none" : getInitialTransform(),
-        transition: hasAnimated || isVisible
-          ? `opacity ${duration}ms ease-out ${delay}ms, transform ${duration}ms ease-out ${delay}ms`
-          : "none",
+        transition:
+          hasAnimated || isVisible
+            ? `opacity ${duration}ms ease-out ${delay}ms, transform ${duration}ms ease-out ${delay}ms`
+            : "none",
       }}
     >
       {children}
@@ -171,7 +172,7 @@ export function ScrollRevealList({
         {
           threshold,
           rootMargin: "0px 0px -30px 0px",
-        }
+        },
       );
 
       observer.observe(element);
@@ -201,9 +202,10 @@ export function ScrollRevealList({
             style={{
               opacity: isVisible ? 1 : 0,
               transform: isVisible ? "none" : getInitialTransform(),
-              transition: hasAnimated || isVisible
-                ? `opacity ${duration}ms ease-out ${index * staggerDelay}ms, transform ${duration}ms ease-out ${index * staggerDelay}ms`
-                : "none",
+              transition:
+                hasAnimated || isVisible
+                  ? `opacity ${duration}ms ease-out ${index * staggerDelay}ms, transform ${duration}ms ease-out ${index * staggerDelay}ms`
+                  : "none",
             }}
           >
             {child}

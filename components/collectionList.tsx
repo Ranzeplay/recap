@@ -21,7 +21,11 @@ function CollectionList({
   locale: Locale;
 }) {
   return (
-    <ul className={isTopLevel ? "space-y-6 sm:space-y-8" : "ml-2 space-y-3 sm:space-y-4"}>
+    <ul
+      className={
+        isTopLevel ? "space-y-6 sm:space-y-8" : "ml-2 space-y-3 sm:space-y-4"
+      }
+    >
       {collections.map((collection, index) => (
         <ScrollReveal
           key={collection.slug}
@@ -47,7 +51,11 @@ function CollectionList({
                   >
                     <li>
                       <Link
-                        href={buildLocalePath(locale, collection.slug, entry.slug)}
+                        href={buildLocalePath(
+                          locale,
+                          collection.slug,
+                          entry.slug,
+                        )}
                         className="link-underline hover:text-black text-neutral-700 w-fit transition-colors text-sm sm:text-base"
                       >
                         {entry.title}

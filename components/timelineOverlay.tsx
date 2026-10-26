@@ -188,7 +188,9 @@ function Scrubber({
             width: "min(85vw, 40rem)",
           }}
         >
-          <p className="mb-1 text-sm sm:text-base font-medium">{dayjs.months()[selectedMonth - 1]}</p>
+          <p className="mb-1 text-sm sm:text-base font-medium">
+            {dayjs.months()[selectedMonth - 1]}
+          </p>
           <div
             ref={columnsRef}
             className="overflow-x-auto w-full"
@@ -292,7 +294,9 @@ export default function TimelineOverlay({
             onClick={() => setVisible(false)}
           >
             <div className="flex flex-col gap-y-1.5 sm:gap-y-2">
-              <DialogTitle className="font-bold text-base sm:text-lg">{labels.title}</DialogTitle>
+              <DialogTitle className="font-bold text-base sm:text-lg">
+                {labels.title}
+              </DialogTitle>
               <Description className="text-neutral-500 text-sm sm:text-base">
                 {labels.description}
               </Description>

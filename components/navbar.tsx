@@ -320,7 +320,7 @@ function MobileNavbar({
             <Link
               href={homeHref}
               className="link-underline text-neutral-600 hover:text-neutral-900 transition-all animate-fade-in-left opacity-0"
-              style={{ animationDelay: '100ms' }}
+              style={{ animationDelay: "100ms" }}
               onClick={() => setIsOpen(false)}
             >
               {labels.home}
@@ -328,7 +328,7 @@ function MobileNavbar({
             <Link
               href={collectionsHref}
               className="link-underline text-neutral-600 hover:text-neutral-900 transition-all animate-fade-in-left opacity-0"
-              style={{ animationDelay: '150ms' }}
+              style={{ animationDelay: "150ms" }}
               onClick={() => setIsOpen(false)}
             >
               {labels.collections}
@@ -337,7 +337,7 @@ function MobileNavbar({
               <Link
                 href={collectionHref}
                 className="link-underline text-neutral-600 hover:text-neutral-900 transition-all animate-fade-in-left opacity-0"
-                style={{ animationDelay: '200ms' }}
+                style={{ animationDelay: "200ms" }}
                 onClick={() => setIsOpen(false)}
               >
                 {collection}

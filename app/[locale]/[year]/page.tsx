@@ -81,7 +81,9 @@ export default async function Page({
       />
       <div className="container mx-auto mt-8 sm:mt-12 lg:mt-16 mb-8 px-4 sm:px-6 md:px-12 flex flex-col gap-y-12 sm:gap-y-16 lg:gap-y-24">
         <div className="flex flex-col gap-y-8 sm:gap-y-12">
-          <h1 className={`text-3xl sm:text-4xl lg:text-5xl font-bold ${notoSerif.className} animate-fade-in-up opacity-0`}>
+          <h1
+            className={`text-3xl sm:text-4xl lg:text-5xl font-bold ${notoSerif.className} animate-fade-in-up opacity-0`}
+          >
             {collectionTitle}
           </h1>
 
@@ -107,7 +109,9 @@ export default async function Page({
           )}
 
           <div className="flex flex-col gap-y-4 sm:gap-y-6 lg:gap-y-8">
-            <h2 className={`text-2xl sm:text-3xl font-bold ${notoSerif.className} animate-fade-in-up opacity-0 animation-delay-200`}>
+            <h2
+              className={`text-2xl sm:text-3xl font-bold ${notoSerif.className} animate-fade-in-up opacity-0 animation-delay-200`}
+            >
               {dictionary.yearPage.articlesHeading}
             </h2>
             <ul className="ml-2 gap-y-2 sm:gap-y-3 flex flex-col">
@@ -141,7 +145,9 @@ export default async function Page({
         {(collectionTimeline?.events?.length || 0) > 0 && (
           <ScrollReveal animation="fade-in-up" delay={100}>
             <div className="flex flex-col gap-y-8 sm:gap-y-6 lg:gap-y-12">
-              <h2 className={`text-2xl sm:text-3xl font-bold ${notoSerif.className}`}>
+              <h2
+                className={`text-2xl sm:text-3xl font-bold ${notoSerif.className}`}
+              >
                 {dictionary.yearPage.timelineHeading}
               </h2>
               <Timeline

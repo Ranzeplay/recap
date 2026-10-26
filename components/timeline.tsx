@@ -97,7 +97,6 @@ export default function Timeline({
     return { category, events, rowIndices, maxRows };
   });
 
-
   return (
     <div className="relative w-full mb-12 sm:mb-18">
       <div className="flex">
@@ -121,79 +120,79 @@ export default function Timeline({
         {/* Timeline content area - scrollable horizontally */}
         <div className="overflow-x-auto flex-1 scrollbar-hide">
           <div className="min-w-[500vw] sm:min-w-[400vw] md:min-w-[300vw] relative">
-          {/* Month markers at top */}
-          <div className="h-10 sm:h-12 relative border-b border-neutral-300">
-            {dayjs.months().map((month, i) => (
-              <div
-                key={month}
-                className="absolute top-0 h-full flex items-center"
-                style={{ left: `${(i / 12) * 100}%` }}
-              >
-                <span className="font-medium text-neutral-400 tracking-wide text-xs sm:text-sm pl-2 sm:pl-3">
-                  <span className="hidden sm:inline">{month}</span>
-                  <span className="sm:hidden">{month.slice(0, 3)}</span>
-                </span>
-              </div>
-            ))}
-          </div>
+            {/* Month markers at top */}
+            <div className="h-10 sm:h-12 relative border-b border-neutral-300">
+              {dayjs.months().map((month, i) => (
+                <div
+                  key={month}
+                  className="absolute top-0 h-full flex items-center"
+                  style={{ left: `${(i / 12) * 100}%` }}
+                >
+                  <span className="font-medium text-neutral-400 tracking-wide text-xs sm:text-sm pl-2 sm:pl-3">
+                    <span className="hidden sm:inline">{month}</span>
+                    <span className="sm:hidden">{month.slice(0, 3)}</span>
+                  </span>
+                </div>
+              ))}
+            </div>
 
-          {/* Vertical grid lines for months */}
-          <div className="absolute top-0 bottom-0 left-0 right-0 pointer-events-none">
-            {dayjs.months().map((month, i) => (
-              <div
-                key={month}
-                className="absolute top-0 bottom-0 border-l border-neutral-300 border-dashed"
-                style={{ left: `${(i / 12) * 100}%` }}
-              />
-            ))}
-          </div>
+            {/* Vertical grid lines for months */}
+            <div className="absolute top-0 bottom-0 left-0 right-0 pointer-events-none">
+              {dayjs.months().map((month, i) => (
+                <div
+                  key={month}
+                  className="absolute top-0 bottom-0 border-l border-neutral-300 border-dashed"
+                  style={{ left: `${(i / 12) * 100}%` }}
+                />
+              ))}
+            </div>
 
-          {/* Category rows */}
-          <div className="relative">
-            {categoryRowInfo.map(({ category, events, rowIndices, maxRows }) => (
-              <div
-                key={category}
-                className="relative border-b border-neutral-200"
-                style={{ height: `${maxRows * rowHeight}px` }}
-              >
-                {/* Events */}
-                {events.map((event, i) => {
-                  const rowIndex = rowIndices[i];
-                  const hasEndDate = !!event.endDatePercentage;
-                  return (
-                    <div
-                      key={i.toString()}
-                      className="absolute hover:z-40 transition-all py-1 animate-fade-in opacity-0"
-                      style={{
-                        top: `${rowIndex * rowHeight}px`,
-                        height: `${rowHeight}px`,
-                        left: `${event.beginDatePercentage * 100}%`,
-                        width: hasEndDate
-                          ? `${(event.endDatePercentage - event.beginDatePercentage) * 100}%`
-                          : "auto",
-                        minWidth: "120px",
-                        maxWidth: hasEndDate ? undefined : "180px",
-                        animationDelay: `${i * 50}ms`,
-                      }}
-                    >
-                      {/* Event card */}
-                      <div
-                        className="group bg-white border border-neutral-200 rounded-xl p-3 shadow-sm hover:border-neutral-300 duration-200 hover:shadow-lg hover:-translate-y-0.5 transition-all h-full overflow-hidden"
-                      >
-                        <Link
-                          href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
-                          className="text-neutral-800 text-sm leading-snug group-hover:text-neutral-900 hover:underline line-clamp-3"
+            {/* Category rows */}
+            <div className="relative">
+              {categoryRowInfo.map(
+                ({ category, events, rowIndices, maxRows }) => (
+                  <div
+                    key={category}
+                    className="relative border-b border-neutral-200"
+                    style={{ height: `${maxRows * rowHeight}px` }}
+                  >
+                    {/* Events */}
+                    {events.map((event, i) => {
+                      const rowIndex = rowIndices[i];
+                      const hasEndDate = !!event.endDatePercentage;
+                      return (
+                        <div
+                          key={i.toString()}
+                          className="absolute hover:z-40 transition-all py-1 animate-fade-in opacity-0"
+                          style={{
+                            top: `${rowIndex * rowHeight}px`,
+                            height: `${rowHeight}px`,
+                            left: `${event.beginDatePercentage * 100}%`,
+                            width: hasEndDate
+                              ? `${(event.endDatePercentage - event.beginDatePercentage) * 100}%`
+                              : "auto",
+                            minWidth: "120px",
+                            maxWidth: hasEndDate ? undefined : "180px",
+                            animationDelay: `${i * 50}ms`,
+                          }}
                         >
-                          {event.title}
-                        </Link>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            ))}
+                          {/* Event card */}
+                          <div className="group bg-white border border-neutral-200 rounded-xl p-3 shadow-sm hover:border-neutral-300 duration-200 hover:shadow-lg hover:-translate-y-0.5 transition-all h-full overflow-hidden">
+                            <Link
+                              href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
+                              className="text-neutral-800 text-sm leading-snug group-hover:text-neutral-900 hover:underline line-clamp-3"
+                            >
+                              {event.title}
+                            </Link>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                ),
+              )}
+            </div>
           </div>
-        </div>
         </div>
       </div>
     </div>

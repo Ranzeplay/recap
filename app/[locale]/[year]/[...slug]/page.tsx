@@ -180,7 +180,8 @@ export default async function ArticlePage({
                 <div
                   className={`mt-16 border-t pt-4 text-neutral-500 ${notoSans.className}`}
                 >
-                  {dictionary.articlePage.lastUpdatedPrefix} {formattedUpdatedAt}
+                  {dictionary.articlePage.lastUpdatedPrefix}{" "}
+                  {formattedUpdatedAt}
                 </div>
               </ScrollReveal>
             )}

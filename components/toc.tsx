@@ -143,7 +143,9 @@ const TocList = ({
           <a
             href={`#${item.id}`}
             className={`link-underline transition-all duration-200 ${
-              activeId === item.id ? "text-neutral-800 translate-x-1" : "hover:text-neutral-700"
+              activeId === item.id
+                ? "text-neutral-800 translate-x-1"
+                : "hover:text-neutral-700"
             }`}
           >
             {item.value}
