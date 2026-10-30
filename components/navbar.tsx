@@ -100,7 +100,6 @@ export const Navbar = ({
   const [scrollY, setScrollY] = useState(0);
   const scrollDirection = useScrollingDirection({ threshold: 10 });
   const [showTitle, setShowTitle] = useState(false);
-  const [titleShownOnce, setTitleShownOnce] = useState(false);
 
   const { title, collection, collectionHref } = useContext(NavBarContext);
 
@@ -121,13 +120,10 @@ export const Navbar = ({
       title.trim() !== ""
     ) {
       setShowTitle(true);
-      if (!titleShownOnce) {
-        setTitleShownOnce(true);
-      }
     } else {
       setShowTitle(false);
     }
-  }, [scrollY, scrollDirection, title, titleShownOnce]);
+  }, [scrollY, scrollDirection, title]);
 
   useEffect(() => {
     document.title =
@@ -144,7 +140,7 @@ export const Navbar = ({
     <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70 safe-area-inset-top">
       <div className="h-12 sm:h-14 w-full backdrop-blur-md bg-neutral-100/60">
         <div className="flex flex-row items-center justify-between mx-auto w-full h-full px-3 sm:px-4 md:px-6">
-          <div className="flex grow items-center md:gap-x-5 w-full translate-y-0.5 text-sm">
+          <div className="flex grow items-center md:gap-x-5 w-full min-w-0 translate-y-0.5 text-sm">
             <Link
               href={homeHref}
               className="font-semibold font-serif text-xl text-black mr-4 transition-transform duration-200 hover:scale-105"
@@ -152,16 +148,18 @@ export const Navbar = ({
               {brandShort}
             </Link>
 
-            {showTitle ? (
+            <div className="grid flex-1 min-w-0 items-center">
               <span
                 title={title}
-                className={`transition-opacity duration-300 ease-in-out truncate flex-1 min-w-0 ${titleShownOnce ? "opacity-100" : "opacity-0"} ${notoSans.className} text-base sm:text-lg font-medium`}
+                aria-hidden={!showTitle}
+                className={`col-start-1 row-start-1 transition-opacity duration-300 ease-in-out motion-reduce:transition-none truncate min-w-0 ${showTitle ? "opacity-100" : "opacity-0 pointer-events-none"} ${notoSans.className} text-base sm:text-lg font-medium`}
               >
                 {title}
               </span>
-            ) : (
               <div
-                className={`flex grow items-center gap-x-5 max-md:hidden ${inter.className}`}
+                inert={showTitle}
+                aria-hidden={showTitle}
+                className={`col-start-1 row-start-1 flex min-w-0 items-center gap-x-5 max-md:hidden transition-opacity duration-300 ease-in-out motion-reduce:transition-none ${showTitle ? "opacity-0 pointer-events-none" : "opacity-100"} ${inter.className}`}
               >
                 <Link
                   href={collectionsHref}
@@ -178,7 +176,7 @@ export const Navbar = ({
                   </Link>
                 )}
               </div>
-            )}
+            </div>
           </div>
           <div className="flex items-center gap-x-5 translate-y-0.5">
             <LanguageMenu

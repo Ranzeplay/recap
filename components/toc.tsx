@@ -84,6 +84,18 @@ export const TableOfContents = ({
 
   return (
     <div className={`flex flex-col gap-y-8 ${notoSans.className}`}>
+      {showTimelineControl && (
+        <TimelineOverlay
+          timelineEnc={collectionTimelineJson}
+          className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm group"
+          locale={locale}
+          labels={timelineOverlayLabels}
+        >
+          <Menu size={16} className="group-hover:animate-bounce-subtle" />
+          <span className="text-sm">{labels.timelineLabel}</span>
+        </TimelineOverlay>
+      )}
+
       <TocList items={toc} activeId={activeId} />
 
       <span className="border border-gray-300" />
@@ -95,18 +107,6 @@ export const TableOfContents = ({
             {Math.round(progress)}% {labels.readSuffix}
           </span>
         </div>
-
-        {showTimelineControl && (
-          <TimelineOverlay
-            timelineEnc={collectionTimelineJson}
-            className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm group"
-            locale={locale}
-            labels={timelineOverlayLabels}
-          >
-            <Menu size={16} className="group-hover:animate-bounce-subtle" />
-            <span className="text-sm">{labels.timelineLabel}</span>
-          </TimelineOverlay>
-        )}
 
         <ReturnToTop
           thresholdPercentage={15}
@@ -137,12 +137,12 @@ const TocList = ({
       {items.map((item, index) => (
         <li
           key={item.id}
-          className="flex flex-col gap-y-1.5 animate-fade-in-left opacity-0"
+          className="flex flex-col gap-y-1.5 animate-fade-in-left opacity-0 w-fit"
           style={{ animationDelay: `${index * 50}ms` }}
         >
           <a
             href={`#${item.id}`}
-            className={`link-underline transition-all duration-200 ${
+            className={`link-underline transition-all duration-200 w-fit ${
               activeId === item.id
                 ? "text-neutral-800 translate-x-1"
                 : "hover:text-neutral-700"
@@ -154,7 +154,7 @@ const TocList = ({
             <TocList
               items={item.children}
               activeId={activeId}
-              className="ml-2"
+              className="ml-2 w-fit"
             />
           )}
         </li>

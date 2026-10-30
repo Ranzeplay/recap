@@ -10,7 +10,7 @@ import {
 import dayjs from "dayjs";
 import localeData from "dayjs/plugin/localeData";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { dayjsLocaleMap, type Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import { TimelineMeta } from "@/models/timeline";
@@ -35,8 +35,8 @@ function Scrubber({
 }) {
   const [markerX, setMarkerX] = useState<number | null>(null);
   const ref = useRef<HTMLDivElement>(null);
-  const columnsRef = useRef<HTMLDivElement>(null);
-  const [scrollValue, setScrollValue] = useState(0);
+  const dropdownRef = useRef<HTMLFieldSetElement>(null);
+  const [dropdownPosition, setDropdownPosition] = useState({ left: 0, top: 0 });
 
   const eventsPerMonth = Array.from({ length: 12 }, (_, i) => {
     const month = i + 1;
@@ -74,7 +74,7 @@ function Scrubber({
     markerX != null && ref.current
       ? (markerX / ref.current.getBoundingClientRect().width) * 100
       : 0;
-  const selectedMonth = Math.floor((percent / 100) * 12) + 1;
+  const selectedMonth = Math.min(12, Math.floor((percent / 100) * 12) + 1);
   const eventsInMonth = (() => {
     const seen = new Set<string>();
     return timeline.events
@@ -90,28 +90,48 @@ function Scrubber({
   for (let i = 0; i < eventsInMonth.length; i += itemsPerColumn) {
     columns.push(eventsInMonth.slice(i, i + itemsPerColumn));
   }
-  const showSlider = columns.length > 3;
 
-  useEffect(() => {
-    if (selectedMonth < 1 || selectedMonth > 12) return;
-    setScrollValue(0);
-    if (columnsRef.current) {
-      columnsRef.current.scrollLeft = 0;
-    }
-  }, [selectedMonth]);
+  useLayoutEffect(() => {
+    if (!visible || markerX == null) return;
+    const scrubber = ref.current;
+    const dropdown = dropdownRef.current;
+    if (!scrubber || !dropdown) return;
 
-  const handleSliderChange = (value: number) => {
-    if (!columnsRef.current) return;
-    const maxScroll =
-      columnsRef.current.scrollWidth - columnsRef.current.clientWidth;
-    const clamped = Math.max(0, Math.min(100, value));
-    if (maxScroll <= 0) {
-      setScrollValue(0);
-      return;
-    }
-    columnsRef.current.scrollLeft = (maxScroll * clamped) / 100;
-    setScrollValue(clamped);
-  };
+    const updatePosition = () => {
+      const rect = scrubber.getBoundingClientRect();
+      const popup = dropdown.getBoundingClientRect();
+      const padding = 8;
+      const left = Math.max(
+        padding,
+        Math.min(
+          rect.left + markerX - popup.width / 2,
+          document.documentElement.clientWidth - popup.width - padding,
+        ),
+      );
+      const top = Math.max(
+        padding,
+        Math.min(rect.bottom, window.innerHeight - popup.height - padding),
+      );
+      setDropdownPosition((previous) => {
+        const next = { left: left - rect.left, top: top - rect.top };
+        return previous.left === next.left && previous.top === next.top
+          ? previous
+          : next;
+      });
+    };
+
+    updatePosition();
+    const observer = new ResizeObserver(updatePosition);
+    observer.observe(scrubber);
+    observer.observe(dropdown);
+    window.addEventListener("resize", updatePosition);
+    window.addEventListener("scroll", updatePosition, true);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updatePosition);
+      window.removeEventListener("scroll", updatePosition, true);
+    };
+  }, [markerX, visible]);
 
   return (
     <div
@@ -129,11 +149,7 @@ function Scrubber({
       }}
       onClick={(e) => {
         e.stopPropagation();
-        if (visible) {
-          setVisible(false);
-        } else {
-          updateFromClientX(e.clientX, e.currentTarget as HTMLElement);
-        }
+        updateFromClientX(e.clientX, e.currentTarget);
       }}
       onPointerEnter={(e) => {
         updateFromClientX(e.clientX, e.currentTarget as HTMLElement);
@@ -180,68 +196,45 @@ function Scrubber({
         }}
       />
       {visible && markerX != null && eventsInMonth.length > 0 && (
-        <div
-          className="absolute top-5 sm:top-6 bg-white border border-neutral-300 rounded shadow-lg p-2 sm:p-3 z-100 min-w-40 sm:min-w-50"
+        <fieldset
+          ref={dropdownRef}
+          aria-label={dayjs.months()[selectedMonth - 1]}
+          className="absolute bg-white border border-neutral-300 rounded shadow-lg p-2 sm:p-3 z-100 min-w-0 cursor-auto touch-auto w-max overflow-y-auto"
           style={{
-            left: `${markerX}px`,
-            transform: "translateX(-50%)",
-            width: "min(85vw, 40rem)",
+            left: dropdownPosition.left,
+            top: dropdownPosition.top,
+            maxWidth: "min(calc(100vw - 1rem), 24rem)",
+            maxHeight: "calc(100dvh - 1rem)",
           }}
+          onPointerMove={(e) => e.stopPropagation()}
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerUp={(e) => e.stopPropagation()}
+          onClick={(e) => e.stopPropagation()}
+          onKeyDown={(e) => e.stopPropagation()}
         >
           <p className="mb-1 text-sm sm:text-base font-medium">
             {dayjs.months()[selectedMonth - 1]}
           </p>
-          <div
-            ref={columnsRef}
-            className="overflow-x-auto w-full"
-            onScroll={(e) => {
-              if (!showSlider) return;
-              const el = e.currentTarget;
-              const maxScroll = el.scrollWidth - el.clientWidth;
-              if (maxScroll <= 0) {
-                setScrollValue(0);
-                return;
-              }
-              const nextValue = Math.round((el.scrollLeft / maxScroll) * 100);
-              setScrollValue(nextValue);
-            }}
-          >
-            <div className="flex gap-3 sm:gap-4 flex-nowrap w-max">
-              {columns.map((columnEvents, columnIndex) => (
-                <div
-                  key={`column-${columnIndex.toString()}`}
-                  className="space-y-1"
-                  style={{ flex: "0 0 min(28rem, 70vw)" }}
-                >
-                  {columnEvents.map((event, i) => (
-                    <Link
-                      key={`${columnIndex.toString()}-${i.toString()}`}
-                      href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
-                      className="block text-xs sm:text-sm text-neutral-600 hover:text-neutral-800 transition-all hover:underline truncate"
-                      onClick={closeDialog}
-                    >
-                      {event.title}
-                    </Link>
-                  ))}
-                </div>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-start gap-x-3 gap-y-2 sm:gap-x-4">
+            {columns.map((columnEvents, columnIndex) => (
+              <div
+                key={`column-${columnIndex.toString()}`}
+                className="space-y-1 min-w-0 w-fit max-w-full"
+              >
+                {columnEvents.map((event, i) => (
+                  <Link
+                    key={`${columnIndex.toString()}-${i.toString()}`}
+                    href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
+                    className="block text-xs sm:text-sm text-neutral-600 hover:text-neutral-800 transition-all hover:underline whitespace-normal break-words w-fit max-w-full"
+                    onClick={closeDialog}
+                  >
+                    {event.title}
+                  </Link>
+                ))}
+              </div>
+            ))}
           </div>
-          {showSlider && (
-            <div className="mt-2">
-              <input
-                type="range"
-                min={0}
-                max={100}
-                step={1}
-                value={scrollValue}
-                className="w-full cursor-ew-resize"
-                aria-label="Scroll categories"
-                onChange={(e) => handleSliderChange(Number(e.target.value))}
-              />
-            </div>
-          )}
-        </div>
+        </fieldset>
       )}
     </div>
   );
@@ -290,7 +283,7 @@ export default function TimelineOverlay({
       >
         <div className="fixed inset-0 flex w-screen items-center justify-center p-3 sm:p-4 bg-white/50 backdrop-blur-sm">
           <DialogPanel
-            className="space-y-4 sm:space-y-8 bg-white p-4 sm:p-6 rounded-xl border border-neutral-200 shadow-lg max-w-[95vw] sm:max-w-none overflow-hidden"
+            className="space-y-4 sm:space-y-8 bg-white p-4 sm:p-6 rounded-xl border border-neutral-200 shadow-lg max-w-[95vw] sm:max-w-none overflow-visible w-fit"
             onClick={() => setVisible(false)}
           >
             <div className="flex flex-col gap-y-1.5 sm:gap-y-2">

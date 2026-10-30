@@ -149,14 +149,14 @@ export default async function ArticlePage({
 
                 {frontmatter.description ? (
                   <div
-                    className={`border border-gray-300 rounded-md p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-200 card-hover`}
+                    className={`group/description border border-gray-200 rounded-lg p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-200 card-hover`}
                   >
                     <PencilRuler className="translate-y-1 shrink-0 w-4 h-4 sm:w-5 sm:h-5" />
                     <div className="flex flex-col gap-y-1.5 sm:gap-y-2 min-w-0">
-                      <h4 className="text-neutral-800 text-sm sm:text-base font-medium">
+                      <h4 className="text-neutral-800 group-hover/description:text-neutral-950 transition-all duration-200 text-sm sm:text-base font-medium">
                         {dictionary.articlePage.descriptionLabel}
                       </h4>
-                      <p className="text-neutral-500 text-sm sm:text-base break-words">
+                      <p className="text-neutral-500 group-hover/description:text-neutral-800 transition-all duration-200 text-sm sm:text-base wrap-break-word">
                         {frontmatter.description}
                       </p>
                     </div>
@@ -169,7 +169,7 @@ export default async function ArticlePage({
 
             <ArticleContent>
               <article
-                className={`prose prose-neutral max-w-none ${notoSerif.className}`}
+                className={`prose prose-neutral max-w-none *:[p]:indent-8 ${notoSerif.className}`}
               >
                 {Content && <Content />}
               </article>

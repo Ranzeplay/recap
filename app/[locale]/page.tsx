@@ -1,4 +1,4 @@
-import { Noto_Sans } from "next/font/google";
+import { Noto_Sans_SC } from "next/font/google";
 import Link from "next/link";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import { type Locale, locales } from "@/lib/i18n/config";
@@ -6,7 +6,7 @@ import { getDictionary } from "@/lib/i18n/getDictionary";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import { getCollectionYears } from "@/utils/filesystem";
 
-const notoSans = Noto_Sans({
+const notoSans = Noto_Sans_SC({
   subsets: ["latin"],
 });
 

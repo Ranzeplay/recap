@@ -21,7 +21,7 @@ interface FooterProps {
 export const Footer = ({ brandName, copyrightLabel, labels }: FooterProps) => {
   return (
     <footer
-      className={`py-4 sm:py-5 flex flex-col md:flex-row gap-2 items-center md:items-baseline justify-between px-4 sm:px-6 md:px-12 bg-neutral-200 text-neutral-800 mt-auto safe-area-inset-bottom ${inter.className}`}
+      className={`py-4 sm:py-5 flex flex-col md:flex-row gap-2 items-center md:items-baseline justify-between px-4 sm:px-6 md:px-12 bg-neutral-200 text-neutral-800 mt-auto ${inter.className}`}
     >
       <p className="text-sm sm:text-base text-center md:text-left">
         {copyrightLabel} &copy;{" "}

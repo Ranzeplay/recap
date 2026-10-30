@@ -48,7 +48,7 @@ const dictionary: AppDictionary = {
     scrubberAriaLabel: "时间线滑轨",
   },
   footer: {
-    developmentBuild: "开发构建",
+    developmentBuild: "Dev",
     revisionLabel: "版本",
   },
   articleMetadata: {
@@ -59,7 +59,7 @@ const dictionary: AppDictionary = {
     updatedAt: "更新于",
   },
   notFound: {
-    message: "页面未找到",
+    message: "未找到页面",
   },
 };
 

@@ -89,7 +89,7 @@ export default async function Page({
 
           {meta?.remark ? (
             <div
-              className={`border border-gray-300 rounded-md p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-100 card-hover`}
+              className={`border border-gray-300 rounded-xl p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-100 card-hover`}
             >
               <PencilRuler className="shrink-0 w-4 h-4 sm:w-5 sm:h-5" />
               <div className="flex flex-col gap-y-1.5 sm:gap-y-2 min-w-0">
