@@ -52,6 +52,26 @@
   }
 
   /* Fade animations */
+  @keyframes image-skeleton-fade {
+    0%,
+    100% {
+      background-color: #ededed;
+    }
+    50% {
+      background-color: #e2e2e2;
+    }
+  }
+
+  .image-skeleton {
+    background-color: #ededed;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .image-skeleton {
+      animation: image-skeleton-fade 2s ease-in-out infinite;
+    }
+  }
+
   @keyframes fade-in {
     from {
       opacity: 0;

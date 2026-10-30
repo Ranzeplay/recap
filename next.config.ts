@@ -1,4 +1,5 @@
 import cp from "node:child_process";
+import path from "node:path";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
@@ -25,6 +26,7 @@ const withMDX = createMDX({
       "remark-mdx-frontmatter",
     ],
     rehypePlugins: [
+      path.resolve("utils/rehype-image-dimensions.mjs"),
       [
         "@shikijs/rehype",
         {

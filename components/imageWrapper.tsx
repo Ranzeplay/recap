@@ -1,11 +1,11 @@
 /** biome-ignore-all lint/performance/noImgElement: we use img element for custom zoom functionality */
-/** biome-ignore-all lint/a11y/useKeyWithClickEvents: we handle click events for accessibility */
 
 "use client";
 
 import { Noto_Sans_SC } from "next/font/google";
 import type React from "react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
@@ -29,12 +29,68 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
   alt = "",
   className,
   style,
+  width,
+  height,
+  onLoad,
+  onError,
+  ...imageProps
 }) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [scale, setScale] = useState(1);
   const imgRef = useRef<HTMLImageElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const inlineImgRef = useRef<HTMLImageElement>(null);
+  const [imageState, setImageState] = useState<{
+    src: string;
+    status: "loaded" | "error";
+  } | null>(null);
+  const isLoading = imageState?.src !== src;
+  const isLoaded = imageState?.src === src && imageState.status === "loaded";
+
+  useEffect(() => {
+    if (!isFullscreen || !isLoaded) return;
+    const dialog = dialogRef.current;
+    const image = imgRef.current;
+    if (!dialog || !image) return;
+
+    // The modal top layer is unaffected by article transforms or stacking contexts.
+    dialog.showModal();
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const trigger = triggerRef.current;
+    const handleZoom = (event: WheelEvent) => {
+      event.preventDefault();
+      setScale((current) =>
+        Math.min(
+          Math.max(current - (event.deltaY * SCALE_STEP) / 100, MIN_SCALE),
+          MAX_SCALE,
+        ),
+      );
+    };
+    // React wheel listeners are passive; use a native listener to prevent page scrolling.
+    image.addEventListener("wheel", handleZoom, { passive: false });
+    return () => {
+      image.removeEventListener("wheel", handleZoom);
+      document.body.style.overflow = previousOverflow;
+      dialog.close();
+      trigger?.focus({ preventScroll: true });
+    };
+  }, [isFullscreen, isLoaded]);
+
+  useEffect(() => {
+    // A cached image may finish before hydration attaches the load handler.
+    const image = inlineImgRef.current;
+    if (image?.complete) {
+      setImageState({
+        src,
+        status: image.naturalWidth > 0 ? "loaded" : "error",
+      });
+    }
+  }, [src]);
 
   const handleImageClick = () => {
+    if (!isLoaded) return;
     setIsFullscreen(true);
     setScale(1);
   };
@@ -44,23 +100,51 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
     setScale(1);
   };
 
-  const handleWheel = (e: React.WheelEvent) => {
-    e.preventDefault();
-    let newScale = scale - (e.deltaY * SCALE_STEP) / 100;
-    newScale = Math.min(Math.max(newScale, MIN_SCALE), MAX_SCALE);
-    setScale(newScale);
-  };
-
   return (
     <>
       <span className="not-prose flex flex-col items-center self-center w-full gap-y-1.5 sm:gap-y-2 my-4 sm:my-6">
-        <img
-          src={src}
-          alt={alt}
-          className={`cursor-pointer object-contain hover:shadow-md rounded-md sm:rounded-lg max-w-full ${className ?? ""}`}
-          style={style}
+        <button
+          ref={triggerRef}
+          type="button"
+          disabled={!isLoaded}
           onClick={handleImageClick}
-        />
+          aria-label={
+            alt ? `View image fullscreen: ${alt}` : "View image fullscreen"
+          }
+          className="relative block max-w-full overflow-hidden rounded-md sm:rounded-lg p-0 border-0 bg-transparent disabled:cursor-default enabled:cursor-zoom-in"
+          style={{ width, minHeight: isLoading && !height ? 160 : undefined }}
+          aria-busy={isLoading}
+        >
+          {isLoading && (
+            <span
+              aria-hidden="true"
+              className="image-skeleton absolute inset-0 pointer-events-none"
+            />
+          )}
+          <img
+            {...imageProps}
+            ref={inlineImgRef}
+            src={src}
+            alt={alt}
+            width={width}
+            height={height}
+            className={`object-contain hover:shadow-md rounded-md sm:rounded-lg max-w-full ${className ?? ""}`}
+            style={{
+              display: "block",
+              height: "auto",
+              ...style,
+              opacity: isLoading ? 0 : 1,
+            }}
+            onLoad={(event) => {
+              setImageState({ src, status: "loaded" });
+              onLoad?.(event);
+            }}
+            onError={(event) => {
+              setImageState({ src, status: "error" });
+              onError?.(event);
+            }}
+          />
+        </button>
         {alt && (
           <span
             className={`text-xs sm:text-sm text-neutral-400 font-sans text-center max-w-xs sm:max-w-md px-2 ${notoSans.className}`}
@@ -69,29 +153,50 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
           </span>
         )}
       </span>
-      {isFullscreen && (
-        <button
-          type="button"
-          onClick={handleOverlayClick}
-          className="fixed inset-0 w-screen h-screen bg-black/40 sm:bg-black/30 backdrop-blur-xl flex items-center justify-center z-9999 cursor-zoom-out transition-all animate-fade-in p-4 sm:p-8"
-          style={{ animation: isFullscreen ? "fade-in 0.2s" : "fade-out 0.2s" }}
-        >
-          <img
-            ref={imgRef}
-            src={src}
-            alt={alt}
-            className="max-w-[95vw] sm:max-w-[90vw] max-h-[85vh] sm:max-h-[90vh] shadow-2xl animate-fade-in-fast aspect-auto object-contain rounded-lg"
-            style={{
-              transform: `scale(${scale})`,
-              transition: "transform 0.1s",
-              cursor: scale > 1 ? "grab" : "zoom-out",
+      {isFullscreen &&
+        isLoaded &&
+        createPortal(
+          <dialog
+            ref={dialogRef}
+            aria-label={alt || "Fullscreen image"}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                handleOverlayClick();
+              }
             }}
-            onWheel={handleWheel}
-            onClick={(e) => e.stopPropagation()}
-            draggable={false}
-          />
-        </button>
-      )}
+            onCancel={(event) => {
+              event.preventDefault();
+              handleOverlayClick();
+            }}
+            onClick={(event) => {
+              if (event.target === event.currentTarget) handleOverlayClick();
+            }}
+            className="fixed inset-0 m-0 w-screen h-dvh max-w-none max-h-none border-0 bg-black/40 sm:bg-black/30 backdrop-blur-xl open:flex items-center justify-center overflow-hidden cursor-zoom-out p-4 sm:p-8 backdrop:bg-transparent"
+          >
+            <button
+              type="button"
+              aria-label="Close fullscreen image (Escape)"
+              onClick={handleOverlayClick}
+              className="absolute top-4 right-4 z-10 rounded-full bg-black/50 text-white text-2xl w-11 h-11 cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
+            >
+              <span aria-hidden="true">×</span>
+            </button>
+            <img
+              ref={imgRef}
+              src={src}
+              alt={alt}
+              className="max-w-[95vw] sm:max-w-[90vw] max-h-[85vh] sm:max-h-[90vh] shadow-2xl aspect-auto object-contain rounded-lg"
+              style={{
+                transform: `scale(${scale})`,
+                transition: "transform 0.1s",
+                cursor: scale > 1 ? "grab" : "zoom-out",
+              }}
+              draggable={false}
+            />
+          </dialog>,
+          document.body,
+        )}
     </>
   );
 };

@@ -20,6 +20,25 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Article images
+
+Local Markdown images get their intrinsic width and height automatically during
+the MDX build, including EXIF orientation. `/assets/[year]/...` maps to
+`content/[year]/assets/`, other root-relative images map to `public/`, and relative
+paths resolve from the article file. Missing or unreadable images produce a build
+warning and retain the normal browser image fallback.
+
+The image component reserves responsive space and shows a reduced-motion-aware
+skeleton until loading completes. Cached images and load failures also clear the
+skeleton. Only successfully loaded images can open the fullscreen viewer; press
+Escape, use the close button, or click the backdrop to exit. Captions and wheel
+zoom remain available.
+
+Remote images are not fetched during builds. Supply `width` and `height` on an
+MDX `<img>` to reserve accurate space for those images.
+
+Run the image metadata tests with `pnpm test`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
