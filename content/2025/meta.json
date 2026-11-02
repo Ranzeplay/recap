@@ -1,5 +1,15 @@
 {
   "title": "2025：当时间过得越来越快",
+  "order": [
+    "academic",
+    "practice",
+    "projects",
+    "learn",
+    "travel",
+    "entertainment",
+    "gear",
+    "thoughts"
+  ],
   "timeline": {
     "title": "2025：当时间过得越来越快",
     "slug": "timeline",
@@ -84,7 +94,7 @@
         "slug": "entertainment",
         "fragment": "a-minecraft-movie",
         "category": "幕间",
-        "title": "看AMinecraftMovie",
+        "title": "看《A Minecraft Movie》",
         "year": 2025,
         "beginMonth": 2,
         "beginDay": 1

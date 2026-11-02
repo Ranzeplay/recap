@@ -7,9 +7,12 @@
     "dev": "next dev --turbo",
     "build": "next build",
     "start": "next start",
-    "test": "node --test utils/*.test.mjs",
+    "test": "node --test utils/*.test.ts",
     "lint": "biome check",
     "format": "biome format --write"
+  },
+  "engines": {
+    "node": ">=22.18.0"
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",

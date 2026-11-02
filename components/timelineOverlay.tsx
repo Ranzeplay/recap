@@ -4,11 +4,13 @@ import {
   Button,
   Description,
   Dialog,
+  DialogBackdrop,
   DialogPanel,
   DialogTitle,
 } from "@headlessui/react";
 import dayjs from "dayjs";
 import localeData from "dayjs/plugin/localeData";
+import { X } from "lucide-react";
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { dayjsLocaleMap, type Locale } from "@/lib/i18n/config";
@@ -280,12 +282,25 @@ export default function TimelineOverlay({
         open={isOpen}
         onClose={() => setIsOpen(false)}
         className="relative z-9999"
+        transition
       >
-        <div className="fixed inset-0 flex w-screen items-center justify-center p-3 sm:p-4 bg-white/50 backdrop-blur-sm">
+        <DialogBackdrop
+          transition
+          className="fixed inset-0 bg-white/50 backdrop-blur-sm transition-opacity duration-300 ease-out data-closed:opacity-0"
+        />
+        <div className="fixed inset-0 flex w-screen items-center justify-center p-3 sm:p-4">
           <DialogPanel
-            className="space-y-4 sm:space-y-8 bg-white p-4 sm:p-6 rounded-xl border border-neutral-200 shadow-lg max-w-[95vw] sm:max-w-none overflow-visible w-fit"
+            className="relative space-y-4 sm:space-y-8 bg-white p-4 sm:p-6 rounded-xl border border-neutral-200 shadow-lg max-w-[95vw] sm:max-w-none overflow-visible w-fit transition duration-300 ease-out data-closed:scale-95 data-closed:opacity-0"
             onClick={() => setVisible(false)}
           >
+            <Button
+              type="button"
+              aria-label={labels.close}
+              onClick={() => setIsOpen(false)}
+              className="absolute top-2 right-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 cursor-pointer transition-colors touch-target"
+            >
+              <X size={20} aria-hidden="true" />
+            </Button>
             <div className="flex flex-col gap-y-1.5 sm:gap-y-2">
               <DialogTitle className="font-bold text-base sm:text-lg">
                 {labels.title}
@@ -302,14 +317,6 @@ export default function TimelineOverlay({
               locale={locale}
               ariaLabel={labels.scrubberAriaLabel}
             />
-            <div className="flex flex-row-reverse gap-4">
-              <Button
-                className="px-3 sm:px-4 py-2 bg-neutral-50 rounded cursor-pointer hover:bg-neutral-100 shadow transition-all text-sm sm:text-base touch-target"
-                onClick={() => setIsOpen(false)}
-              >
-                {labels.close}
-              </Button>
-            </div>
           </DialogPanel>
         </div>
       </Dialog>

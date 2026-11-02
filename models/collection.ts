@@ -13,6 +13,8 @@ export interface Article {
 
 export interface CollectionMeta {
   title?: string;
+  /** Article slugs in display order; unlisted articles follow alphabetically. */
+  order?: string[];
   timeline?: TimelineMeta;
   remark?: string;
 }

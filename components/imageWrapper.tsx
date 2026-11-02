@@ -2,6 +2,7 @@
 
 "use client";
 
+import { X } from "lucide-react";
 import { Noto_Sans_SC } from "next/font/google";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
@@ -36,11 +37,13 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
   ...imageProps
 }) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const [scale, setScale] = useState(1);
   const imgRef = useRef<HTMLImageElement>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const inlineImgRef = useRef<HTMLImageElement>(null);
+  const closeTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
   const [imageState, setImageState] = useState<{
     src: string;
     status: "loaded" | "error";
@@ -79,6 +82,12 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
   }, [isFullscreen, isLoaded]);
 
   useEffect(() => {
+    return () => {
+      if (closeTimeoutRef.current) clearTimeout(closeTimeoutRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
     // A cached image may finish before hydration attaches the load handler.
     const image = inlineImgRef.current;
     if (image?.complete) {
@@ -91,13 +100,19 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
 
   const handleImageClick = () => {
     if (!isLoaded) return;
+    setIsClosing(false);
     setIsFullscreen(true);
     setScale(1);
   };
 
   const handleOverlayClick = () => {
-    setIsFullscreen(false);
+    if (isClosing) return;
+    setIsClosing(true);
     setScale(1);
+    closeTimeoutRef.current = setTimeout(() => {
+      setIsFullscreen(false);
+      setIsClosing(false);
+    }, 300);
   };
 
   return (
@@ -172,24 +187,24 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
             onClick={(event) => {
               if (event.target === event.currentTarget) handleOverlayClick();
             }}
-            className="fixed inset-0 m-0 w-screen h-dvh max-w-none max-h-none border-0 bg-black/40 sm:bg-black/30 backdrop-blur-xl open:flex items-center justify-center overflow-hidden cursor-zoom-out p-4 sm:p-8 backdrop:bg-transparent"
+            className={`fixed inset-0 m-0 w-screen h-dvh max-w-none max-h-none border-0 bg-black/40 sm:bg-black/30 backdrop-blur-xl open:flex items-center justify-center overflow-hidden cursor-zoom-out p-4 sm:p-8 backdrop:bg-transparent transition-opacity duration-300 ease-out ${isClosing ? "opacity-0" : "opacity-100 animate-fade-in"}`}
           >
             <button
               type="button"
               aria-label="Close fullscreen image (Escape)"
               onClick={handleOverlayClick}
-              className="absolute top-4 right-4 z-10 rounded-full bg-black/50 text-white text-2xl w-11 h-11 cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
+              className="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 rounded-full bg-black/50 text-white w-11 h-11 inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
             >
-              <span aria-hidden="true">×</span>
+              <X size={24} aria-hidden="true" />
             </button>
             <img
               ref={imgRef}
               src={src}
               alt={alt}
-              className="max-w-[95vw] sm:max-w-[90vw] max-h-[85vh] sm:max-h-[90vh] shadow-2xl aspect-auto object-contain rounded-lg"
+              className={`max-w-[95vw] sm:max-w-[90vw] max-h-[85vh] sm:max-h-[90vh] shadow-2xl aspect-auto object-contain rounded-lg transition-opacity duration-300 ease-out ${isClosing ? "opacity-0" : "opacity-100 animate-scale-in"}`}
               style={{
                 transform: `scale(${scale})`,
-                transition: "transform 0.1s",
+                transition: "transform 0.1s, opacity 0.3s ease-out",
                 cursor: scale > 1 ? "grab" : "zoom-out",
               }}
               draggable={false}

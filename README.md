@@ -18,9 +18,31 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Design and typography
 
-## Article images
+Shared colors and base styles live in `app/globals.css`; typography roles and
+component styles live in CSS modules. `app/fonts.ts` loads self-hosted Noto Sans
+and Noto Serif for Chinese and Japanese, plus JetBrains Mono, through
+`next/font/google`. Chinese leads the default stack (including Latin glyphs);
+Japanese passages select the Japanese families first. CJK subsets load on demand.
+Reading text uses a serif face and generous line spacing;
+navigation and metadata use sans serif. Mark Japanese passages with `lang="ja"`
+and English passages with `lang="en"` in MDX for language-aware font selection
+and punctuation wrapping. The interface currently supports Chinese and English.
+
+## Article order
+
+Each `content/[year]/meta.json` accepts an `order` array of article slugs:
+
+```json
+{ "title": "2025", "order": ["academic", "practice", "travel"] }
+```
+
+Both the year page and collection archive use this order. Unlisted articles
+appear afterward alphabetically by slug; stale slugs are ignored. Nested slugs
+use paths such as `chapter/part`.
+
+### Image loading
 
 Local Markdown images get their intrinsic width and height automatically during
 the MDX build, including EXIF orientation. `/assets/[year]/...` maps to

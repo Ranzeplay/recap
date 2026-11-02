@@ -170,7 +170,7 @@ export const Navbar = ({
                 {collection && collectionHref && (
                   <Link
                     href={collectionHref}
-                    className="link-underline text-neutral-600 hover:text-neutral-900 transition-colors truncate min-w-0"
+                    className="link-underline text-neutral-600 hover:text-neutral-900 transition-colors"
                   >
                     {collection}
                   </Link>
@@ -390,6 +390,7 @@ function LanguageMenu({
   return (
     <Menu as="div" className="relative inline-block text-left">
       <MenuButton
+        aria-label={labels.language}
         className={`flex items-center gap-2 px-3 py-2 text-sm text-neutral-500 hover:text-neutral-900 transition-all rounded hover:bg-neutral-100/50 ${className}`}
       >
         <Languages size={20} />

@@ -94,6 +94,7 @@ export async function getCollectionYears(): Promise<string[]> {
  */
 export async function collectFilesRecursively(
   dirPath: string,
+  basePath = "",
 ): Promise<(Collection | Article)[]> {
   const entries: (Collection | Article)[] = [];
   const items = await fs.promises.readdir(dirPath, { withFileTypes: true });
@@ -102,20 +103,38 @@ export async function collectFilesRecursively(
     const fullPath = path.join(dirPath, item.name);
 
     if (item.isDirectory()) {
-      const subEntries = await collectFilesRecursively(fullPath);
+      if (item.name === "assets") continue;
+      const subEntries = await collectFilesRecursively(
+        fullPath,
+        `${basePath}${item.name}/`,
+      );
       entries.push(...subEntries);
     } else if (item.name.endsWith(".md") || item.name.endsWith(".mdx")) {
       const content = await fs.promises.readFile(fullPath, "utf-8");
       const { data } = matter(content);
 
       entries.push({
-        slug: item.name.replace(".mdx", "").replace(".md", ""),
+        slug: `${basePath}${item.name.replace(/\.mdx?$/, "")}`,
         title: data.title || item.name,
       });
     }
   }
 
-  return entries;
+  return entries.sort((a, b) => a.slug.localeCompare(b.slug, "en"));
+}
+
+/** Apply the same editorial order to the archive and the year page. */
+export function orderArticles<T extends Article>(
+  entries: T[],
+  order: string[] = [],
+): T[] {
+  const positions = new Map(order.map((slug, index) => [slug, index]));
+  return [...entries].sort(
+    (a, b) =>
+      (positions.get(a.slug) ?? Infinity) -
+        (positions.get(b.slug) ?? Infinity) ||
+      a.slug.localeCompare(b.slug, "en"),
+  );
 }
 
 /**
@@ -160,7 +179,7 @@ export async function getCollections(): Promise<Collection[]> {
     collections.push({
       slug: dir.name,
       title: collectionTitle,
-      entries,
+      entries: orderArticles(entries, meta?.order),
     });
   }
 

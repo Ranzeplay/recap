@@ -33,7 +33,7 @@ export default async function LocaleLayout({
 
   return (
     <NavbarProvider>
-      <div className="min-h-screen flex flex-col">
+      <div lang={locale} className="min-h-screen flex flex-col">
         <Navbar
           locale={locale}
           siteTitle={dictionary.common.brandFull}

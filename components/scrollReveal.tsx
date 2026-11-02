@@ -25,7 +25,7 @@ export function ScrollReveal({
   animation = "fade-in-up",
   delay = 0,
   duration = 400,
-  threshold = 0.1,
+  threshold = 0,
   className = "",
   once = true,
 }: ScrollRevealProps) {
@@ -37,30 +37,43 @@ export function ScrollReveal({
     const element = ref.current;
     if (!element) return;
 
+    let revealTimeout: ReturnType<typeof setTimeout> | undefined;
+    let revealScheduled = false;
+    const reveal = () => {
+      if (revealScheduled) return;
+      revealScheduled = true;
+      revealTimeout = setTimeout(() => {
+        setIsVisible(true);
+        setHasAnimated(true);
+      }, 10);
+    };
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          // Small delay to ensure initial hidden state is rendered
-          setTimeout(() => {
-            setIsVisible(true);
-            setHasAnimated(true);
-          }, 10);
+          reveal();
           if (once) {
             observer.unobserve(element);
           }
         } else if (!once) {
           setIsVisible(false);
+          revealScheduled = false;
         }
       },
       {
         threshold,
-        rootMargin: "0px 0px -50px 0px",
+        rootMargin: "0px",
       },
     );
 
     observer.observe(element);
+    const bounds = element.getBoundingClientRect();
+    if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+      reveal();
+      if (once) observer.unobserve(element);
+    }
 
     return () => {
+      if (revealTimeout) clearTimeout(revealTimeout);
       observer.unobserve(element);
     };
   }, [threshold, once]);
@@ -117,7 +130,7 @@ export function ScrollRevealList({
   animation = "fade-in-up",
   staggerDelay = 50,
   duration = 400,
-  threshold = 0.1,
+  threshold = 0,
   className = "",
   itemClassName = "",
   once = true,
@@ -147,21 +160,30 @@ export function ScrollRevealList({
 
   useEffect(() => {
     const observers: IntersectionObserver[] = [];
+    const revealTimeouts: ReturnType<typeof setTimeout>[] = [];
+    const revealScheduled = new Set<number>();
 
     itemRefs.current.forEach((element, index) => {
       if (!element) return;
 
+      const reveal = () => {
+        if (revealScheduled.has(index)) return;
+        revealScheduled.add(index);
+        const timeout = setTimeout(() => {
+          setVisibleItems((prev) => new Set(prev).add(index));
+          setAnimatedItems((prev) => new Set(prev).add(index));
+        }, 10);
+        revealTimeouts.push(timeout);
+      };
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) {
-            setTimeout(() => {
-              setVisibleItems((prev) => new Set(prev).add(index));
-              setAnimatedItems((prev) => new Set(prev).add(index));
-            }, 10);
+            reveal();
             if (once) {
               observer.unobserve(element);
             }
           } else if (!once) {
+            revealScheduled.delete(index);
             setVisibleItems((prev) => {
               const next = new Set(prev);
               next.delete(index);
@@ -171,17 +193,25 @@ export function ScrollRevealList({
         },
         {
           threshold,
-          rootMargin: "0px 0px -30px 0px",
+          rootMargin: "0px",
         },
       );
 
       observer.observe(element);
+      const bounds = element.getBoundingClientRect();
+      if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+        reveal();
+        if (once) observer.unobserve(element);
+      }
       observers.push(observer);
     });
 
     return () => {
       for (const observer of observers) {
         observer.disconnect();
+      }
+      for (const timeout of revealTimeouts) {
+        clearTimeout(timeout);
       }
     };
   }, [threshold, once]);

@@ -4,7 +4,7 @@ const dictionary: AppDictionary = {
   common: {
     brandShort: "Recap",
     brandFull: "Ranzeplay 的年度回顾",
-    copyrightLabel: "版权所有",
+    copyrightLabel: "采用 CC BY-SA 3.0 许可证",
   },
   navbar: {
     home: "首页",

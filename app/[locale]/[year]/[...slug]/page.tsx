@@ -133,7 +133,7 @@ export default async function ArticlePage({
             {frontmatter && (
               <div className="mb-6 sm:mb-8 flex flex-col gap-y-3 sm:gap-y-4">
                 <h1
-                  className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif ${notoSerif.className} font-bold leading-tight animate-fade-in-up opacity-0`}
+                  className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif ${notoSans.className} tracking-tight font-bold leading-tight animate-fade-in-up opacity-0`}
                 >
                   {frontmatter.title}
                 </h1>
@@ -169,6 +169,7 @@ export default async function ArticlePage({
 
             <ArticleContent>
               <article
+                lang="zh-CN"
                 className={`prose prose-neutral max-w-none *:[p]:indent-8 ${notoSerif.className}`}
               >
                 {Content && <Content />}

@@ -26,7 +26,7 @@ const withMDX = createMDX({
       "remark-mdx-frontmatter",
     ],
     rehypePlugins: [
-      path.resolve("utils/rehype-image-dimensions.mjs"),
+      path.resolve("utils/rehype-image-dimensions.ts"),
       [
         "@shikijs/rehype",
         {

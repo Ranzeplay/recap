@@ -65,7 +65,7 @@ const dictionary: AppDictionary = {
   common: {
     brandShort: "Recap",
     brandFull: "Ranzeplay's Recap",
-    copyrightLabel: "Copyright",
+    copyrightLabel: "Licensed under CC BY-SA 3.0",
   },
   navbar: {
     home: "Home",
