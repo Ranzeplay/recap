@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* Responsive container padding */
 @layer base {
@@ -17,6 +18,7 @@
 
   body {
     @apply antialiased;
+    @apply bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
   }
 }
 

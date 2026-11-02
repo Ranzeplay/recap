@@ -91,15 +91,15 @@ export default async function Page({
 
           {meta?.remark ? (
             <div
-              className={`border border-gray-300 rounded-xl p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-100 card-hover`}
+              className={`border border-gray-300 dark:border-neutral-700 rounded-xl p-3 sm:p-4 bg-gray-50 dark:bg-neutral-900 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-100 card-hover`}
             >
               <PencilRuler className="shrink-0 w-4 h-4 sm:w-5 sm:h-5" />
               <div className="flex flex-col gap-y-1.5 sm:gap-y-2 min-w-0">
-                <h4 className="text-neutral-800 text-sm sm:text-base font-medium">
+                <h4 className="text-neutral-800 dark:text-neutral-200 text-sm sm:text-base font-medium">
                   {dictionary.yearPage.remarkLabel}
                 </h4>
                 <p
-                  className="text-neutral-500 text-sm sm:text-base overflow-wrap-break-word"
+                  className="text-neutral-500 dark:text-neutral-400 text-sm sm:text-base overflow-wrap-break-word"
                   dangerouslySetInnerHTML={{
                     __html: meta.remark.replace(/\n/g, "<br />"),
                   }}
@@ -127,7 +127,7 @@ export default async function Page({
                   <li>
                     <Link
                       href={buildLocalePath(locale, year, entry.slug)}
-                      className="link-underline hover:text-black text-neutral-700 w-fit transition-colors"
+                      className="link-underline hover:text-black dark:hover:text-white text-neutral-700 dark:text-neutral-300 w-fit transition-colors"
                     >
                       {entry.title}
                     </Link>

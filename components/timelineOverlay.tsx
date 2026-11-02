@@ -201,7 +201,7 @@ function Scrubber({
         <fieldset
           ref={dropdownRef}
           aria-label={dayjs.months()[selectedMonth - 1]}
-          className="absolute bg-white border border-neutral-300 rounded shadow-lg p-2 sm:p-3 z-100 min-w-0 cursor-auto touch-auto w-max overflow-y-auto"
+          className="absolute bg-white dark:bg-neutral-800 border border-neutral-300 dark:border-neutral-700 rounded shadow-lg p-2 sm:p-3 z-100 min-w-0 cursor-auto touch-auto w-max overflow-y-auto"
           style={{
             left: dropdownPosition.left,
             top: dropdownPosition.top,
@@ -227,7 +227,7 @@ function Scrubber({
                   <Link
                     key={`${columnIndex.toString()}-${i.toString()}`}
                     href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
-                    className="block text-xs sm:text-sm text-neutral-600 hover:text-neutral-800 transition-all hover:underline whitespace-normal break-words w-fit max-w-full"
+                    className="block text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 transition-all hover:underline whitespace-normal break-words w-fit max-w-full"
                     onClick={closeDialog}
                   >
                     {event.title}
@@ -286,18 +286,18 @@ export default function TimelineOverlay({
       >
         <DialogBackdrop
           transition
-          className="fixed inset-0 bg-white/50 backdrop-blur-sm transition-opacity duration-300 ease-out data-closed:opacity-0"
+          className="fixed inset-0 bg-white/50 dark:bg-black/50 backdrop-blur-sm transition-opacity duration-300 ease-out data-closed:opacity-0"
         />
         <div className="fixed inset-0 flex w-screen items-center justify-center p-3 sm:p-4">
           <DialogPanel
-            className="relative space-y-4 sm:space-y-8 bg-white p-4 sm:p-6 rounded-xl border border-neutral-200 shadow-lg max-w-[95vw] sm:max-w-none overflow-visible w-fit transition duration-300 ease-out data-closed:scale-95 data-closed:opacity-0"
+            className="relative space-y-4 sm:space-y-8 bg-white dark:bg-neutral-900 p-4 sm:p-6 rounded-xl border border-neutral-200 dark:border-neutral-700 shadow-lg max-w-[95vw] sm:max-w-none overflow-visible w-fit transition duration-300 ease-out data-closed:scale-95 data-closed:opacity-0"
             onClick={() => setVisible(false)}
           >
             <Button
               type="button"
               aria-label={labels.close}
               onClick={() => setIsOpen(false)}
-              className="absolute top-2 right-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100 hover:text-neutral-800 cursor-pointer transition-colors touch-target"
+              className="absolute top-2 right-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full text-neutral-500 dark:text-neutral-400 hover:bg-neutral-100 dark:hover:bg-neutral-800 hover:text-neutral-800 dark:hover:text-neutral-200 cursor-pointer transition-colors touch-target"
             >
               <X size={20} aria-hidden="true" />
             </Button>
@@ -305,7 +305,7 @@ export default function TimelineOverlay({
               <DialogTitle className="font-bold text-base sm:text-lg">
                 {labels.title}
               </DialogTitle>
-              <Description className="text-neutral-500 text-sm sm:text-base">
+              <Description className="text-neutral-500 dark:text-neutral-400 text-sm sm:text-base">
                 {labels.description}
               </Description>
             </div>

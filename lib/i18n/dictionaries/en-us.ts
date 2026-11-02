@@ -11,6 +11,10 @@ export interface AppDictionary {
     openMenu: string;
     closeMenu: string;
     language: string;
+    theme: string;
+    themeLight: string;
+    themeDark: string;
+    themeSystem: string;
   };
   home: {
     welcomeHeading: string;
@@ -74,6 +78,10 @@ const dictionary: AppDictionary = {
     openMenu: "Open menu",
     closeMenu: "Close menu",
     language: "Language",
+    theme: "Theme",
+    themeLight: "Light",
+    themeDark: "Dark",
+    themeSystem: "System",
   },
   home: {
     welcomeHeading: "Welcome to",

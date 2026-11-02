@@ -47,7 +47,7 @@ export default async function Page({
             {dictionary.collectionsPage.title}
           </h1>
 
-          <div className="h-1 w-full bg-neutral-300"></div>
+          <div className="h-1 w-full bg-neutral-300 dark:bg-neutral-700"></div>
 
           <div className="ml-2">
             <CollectionList

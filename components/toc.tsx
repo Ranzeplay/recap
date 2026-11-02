@@ -87,7 +87,7 @@ export const TableOfContents = ({
       {showTimelineControl && (
         <TimelineOverlay
           timelineEnc={collectionTimelineJson}
-          className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm group"
+          className="flex flex-row gap-x-1 items-center text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-100 cursor-pointer transition-colors text-sm group"
           locale={locale}
           labels={timelineOverlayLabels}
         >
@@ -98,10 +98,10 @@ export const TableOfContents = ({
 
       <TocList items={toc} activeId={activeId} />
 
-      <span className="border border-gray-300" />
+      <span className="border border-gray-300 dark:border-neutral-700" />
 
       <div className="flex flex-col gap-y-4">
-        <div className="flex flex-row items-center gap-x-1 text-sm text-neutral-500">
+        <div className="flex flex-row items-center gap-x-1 text-sm text-neutral-500 dark:text-neutral-400">
           <Loader size={16} />
           <span>
             {Math.round(progress)}% {labels.readSuffix}
@@ -110,7 +110,7 @@ export const TableOfContents = ({
 
         <ReturnToTop
           thresholdPercentage={15}
-          className="flex flex-row gap-x-1 items-center text-neutral-500 hover:text-neutral-800 cursor-pointer transition-colors text-sm group"
+          className="flex flex-row gap-x-1 items-center text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-100 cursor-pointer transition-colors text-sm group"
           ariaLabel={labels.backToTopLabel}
         >
           <ArrowUp size={16} className="group-hover:animate-bounce-subtle" />
@@ -144,8 +144,8 @@ const TocList = ({
             href={`#${item.id}`}
             className={`link-underline transition-all duration-200 w-fit ${
               activeId === item.id
-                ? "text-neutral-800 translate-x-1"
-                : "hover:text-neutral-700"
+                ? "text-neutral-800 dark:text-neutral-100 translate-x-1"
+                : "hover:text-neutral-700 dark:hover:text-neutral-200"
             }`}
           >
             {item.value}

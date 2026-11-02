@@ -140,7 +140,7 @@ export default async function ArticlePage({
 
                 {formattedCreatedAt && (
                   <div
-                    className={`flex flex-row gap-x-2 text-neutral-500 items-center ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-100`}
+                    className={`flex flex-row gap-x-2 text-neutral-500 dark:text-neutral-400 items-center ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-100`}
                   >
                     <Calendar size={20} />
                     <p>{formattedCreatedAt}</p>
@@ -149,20 +149,20 @@ export default async function ArticlePage({
 
                 {frontmatter.description ? (
                   <div
-                    className={`group/description border border-gray-200 rounded-lg p-3 sm:p-4 bg-gray-50 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-200 card-hover`}
+                    className={`group/description border border-gray-200 dark:border-neutral-700 rounded-lg p-3 sm:p-4 bg-gray-50 dark:bg-neutral-900 flex flex-row gap-x-2 sm:gap-x-3 ${notoSans.className} animate-fade-in-up opacity-0 animation-delay-200 card-hover`}
                   >
                     <PencilRuler className="translate-y-1 shrink-0 w-4 h-4 sm:w-5 sm:h-5" />
                     <div className="flex flex-col gap-y-1.5 sm:gap-y-2 min-w-0">
-                      <h4 className="text-neutral-800 group-hover/description:text-neutral-950 transition-all duration-200 text-sm sm:text-base font-medium">
+                      <h4 className="text-neutral-800 dark:text-neutral-200 group-hover/description:text-neutral-950 dark:group-hover/description:text-white transition-all duration-200 text-sm sm:text-base font-medium">
                         {dictionary.articlePage.descriptionLabel}
                       </h4>
-                      <p className="text-neutral-500 group-hover/description:text-neutral-800 transition-all duration-200 text-sm sm:text-base wrap-break-word">
+                      <p className="text-neutral-500 dark:text-neutral-400 group-hover/description:text-neutral-800 dark:group-hover/description:text-neutral-200 transition-all duration-200 text-sm sm:text-base wrap-break-word">
                         {frontmatter.description}
                       </p>
                     </div>
                   </div>
                 ) : (
-                  <span className="border-2 border-gray-300" />
+                  <span className="border-2 border-gray-300 dark:border-gray-500" />
                 )}
               </div>
             )}
@@ -170,7 +170,7 @@ export default async function ArticlePage({
             <ArticleContent>
               <article
                 lang="zh-CN"
-                className={`prose prose-neutral max-w-none *:[p]:indent-8 ${notoSerif.className}`}
+                className={`prose prose-neutral dark:prose-invert max-w-none *:[p]:indent-8 dark:*:[p]:text-neutral-100 ${notoSerif.className}`}
               >
                 {Content && <Content />}
               </article>
@@ -179,7 +179,7 @@ export default async function ArticlePage({
             {formattedUpdatedAt && (
               <ScrollReveal animation="fade-in-up" delay={100}>
                 <div
-                  className={`mt-16 border-t pt-4 text-neutral-500 ${notoSans.className}`}
+                  className={`mt-16 border-t pt-4 text-neutral-500 dark:text-neutral-300 border-t-neutral-200 dark:border-t-neutral-500 ${notoSans.className}`}
                 >
                   {dictionary.articlePage.lastUpdatedPrefix}{" "}
                   {formattedUpdatedAt}

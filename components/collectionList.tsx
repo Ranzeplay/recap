@@ -56,7 +56,7 @@ function CollectionList({
                           collection.slug,
                           entry.slug,
                         )}
-                        className="link-underline hover:text-black text-neutral-700 w-fit transition-colors text-sm sm:text-base"
+                        className="link-underline hover:text-black dark:hover:text-white text-neutral-700 dark:text-neutral-300 w-fit transition-colors text-sm sm:text-base"
                       >
                         {entry.title}
                       </Link>

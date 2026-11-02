@@ -7,7 +7,15 @@ import {
   MenuItem,
   MenuItems,
 } from "@headlessui/react";
-import { CheckIcon, Languages, MenuIcon, X } from "lucide-react";
+import {
+  CheckIcon,
+  Languages,
+  MenuIcon,
+  Moon,
+  Sun,
+  SunMoon,
+  X,
+} from "lucide-react";
 import { Inter, Noto_Sans_SC } from "next/font/google";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -24,6 +32,7 @@ import {
 } from "@/hooks/useScrollDirection";
 import type { Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
+import { type Theme, useTheme } from "./theme-provider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -88,6 +97,10 @@ interface NavbarProps {
     openMenu: string;
     closeMenu: string;
     language: string;
+    theme: string;
+    themeLight: string;
+    themeDark: string;
+    themeSystem: string;
   };
 }
 
@@ -137,13 +150,13 @@ export const Navbar = ({
   const collectionsHref = buildLocalePath(locale, "collections");
 
   return (
-    <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70 safe-area-inset-top">
-      <div className="h-12 sm:h-14 w-full backdrop-blur-md bg-neutral-100/60">
+    <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70 dark:border-b-neutral-700/70 safe-area-inset-top">
+      <div className="h-12 sm:h-14 w-full backdrop-blur-md bg-neutral-100/60 dark:bg-neutral-900/60">
         <div className="flex flex-row items-center justify-between mx-auto w-full h-full px-3 sm:px-4 md:px-6">
           <div className="flex grow items-center md:gap-x-5 w-full min-w-0 translate-y-0.5 text-sm">
             <Link
               href={homeHref}
-              className="font-semibold font-serif text-xl text-black mr-4 transition-transform duration-200 hover:scale-105"
+              className="font-semibold font-serif text-xl text-black dark:text-white mr-4 transition-transform duration-200 hover:scale-105"
             >
               {brandShort}
             </Link>
@@ -163,14 +176,14 @@ export const Navbar = ({
               >
                 <Link
                   href={collectionsHref}
-                  className="link-underline text-neutral-600 hover:text-neutral-900 transition-colors"
+                  className="link-underline text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors"
                 >
                   {labels.collections}
                 </Link>
                 {collection && collectionHref && (
                   <Link
                     href={collectionHref}
-                    className="link-underline text-neutral-600 hover:text-neutral-900 transition-colors"
+                    className="link-underline text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors"
                   >
                     {collection}
                   </Link>
@@ -178,15 +191,16 @@ export const Navbar = ({
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-x-5 translate-y-0.5">
+          <div className="flex items-center gap-x-1 translate-y-0.5">
             <LanguageMenu
               locale={locale}
               labels={labels}
               className="max-md:hidden"
             />
+            <ThemeMenu labels={labels} className="max-md:hidden" />
             <button
               type="button"
-              className="max-md:flex text-neutral-500 hover:text-neutral-900 transition-all p-2 md:hidden touch-target"
+              className="max-md:flex text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all p-2 md:hidden touch-target"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={labels.openMenu}
             >
@@ -278,7 +292,7 @@ function MobileNavbar({
     <>
       {/* Backdrop overlay */}
       <div
-        className={`fixed inset-0 bg-white/50 backdrop-blur z-40 transition-all duration-300 ${
+        className={`fixed inset-0 bg-white/50 dark:bg-black/50 backdrop-blur z-40 transition-all duration-300 ${
           isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setIsOpen(false)}
@@ -287,7 +301,7 @@ function MobileNavbar({
 
       {/* Drawer navigation */}
       <div
-        className={`fixed top-0 right-0 bottom-0 w-70 sm:w-87.5 bg-white/70 backdrop-blur-2xl border-l border-l-black/10 z-50 shadow-xl ${
+        className={`fixed top-0 right-0 bottom-0 w-70 sm:w-87.5 bg-white/70 dark:bg-neutral-900/80 backdrop-blur-2xl border-l border-l-black/10 dark:border-l-white/10 z-50 shadow-xl ${
           isSwipeActive ? "" : "transition-transform duration-300 ease-in-out"
         } transform ${isOpen ? "translate-x-0" : "translate-x-full"}`}
         style={{
@@ -316,7 +330,7 @@ function MobileNavbar({
           <div className="p-6 space-y-4 overflow-y-auto flex-1 flex flex-col gap-y-4">
             <Link
               href={homeHref}
-              className="link-underline text-neutral-600 hover:text-neutral-900 transition-all animate-fade-in-left opacity-0"
+              className="link-underline text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all animate-fade-in-left opacity-0"
               style={{ animationDelay: "100ms" }}
               onClick={() => setIsOpen(false)}
             >
@@ -324,7 +338,7 @@ function MobileNavbar({
             </Link>
             <Link
               href={collectionsHref}
-              className="link-underline text-neutral-600 hover:text-neutral-900 transition-all animate-fade-in-left opacity-0"
+              className="link-underline text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all animate-fade-in-left opacity-0"
               style={{ animationDelay: "150ms" }}
               onClick={() => setIsOpen(false)}
             >
@@ -333,7 +347,7 @@ function MobileNavbar({
             {collection && collectionHref && (
               <Link
                 href={collectionHref}
-                className="link-underline text-neutral-600 hover:text-neutral-900 transition-all animate-fade-in-left opacity-0"
+                className="link-underline text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all animate-fade-in-left opacity-0"
                 style={{ animationDelay: "200ms" }}
                 onClick={() => setIsOpen(false)}
               >
@@ -343,6 +357,7 @@ function MobileNavbar({
           </div>
           <div className="p-4 flex justify-end">
             <LanguageMenu locale={locale} labels={labels} />
+            <ThemeMenu labels={labels} />
           </div>
         </div>
       </div>
@@ -351,6 +366,65 @@ function MobileNavbar({
 }
 
 export default Navbar;
+
+function ThemeMenu({
+  labels,
+  className,
+}: {
+  labels: NavbarProps["labels"];
+  className?: string;
+}) {
+  const { theme, setTheme } = useTheme();
+  const themes: Array<{ value: Theme; label: string; Icon: typeof Sun }> = [
+    { value: "light", label: labels.themeLight, Icon: Sun },
+    { value: "dark", label: labels.themeDark, Icon: Moon },
+    { value: "system", label: labels.themeSystem, Icon: SunMoon },
+  ];
+
+  return (
+    <Menu
+      as="div"
+      className={`relative inline-block text-left ${className ?? ""}`}
+    >
+      <MenuButton
+        aria-label={labels.theme}
+        className="flex items-center gap-2 px-3 py-2 text-sm text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all rounded hover:bg-neutral-100/50 dark:hover:bg-neutral-800/50"
+      >
+        {theme === "dark" ? (
+          <Moon size={20} />
+        ) : theme === "light" ? (
+          <Sun size={20} />
+        ) : (
+          <SunMoon size={20} />
+        )}
+      </MenuButton>
+      <MenuItems
+        anchor="bottom end"
+        className="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-md bg-white dark:bg-neutral-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10 focus:outline-none transition duration-150 ease-out data-closed:scale-95 data-closed:opacity-0"
+        transition
+      >
+        {themes.map(({ value, label, Icon }) => (
+          <MenuItem key={value}>
+            <Button
+              onClick={() => setTheme(value)}
+              className={`w-full text-left px-4 py-2 text-sm flex items-center justify-between transition-all ${
+                theme === value
+                  ? "bg-neutral-100 dark:bg-neutral-700 text-neutral-900 dark:text-neutral-100 font-semibold"
+                  : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700"
+              }`}
+            >
+              <span className="flex items-center gap-2">
+                <Icon size={16} />
+                {label}
+              </span>
+              {theme === value && <CheckIcon size={16} />}
+            </Button>
+          </MenuItem>
+        ))}
+      </MenuItems>
+    </Menu>
+  );
+}
 
 function LanguageMenu({
   locale,
@@ -390,14 +464,14 @@ function LanguageMenu({
     <Menu as="div" className="relative inline-block text-left">
       <MenuButton
         aria-label={labels.language}
-        className={`flex items-center gap-2 px-3 py-2 text-sm text-neutral-500 hover:text-neutral-900 transition-all rounded hover:bg-neutral-100/50 ${className}`}
+        className={`flex items-center gap-2 px-3 py-2 text-sm text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all rounded hover:bg-neutral-100/50 dark:hover:bg-neutral-800/50 ${className}`}
       >
         <Languages size={20} />
       </MenuButton>
 
       <MenuItems
         anchor="bottom end"
-        className="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black/5 focus:outline-none"
+        className="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-md bg-white dark:bg-neutral-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10 focus:outline-none transition duration-150 ease-out data-closed:scale-95 data-closed:opacity-0"
         transition
       >
         {languages.map((lang) => (
@@ -406,8 +480,8 @@ function LanguageMenu({
               onClick={() => handleLanguageChange(lang.code)}
               className={`w-full text-left px-4 py-2 text-sm flex items-center justify-between transition-all ${
                 locale === lang.code
-                  ? "bg-neutral-100 text-neutral-900 font-semibold"
-                  : "text-neutral-700 hover:bg-neutral-50"
+                  ? "bg-neutral-100 dark:bg-neutral-700 text-neutral-900 dark:text-neutral-100 font-semibold"
+                  : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-700"
               }`}
             >
               {lang.name}
