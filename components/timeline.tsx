@@ -46,7 +46,10 @@ export default function Timeline({
         </div>
 
         {/* Timeline content area - scrollable horizontally */}
-        <div className="overflow-x-auto flex-1 min-w-0 scrollbar-hide [container-type:inline-size]">
+        <div
+          data-timeline-scroller
+          className="timeline-scroller overflow-x-auto flex-1 min-w-0 scrollbar-thin cursor-grab @container"
+        >
           <div className="w-max pr-48">
             <div className="min-w-[500vw] sm:min-w-[400vw] md:min-w-[300vw] relative">
               {/* Month markers at top */}

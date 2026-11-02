@@ -53,6 +53,51 @@
     display: none;
   }
 
+  .timeline-scroller {
+    padding-bottom: 0.75rem;
+    scrollbar-color: var(--color-neutral-400) var(--color-neutral-200);
+  }
+
+  .dark .timeline-scroller {
+    scrollbar-color: var(--color-neutral-500) var(--color-neutral-800);
+  }
+
+  /* Explicit styling keeps the scrollbar visible on WebKit browsers too. */
+  @supports selector(::-webkit-scrollbar) {
+    .timeline-scroller,
+    .dark .timeline-scroller {
+      scrollbar-color: auto;
+    }
+
+    .timeline-scroller::-webkit-scrollbar {
+      height: 10px;
+    }
+
+    .timeline-scroller::-webkit-scrollbar-track {
+      background: var(--color-neutral-200);
+      border-radius: 999px;
+    }
+
+    .timeline-scroller::-webkit-scrollbar-thumb {
+      background: var(--color-neutral-400);
+      border-radius: 999px;
+    }
+
+    .dark .timeline-scroller::-webkit-scrollbar-track {
+      background: var(--color-neutral-800);
+    }
+
+    .dark .timeline-scroller::-webkit-scrollbar-thumb {
+      background: var(--color-neutral-500);
+    }
+  }
+
+  .timeline-scroller[data-dragging],
+  .timeline-scroller[data-dragging] * {
+    cursor: grabbing;
+    user-select: none;
+  }
+
   /* Fade animations */
   @keyframes image-skeleton-fade {
     0%,
