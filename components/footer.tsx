@@ -32,7 +32,6 @@ export const Footer = ({ brandName, copyrightLabel, labels }: FooterProps) => {
         {brandName}
         <span className="text-neutral-400 mx-2"> | </span>
         {copyrightLabel}
-
       </p>
       {process.env.NEXT_PUBLIC_NODE_ENV === "production" ? (
         <p

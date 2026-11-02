@@ -86,7 +86,7 @@ export async function getCollectionYears(): Promise<string[]> {
   return entries
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .sort((a, b) => parseInt(b) - parseInt(a));
+    .sort((a, b) => parseInt(b, 10) - parseInt(a, 10));
 }
 
 /**
@@ -183,7 +183,7 @@ export async function getCollections(): Promise<Collection[]> {
     });
   }
 
-  collections.sort((a, b) => parseInt(b.slug) - parseInt(a.slug));
+  collections.sort((a, b) => parseInt(b.slug, 10) - parseInt(a.slug, 10));
 
   return collections;
 }

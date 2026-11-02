@@ -43,7 +43,7 @@ export const useScrollingDirection = (
       setScrollDir(
         scrollY > lastScrollY ? ScrollDirection.DOWN : ScrollDirection.UP,
       );
-      lastScrollY = scrollY > 0 ? scrollY : 0;
+      lastScrollY = Math.max(scrollY, 0);
       ticking = false;
     };
 

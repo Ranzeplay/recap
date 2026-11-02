@@ -1,10 +1,10 @@
+import { Noto_Sans_SC } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import Footer from "@/components/footer";
 import Navbar, { NavbarProvider } from "@/components/navbar";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
-import { Noto_Sans_SC } from "next/font/google";
 
 const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
@@ -40,7 +40,9 @@ export default async function LocaleLayout({
           brandShort={dictionary.common.brandShort}
           labels={dictionary.navbar}
         />
-        <div className={`flex-1 mt-12 sm:mt-14 flex flex-col *:grow *:flex-col *:flex ${notoSans.className}`}>
+        <div
+          className={`flex-1 mt-12 sm:mt-14 flex flex-col *:grow *:flex-col *:flex ${notoSans.className}`}
+        >
           {children}
         </div>
         <Footer

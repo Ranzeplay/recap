@@ -216,7 +216,6 @@ function MobileNavbar({
   setIsOpen,
   labels,
   homeHref,
-  timelineHref,
   collectionsHref,
   collection,
   collectionHref,
