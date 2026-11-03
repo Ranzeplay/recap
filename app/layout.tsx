@@ -27,7 +27,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={defaultLocale} suppressHydrationWarning data-scroll-direction="up">
+    <html
+      lang={defaultLocale}
+      suppressHydrationWarning
+      data-scroll-direction="up"
+    >
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
