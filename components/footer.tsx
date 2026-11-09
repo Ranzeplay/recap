@@ -40,7 +40,7 @@ export const Footer = ({ brandName, copyrightLabel, labels }: FooterProps) => {
       </p>
       {process.env.NEXT_PUBLIC_NODE_ENV === "production" ? (
         <p
-          className={`text-xs ${jetbrainsMono.className} text-neutral-500 text-center md:text-right break-words max-w-full`}
+          className={`text-xs ${jetbrainsMono.className} text-neutral-500 text-center md:text-right wrap-break-word max-w-full`}
         >
           {labels.revisionLabel}: {process.env.NEXT_PUBLIC_COMMIT_HASH} @{" "}
           {process.env.NEXT_PUBLIC_BUILD_TIME}

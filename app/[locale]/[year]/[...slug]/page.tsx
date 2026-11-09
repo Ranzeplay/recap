@@ -28,12 +28,14 @@ const notoSans = Noto_Sans_SC({
   weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
+  preload: true,
 });
 
 const notoSerif = Noto_Serif_SC({
   weight: ["400", "700"],
   subsets: ["latin"],
   display: "swap",
+  preload: true,
 });
 
 interface ArticlePageParams extends PageProps {
@@ -170,7 +172,8 @@ export default async function ArticlePage({
             <ArticleContent>
               <article
                 lang="zh-CN"
-                className={`prose prose-neutral dark:prose-invert max-w-none *:[p]:indent-8 dark:*:[p]:text-neutral-100 ${notoSerif.className}`}
+                className={`article-content prose prose-neutral dark:prose-invert max-w-none *:[p]:indent-8 dark:*:[p]:text-neutral-100 ${notoSerif.className}`}
+                style={{ fontFamily: notoSerif.style.fontFamily }}
               >
                 {Content && <Content />}
               </article>
