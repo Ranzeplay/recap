@@ -29,6 +29,10 @@ async function inspectImage(filename: string) {
     .slice(0, 24);
   return {
     lossless,
+    previewUrl:
+      info.orientation && info.orientation !== 1
+        ? `/_responsive/${hash}-oriented-lossless-v1.webp`
+        : undefined,
     variants: responsiveWidths(info.autoOrient.width).map((width) => ({
       width,
       url: `/_responsive/${hash}-${width}.webp`,
@@ -58,6 +62,19 @@ export async function generateResponsiveImage(
         .autoOrient()
         .resize({ width: variant.width, withoutEnlargement: true })
         .webp({ quality: 82, lossless: image.lossless })
+        .toFile(target);
+    }
+  }
+  if (image.previewUrl) {
+    const target = path.join(publicDir, image.previewUrl);
+    try {
+      await fs.access(target);
+    } catch {
+      await fs.mkdir(path.dirname(target), { recursive: true });
+      // Bake rotation and mirroring into pixels without reducing preview quality.
+      await sharp(filename)
+        .autoOrient()
+        .webp({ lossless: true })
         .toFile(target);
     }
   }

@@ -9,6 +9,7 @@ import { createPortal } from "react-dom";
 import { notoSans } from "@/app/fonts";
 
 type ImageWrapperProps = {
+  "data-preview-src"?: string;
   src?: string;
   alt?: string;
   className?: string;
@@ -21,6 +22,7 @@ const SCALE_STEP = 0.1;
 
 const ImageWrapper: React.FC<ImageWrapperProps> = ({
   src = "",
+  "data-preview-src": previewSrc,
   alt = "",
   className,
   style,
@@ -208,7 +210,7 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
             </div>
             <img
               ref={imgRef}
-              src={src}
+              src={previewSrc || src}
               alt={alt}
               className={`max-w-[95vw] sm:max-w-[90vw] max-h-[85vh] sm:max-h-[90vh] shadow-2xl aspect-auto object-contain rounded-lg transition-opacity duration-300 ease-out ${isClosing ? "opacity-0" : "opacity-100 animate-scale-in"}`}
               style={{

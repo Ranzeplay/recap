@@ -44,13 +44,16 @@ export default function rehypeImageDimensions() {
           const pending = metadata.get(filename) ?? sharp(filename).metadata();
           metadata.set(filename, pending);
           const info = await pending;
-          // Browsers honor EXIF orientation, so reserve the oriented dimensions.
+          // Generated variants have EXIF orientation baked into their pixels.
           const { width, height } = info.autoOrient;
           if (!width || !height)
             throw new Error("Image dimensions are unavailable");
           node.properties.width ??= width;
           node.properties.height ??= height;
           const responsive = await inspectResponsiveImage(filename);
+          if (responsive?.previewUrl) {
+            node.properties["data-preview-src"] = responsive.previewUrl;
+          }
           if (responsive && !node.properties.srcSet) {
             node.properties.srcSet = responsive.variants
               .map(({ url, width }) => `${url} ${width}w`)

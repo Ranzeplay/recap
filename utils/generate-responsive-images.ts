@@ -24,7 +24,11 @@ for (const directory of [path.join(root, "content"), publicDir]) {
   for await (const filename of walk(directory)) {
     count += await generateResponsiveImage(filename, publicDir);
     const image = await inspectResponsiveImage(filename);
-    if (image) manifest[path.relative(root, filename)] = image.variants;
+    if (image)
+      manifest[path.relative(root, filename)] = {
+        variants: image.variants,
+        previewUrl: image.previewUrl,
+      };
   }
 }
 const manifestPath = path.join(publicDir, "_responsive", "manifest.json");
