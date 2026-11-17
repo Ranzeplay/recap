@@ -7,6 +7,7 @@ import { defaultLocale } from "@/lib/i18n/config";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL as string),
   title: "Ranzeplay's Recap",
   description: "Yearly retrospective hub by Ranzeplay",
 };
