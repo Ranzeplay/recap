@@ -26,12 +26,22 @@ const nextConfig: NextConfig = {
 
 // Turbopack does not track file reads inside MDX plugins as dependencies.
 const imageTransformCacheKey = createHash("sha256");
+function readCacheInput(filename: string): Buffer {
+  try {
+    return readFileSync(path.resolve(filename));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT")
+      return Buffer.from(`missing:${filename}`);
+    throw error;
+  }
+}
+
 for (const filename of [
   "utils/rehype-image-dimensions.ts",
   "utils/responsive-images.ts",
   "public/_responsive/manifest.json",
 ]) {
-  imageTransformCacheKey.update(readFileSync(path.resolve(filename)));
+  imageTransformCacheKey.update(readCacheInput(filename));
 }
 
 const withMDX = createMDX({
