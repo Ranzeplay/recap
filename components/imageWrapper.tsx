@@ -2,7 +2,7 @@
 
 "use client";
 
-import { X } from "lucide-react";
+import { Download, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
@@ -186,14 +186,26 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
             }}
             className={`fixed inset-0 m-0 w-screen h-dvh max-w-none max-h-none border-0 bg-black/40 sm:bg-black/30 backdrop-blur-xl open:flex items-center justify-center overflow-hidden cursor-zoom-out p-4 sm:p-8 backdrop:bg-transparent transition-opacity duration-300 ease-out ${isClosing ? "opacity-0" : "opacity-100 animate-fade-in"}`}
           >
-            <button
-              type="button"
-              aria-label="Close fullscreen image (Escape)"
-              onClick={handleOverlayClick}
-              className="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 rounded-full bg-black/50 text-white w-11 h-11 inline-flex items-center justify-center cursor-pointer focus-visible:outline-2 focus-visible:outline-white"
-            >
-              <X size={24} aria-hidden="true" />
-            </button>
+            <div className="fixed top-4 right-4 sm:top-6 sm:right-6 z-10 flex gap-2">
+              <a
+                href={src}
+                download
+                aria-label="Download original image"
+                title="Download original image"
+                className="rounded-full bg-black/50 text-white w-11 h-11 inline-flex items-center justify-center cursor-pointer hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-white"
+              >
+                <Download size={24} aria-hidden="true" />
+              </a>
+              <button
+                type="button"
+                aria-label="Close fullscreen image (Escape)"
+                title="Close fullscreen image (Escape)"
+                onClick={handleOverlayClick}
+                className="rounded-full bg-black/50 text-white w-11 h-11 inline-flex items-center justify-center cursor-pointer hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-white"
+              >
+                <X size={24} aria-hidden="true" />
+              </button>
+            </div>
             <img
               ref={imgRef}
               src={src}
