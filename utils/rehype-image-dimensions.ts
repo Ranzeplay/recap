@@ -1,7 +1,6 @@
 import path from "node:path";
-import sharp, { type Metadata } from "sharp";
 import type { MediaFile, MediaNode } from "./media-types";
-import { imageSizes, inspectResponsiveImage } from "./responsive-images.ts";
+import { imageSizes, inspectLocalImage } from "./responsive-images.ts";
 
 /** Add intrinsic dimensions to local Markdown images before HTML is generated. */
 export default function rehypeImageDimensions() {
@@ -20,7 +19,8 @@ export default function rehypeImageDimensions() {
     }
 
     const root = process.cwd();
-    const metadata = new Map<string, Promise<Metadata>>();
+    // Cache only within this transform so edits are picked up by later compilations.
+    const metadata = new Map<string, ReturnType<typeof inspectLocalImage>>();
     await Promise.all(
       images.map(async (node) => {
         node.properties ??= {};
@@ -41,16 +41,13 @@ export default function rehypeImageDimensions() {
           return;
         }
         try {
-          const pending = metadata.get(filename) ?? sharp(filename).metadata();
+          const pending = metadata.get(filename) ?? inspectLocalImage(filename);
           metadata.set(filename, pending);
           const info = await pending;
           // Generated variants have EXIF orientation baked into their pixels.
-          const { width, height } = info.autoOrient;
-          if (!width || !height)
-            throw new Error("Image dimensions are unavailable");
+          const { width, height, responsive } = info;
           node.properties.width ??= width;
           node.properties.height ??= height;
-          const responsive = await inspectResponsiveImage(filename);
           if (responsive?.previewUrl) {
             node.properties["data-preview-src"] = responsive.previewUrl;
           }

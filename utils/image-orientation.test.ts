@@ -7,7 +7,7 @@ import type { MediaNode } from "./media-types.ts";
 import rehypeImageDimensions from "./rehype-image-dimensions.ts";
 import {
   generateResponsiveImage,
-  inspectResponsiveImage,
+  inspectLocalImage,
 } from "./responsive-images.ts";
 
 const layouts = [
@@ -36,7 +36,7 @@ test("full-resolution previews bake in all eight EXIF orientations", async () =>
         .webp({ lossless: true })
         .toFile(filename);
       const original = await readFile(filename);
-      const image = await inspectResponsiveImage(filename);
+      const { responsive: image } = await inspectLocalImage(filename);
       assert.ok(image);
       await generateResponsiveImage(filename, directory);
       if (orientation === 1) {

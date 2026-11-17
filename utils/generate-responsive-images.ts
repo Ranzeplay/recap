@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {
   generateResponsiveImage,
-  inspectResponsiveImage,
+  type ResponsiveImage,
 } from "./responsive-images.ts";
 
 const root = process.cwd();
@@ -18,17 +18,22 @@ async function* walk(directory: string): AsyncGenerator<string> {
 }
 
 let count = 0;
-const manifest: Record<string, unknown> = {};
+let previews = 0;
+const manifest: Record<
+  string,
+  Pick<ResponsiveImage, "variants" | "previewUrl">
+> = {};
 // Sequential processing bounds memory use for large camera originals.
 for (const directory of [path.join(root, "content"), publicDir]) {
   for await (const filename of walk(directory)) {
-    count += await generateResponsiveImage(filename, publicDir);
-    const image = await inspectResponsiveImage(filename);
-    if (image)
-      manifest[path.relative(root, filename)] = {
-        variants: image.variants,
-        previewUrl: image.previewUrl,
-      };
+    const image = await generateResponsiveImage(filename, publicDir);
+    if (!image) continue;
+    count += image.variants.length;
+    if (image.previewUrl) previews++;
+    manifest[path.relative(root, filename)] = {
+      variants: image.variants,
+      previewUrl: image.previewUrl,
+    };
   }
 }
 const manifestPath = path.join(publicDir, "_responsive", "manifest.json");
@@ -38,6 +43,13 @@ const serialized = JSON.stringify(
   ),
 );
 await fs.mkdir(path.dirname(manifestPath), { recursive: true });
-const previous = await fs.readFile(manifestPath, "utf8").catch(() => "");
+const previous = await fs
+  .readFile(manifestPath, "utf8")
+  .catch((error: NodeJS.ErrnoException) => {
+    if (error.code === "ENOENT") return "";
+    throw error;
+  });
 if (previous !== serialized) await fs.writeFile(manifestPath, serialized);
-console.log(`Prepared ${count} responsive image variants.`);
+console.log(
+  `Prepared ${count} responsive image variants and ${previews} oriented previews.`,
+);
