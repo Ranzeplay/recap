@@ -3,6 +3,7 @@ import path from "node:path";
 import { PencilRuler } from "lucide-react";
 import Link from "next/link";
 import { notoSans, notoSerif } from "@/app/fonts";
+import AssetList from "@/components/assetList";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import { ScrollReveal } from "@/components/scrollReveal";
@@ -12,6 +13,7 @@ import { getDictionary } from "@/lib/i18n/getDictionary";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import type { Collection } from "@/models/collection";
 import { TimelineMeta } from "@/models/timeline";
+import { getYearAssets } from "@/utils/assetMapper";
 import {
   collectFilesRecursively,
   getCollectionMeta,
@@ -53,6 +55,7 @@ export default async function Page({
   const CONTENT_DIR = path.join(process.cwd(), "content", year);
 
   const files = await collectFilesRecursively(CONTENT_DIR);
+  const assets = await getYearAssets(year);
 
   const meta = await getCollectionMeta(year);
   const entries = orderArticles(files, meta?.order);
@@ -147,6 +150,7 @@ export default async function Page({
             </div>
           </ScrollReveal>
         )}
+        <AssetList year={year} assets={assets} labels={dictionary.assets} />
       </div>
     </>
   );

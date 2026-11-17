@@ -1,6 +1,12 @@
 import type { AppDictionary } from "./en-us";
 
 const dictionary: AppDictionary = {
+  assets: {
+    heading: "附件",
+    viewAll: "查看全部",
+    showLess: "收起",
+    open: "在新标签页中打开",
+  },
   musicPlayer: {
     heading: "年度主题曲",
     play: "播放",

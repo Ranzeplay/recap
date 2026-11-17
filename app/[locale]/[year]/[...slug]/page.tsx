@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 import NotFound from "@/app/not-found";
 import ArticleContent from "@/components/articleContent";
 import ArticleMetadata from "@/components/articleMetadata";
+import AssetList from "@/components/assetList";
 import MusicPlayer from "@/components/musicPlayer";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import ReturnToTop from "@/components/returnToTop";
@@ -14,6 +15,7 @@ import { dayjsLocaleMap, type Locale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import type FrontMatter from "@/models/frontMatter";
 import type { TimelineMeta } from "@/models/timeline";
+import { getYearAssets } from "@/utils/assetMapper";
 import {
   getAllMdxFiles,
   getCollectionMeta,
@@ -95,6 +97,8 @@ export default async function ArticlePage({
   let collectionTimeline: TimelineMeta | null = null;
   const collectionMeta = await getCollectionMeta(year);
   const themeSong = await resolveThemeSong(collectionMeta?.themeSong);
+  const articles = getAllMdxFiles().filter((file) => file.year === year);
+  const assets = articles.length === 1 ? await getYearAssets(year) : [];
   try {
     collectionTimeline = await getCollectionTimeline(year);
   } catch (_e) {
@@ -178,6 +182,16 @@ export default async function ArticlePage({
                 {Content && <Content />}
               </article>
             </ArticleContent>
+
+            {assets.length > 0 && (
+              <div className="mt-12">
+                <AssetList
+                  year={year}
+                  assets={assets}
+                  labels={dictionary.assets}
+                />
+              </div>
+            )}
 
             {formattedUpdatedAt && (
               <ScrollReveal animation="fade-in-up" delay={100}>

@@ -125,11 +125,11 @@ export async function getYearAssets(
   const assetsDir = path.join(config.contentDir, year, "assets");
 
   try {
-    const files = await fs.promises.readdir(assetsDir);
-    return files.filter((file) => {
-      // Filter out directories and hidden files
-      return !file.startsWith(".");
-    });
+    const files = await fs.promises.readdir(assetsDir, { withFileTypes: true });
+    return files
+      .filter((file) => file.isFile() && isValidAssetPath(year, file.name))
+      .map((file) => file.name)
+      .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
   } catch {
     // Return empty array if assets directory doesn't exist
     return [];
