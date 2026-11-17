@@ -23,19 +23,25 @@
 }
 
 /* Keep the no-font-swap guarantee without hiding the loading shell. */
-html:not(.fonts-ready) .font-content {
-  visibility: hidden;
+html:not(.fonts-ready) .font-content,
+html:not(.navigation-fonts-ready) .font-navigation {
+  @apply invisible;
 }
 
 .font-loading-shell {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
+  @apply pointer-events-none fixed inset-0 z-100 flex flex-col;
+}
+
+.navigation-fonts-ready .font-loading-navigation {
+  @apply invisible;
+}
+
+.font-loading-page {
+  @apply flex-1;
 }
 
 .fonts-ready .font-loading-shell {
-  display: none;
+  @apply hidden;
 }
 
 /* Custom utilities for responsive design */
@@ -118,15 +124,22 @@ html:not(.fonts-ready) .font-content {
   @keyframes image-skeleton-fade {
     0%,
     100% {
-      background-color: #ededed;
+      background-color: var(--skeleton-start);
     }
     50% {
-      background-color: #e2e2e2;
+      background-color: var(--skeleton-end);
     }
   }
 
   .image-skeleton {
-    background-color: #ededed;
+    --skeleton-start: var(--color-neutral-200);
+    --skeleton-end: var(--color-neutral-300);
+    background-color: var(--skeleton-start);
+  }
+
+  .dark .image-skeleton {
+    --skeleton-start: var(--color-neutral-800);
+    --skeleton-end: var(--color-neutral-700);
   }
 
   @media (prefers-reduced-motion: no-preference) {

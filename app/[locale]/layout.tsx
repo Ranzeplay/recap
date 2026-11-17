@@ -31,22 +31,26 @@ export default async function LocaleLayout({
         lang={locale}
         className={`min-h-screen flex flex-col ${notoSans.variable}`}
       >
-        <Navbar
-          locale={locale}
-          siteTitle={dictionary.common.brandFull}
-          brandShort={dictionary.common.brandShort}
-          labels={dictionary.navbar}
-        />
+        <div className="font-navigation">
+          <Navbar
+            locale={locale}
+            siteTitle={dictionary.common.brandFull}
+            brandShort={dictionary.common.brandShort}
+            labels={dictionary.navbar}
+          />
+        </div>
         <div
-          className={`flex-1 mt-12 sm:mt-14 flex flex-col *:grow *:flex-col *:flex ${notoSans.className}`}
+          className={`font-content flex-1 mt-12 sm:mt-14 flex flex-col *:grow *:flex-col *:flex ${notoSans.className}`}
         >
           {children}
         </div>
-        <Footer
-          brandName={dictionary.common.brandFull}
-          copyrightLabel={dictionary.common.copyrightLabel}
-          labels={dictionary.footer}
-        />
+        <div className="font-content">
+          <Footer
+            brandName={dictionary.common.brandFull}
+            copyrightLabel={dictionary.common.copyrightLabel}
+            labels={dictionary.footer}
+          />
+        </div>
       </div>
     </NavbarProvider>
   );

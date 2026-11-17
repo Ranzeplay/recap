@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { geistMono, geistSans } from "@/app/fonts";
 import FontReadyGate from "@/components/font-ready-gate";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -26,10 +27,15 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Script
+          id="initial-theme"
+          strategy="beforeInteractive"
+        >{`try { var theme = localStorage.getItem('theme'); var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.classList.toggle('dark', dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; } catch (_) {}`}</Script>
+        <noscript>
+          <style>{`.font-content, .font-navigation { visibility: visible !important; } .font-loading-shell { display: none !important; }`}</style>
+        </noscript>
         <FontReadyGate />
-        <div className="font-content">
-          <ThemeProvider>{children}</ThemeProvider>
-        </div>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );
