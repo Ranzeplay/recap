@@ -440,7 +440,7 @@ function ThemeMenu({
       </MenuButton>
       <MenuItems
         anchor="bottom end"
-        className="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-md bg-white dark:bg-neutral-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10 focus:outline-none transition duration-150 ease-out data-closed:scale-95 data-closed:opacity-0"
+        className="absolute right-0 z-210 mt-2 w-40 origin-top-right rounded-md bg-white dark:bg-neutral-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10 focus:outline-none transition duration-150 ease-out data-closed:scale-95 data-closed:opacity-0"
         transition
       >
         {themes.map(({ value, label, Icon }) => (
@@ -511,7 +511,7 @@ function LanguageMenu({
 
       <MenuItems
         anchor="bottom end"
-        className="absolute right-0 z-50 mt-2 w-40 origin-top-right rounded-md bg-white dark:bg-neutral-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10 focus:outline-none transition duration-150 ease-out data-closed:scale-95 data-closed:opacity-0"
+        className="absolute right-0 z-210 mt-2 w-40 origin-top-right rounded-md bg-white dark:bg-neutral-800 shadow-lg ring-1 ring-black/5 dark:ring-white/10 focus:outline-none transition duration-150 ease-out data-closed:scale-95 data-closed:opacity-0"
         transition
       >
         {languages.map((lang) => (
