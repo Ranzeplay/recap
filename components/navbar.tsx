@@ -16,7 +16,6 @@ import {
   SunMoon,
   X,
 } from "lucide-react";
-import { Inter, Noto_Sans_SC } from "next/font/google";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -26,6 +25,7 @@ import {
   useEffect,
   useState,
 } from "react";
+import { inter, notoSans } from "@/app/fonts";
 import {
   ScrollDirection,
   useScrollingDirection,
@@ -33,16 +33,6 @@ import {
 import type { Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import { type Theme, useTheme } from "./theme-provider";
-
-const inter = Inter({
-  subsets: ["latin"],
-});
-
-const notoSans = Noto_Sans_SC({
-  weight: ["400"],
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export interface NavBarTitleProps {
   title: string;

@@ -4,14 +4,8 @@ import {
   DisclosurePanel,
 } from "@headlessui/react";
 import { ChevronUp } from "lucide-react";
-import { Noto_Sans_SC } from "next/font/google";
+import { notoSans } from "@/app/fonts";
 import type FrontMatter from "@/models/frontMatter";
-
-const notoSans = Noto_Sans_SC({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
 
 function formatDateWithUtc(dateValue: string) {
   const date = new Date(dateValue);

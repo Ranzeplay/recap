@@ -1,15 +1,9 @@
-import { Noto_Serif_SC } from "next/font/google";
 import Link from "next/link";
+import { notoSerif } from "@/app/fonts";
 import type { Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import type { Collection } from "@/models/collection";
 import { ScrollReveal } from "./scrollReveal";
-
-const notoSerif = Noto_Serif_SC({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
 
 function CollectionList({
   collections,

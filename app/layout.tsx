@@ -1,20 +1,10 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
+import { geistMono, geistSans } from "@/app/fonts";
 import { ThemeProvider } from "@/components/theme-provider";
 import { defaultLocale } from "@/lib/i18n/config";
 
 import "./globals.css";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Ranzeplay's Recap",
@@ -40,6 +30,9 @@ export default function RootLayout({
   const isDark = theme === "dark" || (theme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.classList.toggle("dark", isDark);
   document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+  document.fonts.addEventListener("loading", () => document.documentElement.classList.remove("fonts-ready"));
+  document.fonts.addEventListener("loadingdone", () => document.documentElement.classList.add("fonts-ready"));
+  document.fonts.ready.then(() => document.documentElement.classList.add("fonts-ready"));
 })()`}</Script>
         <ThemeProvider>{children}</ThemeProvider>
       </body>

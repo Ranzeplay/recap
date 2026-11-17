@@ -1,14 +1,5 @@
 import { Copyright } from "lucide-react";
-import { Inter, JetBrains_Mono } from "next/font/google";
-
-const inter = Inter({
-  subsets: ["latin"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: "400",
-});
+import { inter, jetbrainsMono } from "@/app/fonts";
 
 interface FooterProps {
   brandName: string;

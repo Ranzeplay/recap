@@ -1,15 +1,9 @@
-import { Noto_Sans_SC } from "next/font/google";
+import { notoSans } from "@/app/fonts";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import { type Locale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getCollections } from "@/utils/filesystem";
-
-const notoSans = Noto_Sans_SC({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));

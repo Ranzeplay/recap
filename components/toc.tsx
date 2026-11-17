@@ -2,17 +2,11 @@
 
 import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { ArrowUp, Loader, Menu } from "lucide-react";
-import { Noto_Sans_SC } from "next/font/google";
 import { useEffect, useState } from "react";
+import { notoSans } from "@/app/fonts";
 import type { Locale } from "@/lib/i18n/config";
 import ReturnToTop from "./returnToTop";
 import TimelineOverlay from "./timelineOverlay";
-
-const notoSans = Noto_Sans_SC({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const TableOfContents = ({
   toc,

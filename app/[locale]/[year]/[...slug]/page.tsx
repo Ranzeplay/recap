@@ -1,6 +1,5 @@
 import dayjs from "dayjs";
 import { ArrowUp, Calendar, Menu, PencilRuler } from "lucide-react";
-import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import type { ComponentType } from "react";
 import NotFound from "@/app/not-found";
 import ArticleContent from "@/components/articleContent";
@@ -22,21 +21,8 @@ import {
 import { getFileTimes } from "@/utils/git";
 import "dayjs/locale/zh-cn";
 import type { Toc } from "@stefanprobst/rehype-extract-toc";
+import { notoSans, notoSerif } from "@/app/fonts";
 import { buildLocalePath } from "@/lib/i18n/routing";
-
-const notoSans = Noto_Sans_SC({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-});
-
-const notoSerif = Noto_Serif_SC({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  preload: true,
-});
 
 interface ArticlePageParams extends PageProps {
   locale: Locale;
@@ -172,7 +158,7 @@ export default async function ArticlePage({
             <ArticleContent>
               <article
                 lang="zh-CN"
-                className={`article-content prose prose-neutral dark:prose-invert max-w-none *:[p]:indent-8 dark:*:[p]:text-neutral-100 ${notoSerif.className}`}
+                className={`article-content prose prose-neutral dark:prose-invert max-w-none *:[p]:indent-8 dark:*:[p]:text-neutral-100 ${notoSerif.className} ${notoSerif.variable}`}
                 style={{ fontFamily: notoSerif.style.fontFamily }}
               >
                 {Content && <Content />}

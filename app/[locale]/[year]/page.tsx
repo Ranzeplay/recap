@@ -1,8 +1,8 @@
 /** biome-ignore-all lint/security/noDangerouslySetInnerHtml: support multi-line remark */
 import path from "node:path";
 import { PencilRuler } from "lucide-react";
-import { Noto_Sans_SC, Noto_Serif_SC } from "next/font/google";
 import Link from "next/link";
+import { notoSans, notoSerif } from "@/app/fonts";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import { ScrollReveal } from "@/components/scrollReveal";
@@ -18,18 +18,6 @@ import {
   getCollectionYears,
   orderArticles,
 } from "@/utils/filesystem";
-
-const notoSerif = Noto_Serif_SC({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const notoSans = Noto_Sans_SC({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
 
 interface PageParams {
   locale: Locale;

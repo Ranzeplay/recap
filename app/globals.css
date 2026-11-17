@@ -20,6 +20,11 @@
     @apply antialiased;
     @apply bg-white text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100;
   }
+
+  /* Never paint fallback text and then replace it with a webfont. */
+  html:not(.fonts-ready) body {
+    visibility: hidden;
+  }
 }
 
 /* Custom utilities for responsive design */

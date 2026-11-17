@@ -3,16 +3,10 @@
 "use client";
 
 import { X } from "lucide-react";
-import { Noto_Sans_SC } from "next/font/google";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-
-const notoSans = Noto_Sans_SC({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  display: "swap",
-});
+import { notoSans } from "@/app/fonts";
 
 type ImageWrapperProps = {
   src?: string;
