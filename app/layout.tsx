@@ -26,7 +26,9 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <FontReadyGate />
-        <ThemeProvider>{children}</ThemeProvider>
+        <div className="font-content">
+          <ThemeProvider>{children}</ThemeProvider>
+        </div>
       </body>
     </html>
   );

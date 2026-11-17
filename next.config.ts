@@ -1,4 +1,6 @@
 import cp from "node:child_process";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import path from "node:path";
 import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
@@ -22,6 +24,16 @@ const nextConfig: NextConfig = {
   staticPageGenerationTimeout: 120,
 };
 
+// Turbopack does not track file reads inside MDX plugins as dependencies.
+const imageTransformCacheKey = createHash("sha256");
+for (const filename of [
+  "utils/rehype-image-dimensions.ts",
+  "utils/responsive-images.ts",
+  "public/_responsive/manifest.json",
+]) {
+  imageTransformCacheKey.update(readFileSync(path.resolve(filename)));
+}
+
 const withMDX = createMDX({
   options: {
     remarkPlugins: [
@@ -30,7 +42,10 @@ const withMDX = createMDX({
       "remark-mdx-frontmatter",
     ],
     rehypePlugins: [
-      path.resolve("utils/rehype-image-dimensions.ts"),
+      [
+        path.resolve("utils/rehype-image-dimensions.ts"),
+        { cacheKey: imageTransformCacheKey.digest("hex") },
+      ],
       [
         "@shikijs/rehype",
         {

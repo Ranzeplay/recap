@@ -115,13 +115,13 @@ export default async function ArticlePage({
         collection={year}
         collectionHref={buildLocalePath(locale, year)}
       />
-      <div className="container mx-auto mt-6 sm:mt-8 lg:mt-16 mb-8 px-4 sm:px-6 md:px-12">
+      <main className="container mx-auto mt-6 sm:mt-8 lg:mt-16 mb-8 px-4 sm:px-6 md:px-12">
         <div className="flex gap-x-12 lg:gap-x-20">
           <div className="flex flex-col flex-1 min-w-0 *:max-w-4xl">
             {frontmatter && (
               <div className="mb-6 sm:mb-8 flex flex-col gap-y-3 sm:gap-y-4">
                 <h1
-                  className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif ${notoSans.className} tracking-tight font-bold leading-tight animate-fade-in-up opacity-0`}
+                  className={`text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-serif ${notoSans.className} font-bold leading-tight`}
                 >
                   {frontmatter.title}
                 </h1>
@@ -202,7 +202,7 @@ export default async function ArticlePage({
             />
           </aside>
         </div>
-      </div>
+      </main>
       <div className="fixed bottom-6 right-4 sm:bottom-8 sm:right-8 lg:hidden inline-flex flex-col gap-y-2 z-50 safe-area-inset-bottom">
         <ReturnToTop
           thresholdPercentage={15}

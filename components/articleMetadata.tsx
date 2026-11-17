@@ -47,7 +47,7 @@ export const ArticleMetadata = ({
     >
       <Disclosure>
         <DisclosureButton className="group w-full px-3 sm:px-4 py-3 font-semibold text-left hover:bg-neutral-200 dark:hover:bg-neutral-700 rounded-md transition-colors flex flex-row justify-between items-center touch-target">
-          <h5 className="text-sm sm:text-base">{labels.heading}</h5>
+          <span className="text-sm sm:text-base">{labels.heading}</span>
           <ChevronUp
             size={16}
             className="group-data-open:rotate-180 transition-transform"

@@ -58,23 +58,31 @@ export const TableOfContents = ({
     for (const heading of headingElements) {
       observer.observe(heading);
     }
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
+    let frame = 0;
     const onScroll = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.body.scrollHeight - window.innerHeight;
-      const scrolled = (scrollTop / docHeight) * 100;
-      setProgress(scrolled);
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const docHeight =
+          document.documentElement.scrollHeight - window.innerHeight;
+        setProgress(
+          docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0,
+        );
+      });
     };
 
-    window.addEventListener("scroll", onScroll);
+    window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
     return () => {
       window.removeEventListener("scroll", onScroll);
+      cancelAnimationFrame(frame);
     };
-  });
+  }, []);
 
   return (
     <div className={`flex flex-col gap-y-8 ${notoSans.className}`}>
@@ -126,7 +134,7 @@ const TocList = ({
 }) => {
   return (
     <ul
-      className={`flex flex-col gap-y-1.5 text-sm text-neutral-400 ${className ?? ""}`}
+      className={`flex flex-col gap-y-1.5 text-sm text-neutral-600 dark:text-neutral-400 ${className ?? ""}`}
     >
       {items.map((item, index) => (
         <li

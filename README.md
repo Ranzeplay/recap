@@ -21,10 +21,13 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 ## Design and typography
 
 Shared colors and base styles live in `app/globals.css`; typography roles and
-component styles live in CSS modules. `app/fonts.ts` loads self-hosted Noto Sans
-and Noto Serif for Chinese and Japanese, plus JetBrains Mono, through
-`next/font/google`. Chinese leads the default stack (including Latin glyphs);
-Japanese passages select the Japanese families first. CJK subsets load on demand.
+component styles live in CSS modules. `app/fonts.ts` centralizes self-hosted Noto
+Sans/Serif SC and Latin font definitions through `next/font/google`. CJK subsets
+load on demand. A non-text skeleton appears while fonts load; actual content is
+kept hidden until font readiness to avoid whole-font and individual-glyph swaps.
+This deliberately retains `font-display: block`; Lighthouse's swap recommendation
+conflicts with this site's no-swap requirement. Do not replace the fonts with
+system fonts or remove the readiness gate solely to improve the score.
 Reading text uses a serif face and generous line spacing;
 navigation and metadata use sans serif. Mark Japanese passages with `lang="ja"`
 and English passages with `lang="en"` in MDX for language-aware font selection
@@ -55,6 +58,32 @@ skeleton until loading completes. Cached images and load failures also clear the
 skeleton. Only successfully loaded images can open the fullscreen viewer; press
 Escape, use the close button, or click the backdrop to exit. Captions and wheel
 zoom remain available.
+
+`pnpm build` and `pnpm dev` prepare content-addressed WebP variants (quality 82) at
+384, 640, 848, 896, 1280, and 1920 pixels (without enlarging smaller sources).
+PNG sources use lossless WebP encoding to retain sharp text and graphics; resizing
+still applies. Animated and vector images retain their original delivery.
+MDX emits `srcSet` and `sizes` for local raster images. The leading image loads
+eagerly; subsequent images lazy-load. Fullscreen viewing still uses
+the untouched original. Generated files in `public/_responsive/` are ignored by
+Git, cached between builds, and included in the static export. Rerun the image
+preparation script after adding images during a running development session.
+An image manifest and plugin fingerprint invalidate cached MDX transformations
+when source images or image-processing code change. Use the package scripts so
+image preparation runs before Next reads its configuration.
+
+### Static hosting and Cloudflare
+
+Serve the production export with `python3 -m http.server 8000 -d out`. Trailing
+slashes produce route `index.html` files, so direct navigation works without
+extension rewrites. Configure the production host to send long-lived immutable
+cache headers for `/_next/static/*` and `/_responsive/*`; HTML should revalidate.
+Response headers in Next route handlers are not a static hosting configuration.
+
+Disable Cloudflare Rocket Loader for this hostname in the Cloudflare dashboard:
+deferring React hydration also delays release of the font gate. Confirm its
+impact with a deployed retest; the static export cannot change that setting. Cloudflare
+beacon/challenge script cache policies and deprecated APIs are Cloudflare-owned.
 
 Remote images are not fetched during builds. Supply `width` and `height` on an
 MDX `<img>` to reserve accurate space for those images.

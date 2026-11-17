@@ -28,6 +28,8 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
   height,
   onLoad,
   onError,
+  loading = "lazy",
+  decoding = "async",
   ...imageProps
 }) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -134,15 +136,16 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
             {...imageProps}
             ref={inlineImgRef}
             src={src}
+            loading={loading}
+            decoding={decoding}
             alt={alt}
             width={width}
             height={height}
-            className={`object-contain hover:shadow-md rounded-md sm:rounded-lg max-w-full ${className ?? ""}`}
+            className={`relative object-contain hover:shadow-md rounded-md sm:rounded-lg max-w-full ${className ?? ""}`}
             style={{
               display: "block",
               height: "auto",
               ...style,
-              opacity: isLoading ? 0 : 1,
             }}
             onLoad={(event) => {
               setImageState({ src, status: "loaded" });
@@ -156,7 +159,7 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
         </button>
         {alt && (
           <span
-            className={`text-xs sm:text-sm text-neutral-400 font-sans text-center max-w-xs sm:max-w-md px-2 ${notoSans.className}`}
+            className={`text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 font-sans text-center max-w-xs sm:max-w-md px-2 ${notoSans.className}`}
           >
             {alt}
           </span>
