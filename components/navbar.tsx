@@ -140,7 +140,7 @@ export const Navbar = ({
   const collectionsHref = buildLocalePath(locale, "collections");
 
   return (
-    <header className="items-center justify-center w-full fixed top-0 z-50 border-b border-b-stone-200/70 dark:border-b-neutral-700/70 safe-area-inset-top">
+    <header className="items-center justify-center w-full fixed top-0 z-200 border-b border-b-stone-200/70 dark:border-b-neutral-700/70 safe-area-inset-top">
       <div className="h-12 sm:h-14 w-full backdrop-blur-md bg-neutral-100/60 dark:bg-neutral-900/60">
         <div className="flex flex-row items-center justify-between mx-auto w-full h-full px-3 sm:px-4 md:px-6">
           <div className="flex grow items-center md:gap-x-5 w-full min-w-0 translate-y-0.5 text-sm">
