@@ -1,6 +1,17 @@
 import type { AppDictionary } from "./en-us";
 
 const dictionary: AppDictionary = {
+  musicPlayer: {
+    heading: "年度主题曲",
+    play: "播放",
+    pause: "暂停",
+    seek: "播放进度",
+    mute: "静音",
+    unmute: "取消静音",
+    open: "在网易云音乐中打开",
+    unavailable: "暂时无法播放，请重试或在网易云音乐中打开。",
+    directUnavailable: "暂时无法播放，请稍后重试。",
+  },
   common: {
     brandShort: "Recap",
     brandFull: "Ranzeplay 的年度回顾",

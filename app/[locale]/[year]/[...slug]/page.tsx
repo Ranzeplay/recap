@@ -4,6 +4,7 @@ import type { ComponentType } from "react";
 import NotFound from "@/app/not-found";
 import ArticleContent from "@/components/articleContent";
 import ArticleMetadata from "@/components/articleMetadata";
+import MusicPlayer from "@/components/musicPlayer";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import ReturnToTop from "@/components/returnToTop";
 import { ScrollReveal } from "@/components/scrollReveal";
@@ -15,10 +16,12 @@ import type FrontMatter from "@/models/frontMatter";
 import type { TimelineMeta } from "@/models/timeline";
 import {
   getAllMdxFiles,
+  getCollectionMeta,
   getCollectionTimeline,
   type PageProps,
 } from "@/utils/filesystem";
 import { getFileTimes } from "@/utils/git";
+import { resolveThemeSong } from "@/utils/resolve-theme-song";
 import "dayjs/locale/zh-cn";
 import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { notoSans, notoSerif } from "@/app/fonts";
@@ -90,6 +93,8 @@ export default async function ArticlePage({
   }
 
   let collectionTimeline: TimelineMeta | null = null;
+  const collectionMeta = await getCollectionMeta(year);
+  const themeSong = await resolveThemeSong(collectionMeta?.themeSong);
   try {
     collectionTimeline = await getCollectionTimeline(year);
   } catch (_e) {
@@ -156,6 +161,15 @@ export default async function ArticlePage({
             )}
 
             <ArticleContent>
+              {themeSong && (
+                <div className="mb-8 lg:hidden">
+                  <MusicPlayer
+                    key={JSON.stringify(themeSong)}
+                    song={themeSong}
+                    labels={dictionary.musicPlayer}
+                  />
+                </div>
+              )}
               <article
                 lang="zh-CN"
                 className={`article-content prose prose-neutral dark:prose-invert max-w-none *:[p]:indent-8 dark:*:[p]:text-neutral-100 ${notoSerif.className} ${notoSerif.variable}`}
@@ -189,7 +203,7 @@ export default async function ArticlePage({
               </ScrollReveal>
             )}
           </div>
-          <aside className="sticky top-20 h-fit w-56 lg:w-64 shrink-0 max-lg:hidden flex flex-col gap-y-6 lg:gap-y-8">
+          <aside className="sticky top-20 h-fit max-h-[calc(100dvh-6rem)] overflow-y-auto w-56 lg:w-64 shrink-0 max-lg:hidden flex flex-col gap-y-6 lg:gap-y-8">
             <TableOfContents
               toc={toc ?? []}
               collectionTimelineJson={JSON.stringify(collectionTimeline)}
@@ -200,6 +214,13 @@ export default async function ArticlePage({
               labels={dictionary.toc}
               timelineOverlayLabels={dictionary.timelineOverlay}
             />
+            {themeSong && (
+              <MusicPlayer
+                key={JSON.stringify(themeSong)}
+                song={themeSong}
+                labels={dictionary.musicPlayer}
+              />
+            )}
           </aside>
         </div>
       </main>

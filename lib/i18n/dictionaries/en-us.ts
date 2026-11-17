@@ -1,4 +1,15 @@
 export interface AppDictionary {
+  musicPlayer: {
+    heading: string;
+    play: string;
+    pause: string;
+    seek: string;
+    mute: string;
+    unmute: string;
+    open: string;
+    unavailable: string;
+    directUnavailable: string;
+  };
   common: {
     brandShort: string;
     brandFull: string;
@@ -66,6 +77,18 @@ export interface AppDictionary {
 }
 
 const dictionary: AppDictionary = {
+  musicPlayer: {
+    heading: "Theme song",
+    play: "Play",
+    pause: "Pause",
+    seek: "Playback position",
+    mute: "Mute",
+    unmute: "Unmute",
+    open: "Open in NetEase Music",
+    unavailable:
+      "Playback unavailable. Try again or open the song in NetEase Music.",
+    directUnavailable: "Playback unavailable. Please try again later.",
+  },
   common: {
     brandShort: "Recap",
     brandFull: "Ranzeplay's Recap",

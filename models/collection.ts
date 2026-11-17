@@ -1,3 +1,4 @@
+import type { ThemeSongConfig } from "./themeSong";
 import type { TimelineMeta } from "./timeline";
 
 export interface Collection {
@@ -12,6 +13,7 @@ export interface Article {
 }
 
 export interface CollectionMeta {
+  themeSong?: ThemeSongConfig | null;
   title?: string;
   /** Article slugs in display order; unlisted articles follow alphabetically. */
   order?: string[];

@@ -45,6 +45,35 @@ Both the year page and collection archive use this order. Unlisted articles
 appear afterward alphabetically by slug; stale slugs are ignored. Nested slugs
 use paths such as `chapter/part`.
 
+### Theme song
+
+Each year's `meta.json` can optionally include `themeSong`. Leave it `null` or
+omit it to hide the player. A NetEase song ID (as a string) is enough to enable
+it on that year's articles:
+
+```json
+{
+  "themeSong": {
+    "neteaseId": "123456789"
+  }
+}
+```
+
+Title, artist, and album cover are fetched from NetEase during `next build`,
+not in the reader's browser. Responses use Next's fetch cache. Optional `title`,
+`artist`, and `coverUrl` override fetched values. Lookups time out after eight
+seconds; failures warn and use manual metadata, or hide the player if title and
+artist cannot be resolved. Rebuild to update the exported player metadata.
+
+Optional `audioUrl` overrides the NetEase external-audio
+endpoint; use a root-relative local file or an HTTPS audio URL you have permission
+to publish. Without a NetEase ID, supply `title` and `artist` yourself.
+NetEase may restrict external playback by track or region; the player
+keeps a link to the original song. No API credentials or iframe are required.
+Playback starts only on click, with no audio preload. The independent player
+appears below the desktop TOC and above the article body on mobile. Playback stops
+when leaving the article; it is not a site-wide background player.
+
 ### Image loading
 
 Local Markdown images get their intrinsic width and height automatically during
