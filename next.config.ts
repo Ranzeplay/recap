@@ -4,6 +4,9 @@ import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  experimental: {
+    agentUpgrade: "security",
+  },
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   env: {
     NEXT_PUBLIC_COMMIT_HASH: cp
