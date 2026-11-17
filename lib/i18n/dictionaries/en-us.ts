@@ -1,7 +1,6 @@
 export interface AppDictionary {
   assets: { heading: string; viewAll: string; showLess: string; open: string };
   musicPlayer: {
-    heading: string;
     play: string;
     pause: string;
     seek: string;
@@ -85,7 +84,6 @@ const dictionary: AppDictionary = {
     open: "Open in a new tab",
   },
   musicPlayer: {
-    heading: "Theme song",
     play: "Play",
     pause: "Pause",
     seek: "Playback position",

@@ -217,24 +217,32 @@ export default async function ArticlePage({
               </ScrollReveal>
             )}
           </div>
-          <aside className="sticky top-20 h-fit max-h-[calc(100dvh-6rem)] overflow-y-auto w-56 lg:w-64 shrink-0 max-lg:hidden flex flex-col gap-y-6 lg:gap-y-8">
-            <TableOfContents
-              toc={toc ?? []}
-              collectionTimelineJson={JSON.stringify(collectionTimeline)}
-              showTimelineControl={
-                !!collectionTimeline && collectionTimeline.events.length > 0
-              }
-              locale={locale}
-              labels={dictionary.toc}
-              timelineOverlayLabels={dictionary.timelineOverlay}
-            />
-            {themeSong && (
-              <MusicPlayer
-                key={JSON.stringify(themeSong)}
-                song={themeSong}
-                labels={dictionary.musicPlayer}
-              />
-            )}
+          <aside className="sticky top-20 w-56 lg:w-64 shrink-0 self-start max-lg:hidden">
+            <div
+              className={`flex flex-col gap-y-8 ${themeSong ? "fixed top-20 bottom-4 w-56 lg:w-64" : "max-h-[calc(100dvh-6rem)]"}`}
+            >
+              <div className="min-h-0 overflow-y-auto">
+                <TableOfContents
+                  toc={toc ?? []}
+                  collectionTimelineJson={JSON.stringify(collectionTimeline)}
+                  showTimelineControl={
+                    !!collectionTimeline && collectionTimeline.events.length > 0
+                  }
+                  locale={locale}
+                  labels={dictionary.toc}
+                  timelineOverlayLabels={dictionary.timelineOverlay}
+                />
+              </div>
+              {themeSong && (
+                <div className="mt-auto max-h-[50%] shrink-0 overflow-y-auto pb-12">
+                  <MusicPlayer
+                    key={JSON.stringify(themeSong)}
+                    song={themeSong}
+                    labels={dictionary.musicPlayer}
+                  />
+                </div>
+              )}
+            </div>
           </aside>
         </div>
       </main>

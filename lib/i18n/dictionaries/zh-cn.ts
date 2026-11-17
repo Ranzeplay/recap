@@ -8,7 +8,6 @@ const dictionary: AppDictionary = {
     open: "在新标签页中打开",
   },
   musicPlayer: {
-    heading: "年度主题曲",
     play: "播放",
     pause: "暂停",
     seek: "播放进度",

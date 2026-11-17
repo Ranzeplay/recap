@@ -65,6 +65,26 @@ html:not(.navigation-fonts-ready) .font-navigation {
     @apply transition-all duration-200 ease-in-out;
   }
 
+  .theme-song-progress {
+    transition: width 200ms ease-out;
+  }
+
+  .theme-song-thumb {
+    transition:
+      left 200ms ease-out,
+      opacity 150ms ease-out;
+  }
+
+  .theme-song-seek:hover .theme-song-thumb,
+  .theme-song-seek:has(:focus-visible) .theme-song-thumb {
+    opacity: 1;
+  }
+
+  .theme-song-seek:has(:focus-visible) {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
   /* Hide scrollbar but keep functionality */
   .scrollbar-hide {
     -ms-overflow-style: none;

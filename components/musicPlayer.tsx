@@ -22,9 +22,11 @@ function timeLabel(seconds: number) {
 export default function MusicPlayer({
   song,
   labels,
+  className = "",
 }: {
   song: ThemeSong;
   labels: AppDictionary["musicPlayer"];
+  className?: string;
 }) {
   const audio = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -34,6 +36,7 @@ export default function MusicPlayer({
   const [current, setCurrent] = useState(0);
   const [duration, setDuration] = useState(0);
   const [muted, setMuted] = useState(false);
+  const progress = duration > 0 ? Math.min(100, (current / duration) * 100) : 0;
   useEffect(() => {
     const media = audio.current;
     const breakpoint = window.matchMedia("(min-width: 64rem)");
@@ -68,12 +71,8 @@ export default function MusicPlayer({
 
   return (
     <section
-      aria-label={labels.heading}
-      className={`min-w-0 border-t border-neutral-200 pt-5 dark:border-neutral-800 ${notoSans.className}`}
+      className={`min-w-0 pt-2 dark:border-neutral-800 ${notoSans.className} ${className}`}
     >
-      <p className="mb-3 text-xs text-neutral-500 dark:text-neutral-400">
-        {labels.heading}
-      </p>
       <div className="flex min-w-0 items-center gap-3">
         <div className="flex size-11 shrink-0 items-center justify-center overflow-hidden rounded bg-neutral-100 text-neutral-400 dark:bg-neutral-900">
           {song.coverUrl && !coverFailed ? (
@@ -163,25 +162,36 @@ export default function MusicPlayer({
           )}
         </button>
         <div className="min-w-0 flex-1">
-          <input
-            type="range"
-            min={0}
-            max={duration || 1}
-            step={0.1}
-            value={Math.min(current, duration || 1)}
-            disabled={!duration || failed}
-            aria-label={labels.seek}
-            className="block h-5 w-full cursor-pointer accent-neutral-700 dark:accent-neutral-300 disabled:cursor-default"
-            onChange={(event) => {
-              if (audio.current) {
-                audio.current.currentTime = Number(event.target.value);
-                setCurrent(Number(event.target.value));
-              }
-            }}
-          />
-          <div className="flex justify-between text-[10px] tabular-nums text-neutral-500 dark:text-neutral-400">
-            <span>{timeLabel(current)}</span>
-            <span>{timeLabel(duration)}</span>
+          <div className="theme-song-seek relative text-neutral-700 dark:text-neutral-300">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-1/2 h-0.5 -translate-y-1/2 rounded-full bg-neutral-200 dark:bg-neutral-700"
+            >
+              <div
+                className="theme-song-progress h-full rounded-full bg-current"
+                style={{ width: `${progress}%` }}
+              />
+              <div
+                className="theme-song-thumb absolute top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-current opacity-0"
+                style={{ left: `${progress}%` }}
+              />
+            </div>
+            <input
+              type="range"
+              min={0}
+              max={duration || 1}
+              step={0.1}
+              value={Math.min(current, duration || 1)}
+              disabled={!duration || failed}
+              aria-label={labels.seek}
+              className="relative block h-5 w-full cursor-pointer opacity-0 disabled:cursor-default"
+              onChange={(event) => {
+                if (audio.current) {
+                  audio.current.currentTime = Number(event.target.value);
+                  setCurrent(Number(event.target.value));
+                }
+              }}
+            />
           </div>
         </div>
         <button
