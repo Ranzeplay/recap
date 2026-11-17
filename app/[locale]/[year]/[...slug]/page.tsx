@@ -168,6 +168,7 @@ export default async function ArticlePage({
               {themeSong && (
                 <div className="mb-8 lg:hidden">
                   <MusicPlayer
+                    mobile
                     key={JSON.stringify(themeSong)}
                     song={themeSong}
                     labels={dictionary.musicPlayer}

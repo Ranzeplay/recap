@@ -28,6 +28,8 @@ const dictionary: AppDictionary = {
     collections: "合集",
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
+    openMusic: "显示音乐控制",
+    closeMusic: "关闭音乐控制",
     language: "语言",
     theme: "主题",
     themeLight: "浅色",

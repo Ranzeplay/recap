@@ -12,6 +12,7 @@ import {
   Languages,
   MenuIcon,
   Moon,
+  Music2,
   Sun,
   SunMoon,
   X,
@@ -32,6 +33,7 @@ import {
 } from "@/hooks/useScrollDirection";
 import type { Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
+import { NavbarMusicContext, NavbarMusicProvider } from "./navbarMusicContext";
 import { type Theme, useTheme } from "./theme-provider";
 
 export interface NavBarTitleProps {
@@ -71,7 +73,7 @@ export const NavbarProvider = ({ children }: { children: React.ReactNode }) => {
         collectionHref,
       }}
     >
-      {children}
+      <NavbarMusicProvider>{children}</NavbarMusicProvider>
     </NavBarContext.Provider>
   );
 };
@@ -86,6 +88,8 @@ interface NavbarProps {
     collections: string;
     openMenu: string;
     closeMenu: string;
+    openMusic: string;
+    closeMusic: string;
     language: string;
     theme: string;
     themeLight: string;
@@ -103,6 +107,14 @@ export const Navbar = ({
   const [scrollY, setScrollY] = useState(0);
   const scrollDirection = useScrollingDirection({ threshold: 10 });
   const [showTitle, setShowTitle] = useState(false);
+  const [musicOpen, setMusicOpen] = useState(false);
+  const { available: musicAvailable, setSlot } = useContext(NavbarMusicContext);
+  const showMusicButton = musicAvailable && scrollY > 96;
+  const showMusic = showMusicButton && musicOpen;
+
+  useEffect(() => {
+    if (!musicAvailable) setMusicOpen(false);
+  }, [musicAvailable]);
 
   const { title, collection, collectionHref } = useContext(NavBarContext);
 
@@ -110,6 +122,7 @@ export const Navbar = ({
     const onScroll = () => {
       setScrollY(window.scrollY);
     };
+    onScroll();
     window.addEventListener("scroll", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -146,7 +159,7 @@ export const Navbar = ({
           <div className="flex grow items-center md:gap-x-5 w-full min-w-0 translate-y-0.5 text-sm">
             <Link
               href={homeHref}
-              className="font-semibold font-serif text-xl text-black dark:text-white mr-4 transition-transform duration-200 hover:scale-105"
+              className={`font-semibold font-serif text-xl text-black dark:text-white mr-4 transition-transform duration-200 hover:scale-105 ${showMusic ? "max-lg:hidden" : ""}`}
             >
               {brandShort}
             </Link>
@@ -154,15 +167,29 @@ export const Navbar = ({
             <div className="grid flex-1 min-w-0 items-center">
               <span
                 title={title}
+                aria-hidden={showMusic}
+                className={`col-start-1 row-start-1 truncate text-sm font-medium lg:hidden transition-opacity duration-200 motion-reduce:transition-none ${notoSans.className} ${showMusic ? "opacity-0 pointer-events-none" : "opacity-100"}`}
+              >
+                {title}
+              </span>
+              <div
+                id="navbar-music"
+                ref={setSlot}
+                inert={!showMusic}
+                aria-hidden={!showMusic}
+                className={`col-start-1 row-start-1 min-w-0 lg:hidden transition-opacity duration-200 motion-reduce:transition-none ${showMusic ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+              />
+              <span
+                title={title}
                 aria-hidden={!showTitle}
-                className={`col-start-1 row-start-1 transition-opacity duration-300 ease-in-out motion-reduce:transition-none truncate min-w-0 ${showTitle ? "opacity-100" : "opacity-0 pointer-events-none"} ${notoSans.className} text-base sm:text-lg font-medium`}
+                className={`max-lg:hidden col-start-1 row-start-1 transition-opacity duration-300 ease-in-out motion-reduce:transition-none truncate min-w-0 ${showTitle ? "opacity-100" : "opacity-0 pointer-events-none"} ${notoSans.className} text-base sm:text-lg font-medium`}
               >
                 {title}
               </span>
               <div
                 inert={showTitle}
                 aria-hidden={showTitle}
-                className={`col-start-1 row-start-1 flex min-w-0 items-center gap-x-5 max-md:hidden transition-opacity duration-300 ease-in-out motion-reduce:transition-none ${showTitle ? "opacity-0 pointer-events-none" : "opacity-100"} ${inter.className}`}
+                className={`col-start-1 row-start-1 flex min-w-0 items-center gap-x-5 max-lg:hidden transition-opacity duration-300 ease-in-out motion-reduce:transition-none ${showTitle ? "opacity-0 pointer-events-none" : "opacity-100"} ${inter.className}`}
               >
                 <Link
                   href={collectionsHref}
@@ -182,6 +209,29 @@ export const Navbar = ({
             </div>
           </div>
           <div className="flex items-center gap-x-1 translate-y-0.5">
+            {musicAvailable && (
+              <div
+                inert={!showMusicButton}
+                aria-hidden={!showMusicButton}
+                className={`grid lg:hidden transition-[grid-template-columns,opacity] duration-200 ease-in-out motion-reduce:transition-none ${showMusicButton ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0 pointer-events-none"}`}
+              >
+                <div className="min-w-0 overflow-hidden">
+                  <button
+                    type="button"
+                    className="lg:hidden inline-flex size-11 shrink-0 cursor-pointer items-center justify-center text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                    aria-label={
+                      showMusic ? labels.closeMusic : labels.openMusic
+                    }
+                    title={showMusic ? labels.closeMusic : labels.openMusic}
+                    aria-expanded={showMusic}
+                    aria-controls="navbar-music"
+                    onClick={() => setMusicOpen(!musicOpen)}
+                  >
+                    {showMusic ? <X size={20} /> : <Music2 size={20} />}
+                  </button>
+                </div>
+              </div>
+            )}
             <LanguageMenu
               locale={locale}
               labels={labels}
@@ -190,7 +240,7 @@ export const Navbar = ({
             <ThemeMenu labels={labels} className="max-md:hidden" />
             <button
               type="button"
-              className="max-md:flex text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all p-2 md:hidden touch-target"
+              className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-colors md:hidden"
               onClick={() => setMobileMenuOpen(true)}
               aria-label={labels.openMenu}
             >

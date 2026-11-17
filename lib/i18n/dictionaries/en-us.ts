@@ -21,6 +21,8 @@ export interface AppDictionary {
     collections: string;
     openMenu: string;
     closeMenu: string;
+    openMusic: string;
+    closeMusic: string;
     language: string;
     theme: string;
     themeLight: string;
@@ -105,6 +107,8 @@ const dictionary: AppDictionary = {
     collections: "Collections",
     openMenu: "Open menu",
     closeMenu: "Close menu",
+    openMusic: "Show music controls",
+    closeMusic: "Close music controls",
     language: "Language",
     theme: "Theme",
     themeLight: "Light",
