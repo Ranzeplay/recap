@@ -4,6 +4,7 @@ import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { ArrowUp, Loader, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
 import { notoSans } from "@/app/fonts";
+import { trackEvent } from "@/lib/analytics";
 import type { Locale } from "@/lib/i18n/config";
 import ReturnToTop from "./returnToTop";
 import TimelineOverlay from "./timelineOverlay";
@@ -144,6 +145,9 @@ const TocList = ({
         >
           <a
             href={`#${item.id}`}
+            onClick={() => {
+              if (item.id) trackEvent("toc_select", { section: item.id });
+            }}
             className={`link-underline transition-all duration-200 w-fit ${
               activeId === item.id
                 ? "text-neutral-800 dark:text-neutral-100 translate-x-1"

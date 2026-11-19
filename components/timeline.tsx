@@ -1,9 +1,9 @@
 import dayjs from "dayjs";
 import localeData from "dayjs/plugin/localeData";
-import Link from "next/link";
 import { dayjsLocaleMap, type Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import type { TimelineMeta } from "@/models/timeline";
+import AnalyticsLink from "./analyticsLink";
 import TimelineLayout from "./timelineLayout";
 import "dayjs/locale/zh-cn";
 
@@ -109,15 +109,17 @@ export default function Timeline({
                         >
                           {/* Event card */}
                           <div className="group flex items-start bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl p-3 min-h-16 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-600 duration-200 hover:shadow-lg hover:-translate-y-0.5 transition-all">
-                            <Link
+                            <AnalyticsLink
                               href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
+                              source="timeline"
+                              destination={`${timeline.year}/${event.slug}`}
                               className="sticky left-3 block w-fit min-w-0 text-neutral-800 dark:text-neutral-200 text-sm leading-snug group-hover:text-neutral-900 dark:group-hover:text-white hover:underline whitespace-normal wrap-anywhere"
                               style={{
                                 maxWidth: "min(100%, calc(100cqw - 1.5rem))",
                               }}
                             >
                               {event.title}
-                            </Link>
+                            </AnalyticsLink>
                           </div>
                         </div>
                       );

@@ -41,6 +41,7 @@ export default function MusicPlayer({
   }, [mobile, setAvailable]);
   const audio = useRef<HTMLAudioElement>(null);
   const playbackReported = useRef(false);
+  const errorReported = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -71,11 +72,16 @@ export default function MusicPlayer({
       return;
     }
     setFailed(false);
+    errorReported.current = false;
     setLoading(true);
     try {
       if (media.error) media.load();
       await media.play();
     } catch {
+      if (!errorReported.current) {
+        trackEvent("theme_song_error");
+        errorReported.current = true;
+      }
       setLoading(false);
       setFailed(true);
     }
@@ -229,6 +235,10 @@ export default function MusicPlayer({
           setLoading(false);
         }}
         onError={() => {
+          if (!errorReported.current) {
+            trackEvent("theme_song_error");
+            errorReported.current = true;
+          }
           setFailed(true);
           setLoading(false);
           setPlaying(false);

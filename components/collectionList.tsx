@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { notoSerif } from "@/app/fonts";
 import type { Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import type { Collection } from "@/models/collection";
+import AnalyticsLink from "./analyticsLink";
 import { ScrollReveal } from "./scrollReveal";
 
 function CollectionList({
@@ -28,12 +28,14 @@ function CollectionList({
           className=""
         >
           <li className="flex flex-col gap-y-1.5 sm:gap-y-2">
-            <Link
+            <AnalyticsLink
               href={buildLocalePath(locale, collection.slug)}
+              source="archive"
+              destination={collection.slug}
               className={`font-semibold link-underline w-fit ${isTopLevel ? `text-2xl sm:text-3xl ${notoSerif.className}` : "text-base sm:text-lg"}`}
             >
               {collection.title}
-            </Link>
+            </AnalyticsLink>
             {collection.entries.length > 0 && (
               <ul className="ml-2 space-y-2 sm:space-y-3 mt-1.5 sm:mt-2">
                 {collection.entries.map((entry, entryIndex) => (
@@ -44,16 +46,18 @@ function CollectionList({
                     className=""
                   >
                     <li>
-                      <Link
+                      <AnalyticsLink
                         href={buildLocalePath(
                           locale,
                           collection.slug,
                           entry.slug,
                         )}
+                        source="archive"
+                        destination={`${collection.slug}/${entry.slug}`}
                         className="link-underline hover:text-black dark:hover:text-white text-neutral-700 dark:text-neutral-300 w-fit transition-colors text-sm sm:text-base"
                       >
                         {entry.title}
-                      </Link>
+                      </AnalyticsLink>
                       {"entries" in entry && entry.entries.length > 0 && (
                         <CollectionList
                           collections={[entry as Collection]}

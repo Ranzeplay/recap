@@ -26,6 +26,10 @@ option in GA4 to track client-side page views.
 
 Custom events are `image_view`, `theme_song_play`, `theme_song_complete`,
 `theme_change` (with `theme`), and `language_change` (with `language`).
+Additional events are `article_progress` (25, 50, 75, and 100 percent of the
+article reached once per visit), `content_navigation` (with source and content
+slug), `toc_select` (with section ID), and `theme_song_error`. Progress is
+measured when scrolling and indicates content reached, not proof it was read.
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 

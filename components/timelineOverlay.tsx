@@ -13,6 +13,7 @@ import localeData from "dayjs/plugin/localeData";
 import { X } from "lucide-react";
 import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { dayjsLocaleMap, type Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import { TimelineMeta } from "@/models/timeline";
@@ -228,7 +229,13 @@ function Scrubber({
                     key={`${columnIndex.toString()}-${i.toString()}`}
                     href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
                     className="block text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 transition-all hover:underline whitespace-normal break-words w-fit max-w-full"
-                    onClick={closeDialog}
+                    onClick={() => {
+                      trackEvent("content_navigation", {
+                        source: "timeline_overlay",
+                        destination: `${timeline.year}/${event.slug}`,
+                      });
+                      closeDialog();
+                    }}
                   >
                     {event.title}
                   </Link>
