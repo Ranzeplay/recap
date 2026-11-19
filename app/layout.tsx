@@ -1,3 +1,4 @@
+import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { geistMono, geistSans } from "@/app/fonts";
@@ -37,6 +38,9 @@ export default function RootLayout({
         <FontReadyGate />
         <ThemeProvider>{children}</ThemeProvider>
       </body>
+      {process.env.NEXT_PUBLIC_GA_ID && (
+        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+      )}
     </html>
   );
 }

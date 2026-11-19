@@ -7,6 +7,7 @@ import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { notoSans } from "@/app/fonts";
+import { trackEvent } from "@/lib/analytics";
 
 type ImageWrapperProps = {
   "data-preview-src"?: string;
@@ -98,6 +99,7 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
 
   const handleImageClick = () => {
     if (!isLoaded) return;
+    trackEvent("image_view");
     setIsClosing(false);
     setIsFullscreen(true);
     setScale(1);

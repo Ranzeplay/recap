@@ -31,6 +31,7 @@ import {
   ScrollDirection,
   useScrollingDirection,
 } from "@/hooks/useScrollDirection";
+import { trackEvent } from "@/lib/analytics";
 import type { Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import { NavbarMusicContext, NavbarMusicProvider } from "./navbarMusicContext";
@@ -446,7 +447,11 @@ function ThemeMenu({
         {themes.map(({ value, label, Icon }) => (
           <MenuItem key={value}>
             <Button
-              onClick={() => setTheme(value)}
+              onClick={() => {
+                if (theme !== value)
+                  trackEvent("theme_change", { theme: value });
+                setTheme(value);
+              }}
               className={`w-full text-left px-4 py-2 text-sm flex items-center justify-between transition-all ${
                 theme === value
                   ? "bg-neutral-100 dark:bg-neutral-700 text-neutral-900 dark:text-neutral-100 font-semibold"
@@ -484,6 +489,8 @@ function LanguageMenu({
   ];
 
   const handleLanguageChange = (newLocale: Locale) => {
+    if (newLocale !== locale)
+      trackEvent("language_change", { language: newLocale });
     const currentPath = window.location.pathname;
     const pathSegments = currentPath.split("/").filter(Boolean);
 

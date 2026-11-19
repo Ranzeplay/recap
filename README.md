@@ -16,6 +16,17 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
+## Analytics
+
+Set `NEXT_PUBLIC_GA_ID` to a Google Analytics 4 measurement ID (for example,
+`G-XXXXXXXXXX`) in `.env.local` or the build environment. The ID is public and
+is embedded at build time in the static export. Leave it unset to disable the
+integration. Enable Enhanced Measurement and its browser-history page-change
+option in GA4 to track client-side page views.
+
+Custom events are `image_view`, `theme_song_play`, `theme_song_complete`,
+`theme_change` (with `theme`), and `language_change` (with `language`).
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 ## Design and typography

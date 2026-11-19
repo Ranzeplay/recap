@@ -12,6 +12,7 @@ import {
 import { useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { notoSans } from "@/app/fonts";
+import { trackEvent } from "@/lib/analytics";
 import type { AppDictionary } from "@/lib/i18n/dictionaries/en-us";
 import { type ThemeSong, themeSongAudioUrl } from "@/models/themeSong";
 import { NavbarMusicContext } from "./navbarMusicContext";
@@ -39,6 +40,7 @@ export default function MusicPlayer({
     return () => setAvailable(false);
   }, [mobile, setAvailable]);
   const audio = useRef<HTMLAudioElement>(null);
+  const playbackReported = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -208,15 +210,21 @@ export default function MusicPlayer({
         src={themeSongAudioUrl(song)}
         preload="none"
         onPlaying={() => {
+          if (!playbackReported.current) {
+            trackEvent("theme_song_play");
+            playbackReported.current = true;
+          }
           setPlaying(true);
           setLoading(false);
         }}
         onPause={() => {
+          playbackReported.current = false;
           setPlaying(false);
           setLoading(false);
         }}
         onWaiting={() => setLoading(true)}
         onEnded={() => {
+          trackEvent("theme_song_complete");
           setPlaying(false);
           setLoading(false);
         }}
