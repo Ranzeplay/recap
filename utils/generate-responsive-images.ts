@@ -28,6 +28,8 @@ const manifest: Record<
   string,
   Pick<ResponsiveImage, "variants" | "previewUrl">
 > = {};
+// Fresh checkouts may have no public directory because generated assets are ignored.
+await fs.mkdir(publicDir, { recursive: true });
 for (const directory of [path.join(root, "content"), publicDir]) {
   console.log(`Scanning ${path.relative(root, directory)} for images...`);
   for await (const filename of walk(directory)) {
