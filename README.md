@@ -31,6 +31,13 @@ article reached once per visit), `content_navigation` (with source and content
 slug), `toc_select` (with section ID), and `theme_song_error`. Progress is
 measured when scrolling and indicates content reached, not proof it was read.
 
+## Bing Webmaster Tools
+
+Set `BING_SITE_AUTH_TOKEN` to the verification token provided by Bing
+Webmaster Tools in `.env.local` or the build environment. `pnpm build` then
+generates `out/BingSiteAuth.xml` for the static export. Leave the variable
+unset to omit the verification file.
+
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
 ## Design and typography
