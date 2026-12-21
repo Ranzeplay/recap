@@ -56,6 +56,9 @@ const dictionary: AppDictionary = {
     lastUpdatedPrefix: "最近更新",
     createdAtFormat: "YYYY年M月D日",
     updatedAtFormat: "YYYY年M月D日 HH:mm",
+    nextArticleLabel: "继续阅读",
+    nextYearLabel: "前往年度回顾",
+    thankYou: "感谢阅读，我们明年见！",
   },
   toc: {
     readSuffix: "已读",

@@ -1,5 +1,6 @@
 import dayjs from "dayjs";
 import { ArrowUp, Calendar, Menu, PencilRuler } from "lucide-react";
+import Link from "next/link";
 import type { ComponentType } from "react";
 import NotFound from "@/app/not-found";
 import ArticleContent from "@/components/articleContent";
@@ -20,6 +21,8 @@ import {
   getAllMdxFiles,
   getCollectionMeta,
   getCollectionTimeline,
+  getCollectionYears,
+  orderArticles,
   type PageProps,
 } from "@/utils/filesystem";
 import { getFileTimes } from "@/utils/git";
@@ -98,6 +101,46 @@ export default async function ArticlePage({
   const collectionMeta = await getCollectionMeta(year);
   const themeSong = await resolveThemeSong(collectionMeta?.themeSong);
   const articles = getAllMdxFiles().filter((file) => file.year === year);
+  const orderedArticles = orderArticles(
+    articles.map((file) => ({
+      slug: file.slug.join("/"),
+      title: file.slug.join("/"),
+    })),
+    collectionMeta?.order,
+  );
+  const currentArticleIndex = orderedArticles.findIndex(
+    (article) => article.slug === slug.join("/"),
+  );
+  const nextArticle =
+    currentArticleIndex >= 0
+      ? orderedArticles[currentArticleIndex + 1]
+      : undefined;
+  let nextReadingHref: string | null = null;
+  let nextReadingLabel: string;
+
+  if (nextArticle) {
+    const nextArticleModule = await import(
+      `@/content/${year}/${nextArticle.slug}.mdx`
+    );
+    const nextArticleFrontMatter = nextArticleModule.frontmatter as
+      | FrontMatter
+      | undefined;
+    nextReadingHref = buildLocalePath(locale, year, nextArticle.slug);
+    nextReadingLabel = `${dictionary.articlePage.nextArticleLabel}: ${nextArticleFrontMatter?.title || nextArticle.title}`;
+  } else {
+    const collectionYears = await getCollectionYears();
+    const currentYearIndex = collectionYears.indexOf(year);
+    const nextYear =
+      currentYearIndex > 0 ? collectionYears[currentYearIndex - 1] : null;
+
+    if (nextYear) {
+      nextReadingHref = buildLocalePath(locale, nextYear);
+      nextReadingLabel = `${dictionary.articlePage.nextYearLabel} ${nextYear}`;
+    } else {
+      nextReadingLabel = dictionary.articlePage.thankYou;
+    }
+  }
+
   const assets = articles.length === 1 ? await getYearAssets(year) : [];
   try {
     collectionTimeline = await getCollectionTimeline(year);
@@ -183,6 +226,21 @@ export default async function ArticlePage({
                 {Content && <Content />}
               </article>
             </ArticleContent>
+
+            <div className="mt-8 flex justify-end">
+              {nextReadingHref ? (
+                <Link
+                  href={nextReadingHref}
+                  className="link-underline font-medium text-neutral-700 transition-colors hover:text-black dark:text-neutral-300 dark:hover:text-white"
+                >
+                  {nextReadingLabel}
+                </Link>
+              ) : (
+                <p className="text-right text-neutral-500 dark:text-neutral-400">
+                  {nextReadingLabel}
+                </p>
+              )}
+            </div>
 
             {assets.length > 0 && (
               <div className="mt-12">

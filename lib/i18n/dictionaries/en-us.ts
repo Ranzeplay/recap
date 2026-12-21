@@ -49,6 +49,9 @@ export interface AppDictionary {
     lastUpdatedPrefix: string;
     createdAtFormat: string;
     updatedAtFormat: string;
+    nextArticleLabel: string;
+    nextYearLabel: string;
+    thankYou: string;
   };
   toc: {
     readSuffix: string;
@@ -135,6 +138,9 @@ const dictionary: AppDictionary = {
     lastUpdatedPrefix: "Last updated at",
     createdAtFormat: "MMMM D, YYYY",
     updatedAtFormat: "MMMM D, YYYY HH:mm",
+    nextArticleLabel: "Continue reading",
+    nextYearLabel: "Continue to the year",
+    thankYou: "Thank you for reading, see you on the next January 1st!",
   },
   toc: {
     readSuffix: "read",
