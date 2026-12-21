@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import {
   generateResponsiveImage,
+  isSupportedImage,
   type ResponsiveImage,
 } from "./responsive-images.ts";
 
@@ -19,22 +20,32 @@ async function* walk(directory: string): AsyncGenerator<string> {
 
 let count = 0;
 let previews = 0;
+const imageFiles: string[] = [];
 const manifest: Record<
   string,
   Pick<ResponsiveImage, "variants" | "previewUrl">
 > = {};
 // Sequential processing bounds memory use for large camera originals.
 for (const directory of [path.join(root, "content"), publicDir]) {
+  console.log(`Scanning ${path.relative(root, directory)} for images...`);
   for await (const filename of walk(directory)) {
-    const image = await generateResponsiveImage(filename, publicDir);
-    if (!image) continue;
-    count += image.variants.length;
-    if (image.previewUrl) previews++;
-    manifest[path.relative(root, filename)] = {
-      variants: image.variants,
-      previewUrl: image.previewUrl,
-    };
+    if (isSupportedImage(filename)) imageFiles.push(filename);
   }
+}
+
+console.log(`Found ${imageFiles.length} images to process.`);
+for (const [index, filename] of imageFiles.entries()) {
+  console.log(
+    `[${index + 1}/${imageFiles.length}] Processing ${path.relative(root, filename)}`,
+  );
+  const image = await generateResponsiveImage(filename, publicDir);
+  if (!image) continue;
+  count += image.variants.length;
+  if (image.previewUrl) previews++;
+  manifest[path.relative(root, filename)] = {
+    variants: image.variants,
+    previewUrl: image.previewUrl,
+  };
 }
 const manifestPath = path.join(publicDir, "_responsive", "manifest.json");
 const serialized = JSON.stringify(

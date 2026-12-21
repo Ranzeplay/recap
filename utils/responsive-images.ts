@@ -7,6 +7,10 @@ const RESPONSIVE_WIDTHS = [384, 640, 848, 896, 1280, 1920];
 const WEBP_QUALITY = 82;
 const SUPPORTED_IMAGE = /\.(?:jpe?g|png|webp|avif)$/i;
 
+export function isSupportedImage(filename: string): boolean {
+  return SUPPORTED_IMAGE.test(filename);
+}
+
 export interface ResponsiveImage {
   lossless: boolean;
   previewUrl?: string;
@@ -102,7 +106,7 @@ export async function generateResponsiveImage(
   filename: string,
   publicDir: string,
 ): Promise<ResponsiveImage | null> {
-  if (!SUPPORTED_IMAGE.test(filename)) return null;
+  if (!isSupportedImage(filename)) return null;
   const { responsive: image } = await inspectLocalImage(filename);
   if (!image) return null;
   const outputs: ImageOutput[] = image.variants.map(({ url, width }) => ({
