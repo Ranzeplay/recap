@@ -1,5 +1,5 @@
 import { Copyright } from "lucide-react";
-import { inter, jetbrainsMono } from "@/app/fonts";
+import { inter, jetbrainsMono } from "@/app/fonts/latin";
 
 interface FooterProps {
   brandName: string;

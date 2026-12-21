@@ -1,7 +1,7 @@
-import { GoogleAnalytics } from "@next/third-parties/google";
 import type { Metadata } from "next";
 import Script from "next/script";
 import { geistMono, geistSans } from "@/app/fonts";
+import DeferredGoogleAnalytics from "@/components/deferredGoogleAnalytics";
 import FontReadyGate from "@/components/font-ready-gate";
 import { ThemeProvider } from "@/components/theme-provider";
 import { defaultLocale } from "@/lib/i18n/config";
@@ -39,7 +39,7 @@ export default function RootLayout({
         <ThemeProvider>{children}</ThemeProvider>
       </body>
       {process.env.NEXT_PUBLIC_GA_ID && (
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
+        <DeferredGoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
       )}
     </html>
   );

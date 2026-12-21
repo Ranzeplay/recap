@@ -29,7 +29,8 @@ import { getFileTimes } from "@/utils/git";
 import { resolveThemeSong } from "@/utils/resolve-theme-song";
 import "dayjs/locale/zh-cn";
 import type { Toc } from "@stefanprobst/rehype-extract-toc";
-import { notoSans, notoSerif } from "@/app/fonts";
+import { notoSans } from "@/app/fonts/sans";
+import { notoSerif } from "@/app/fonts/serif";
 import { buildLocalePath } from "@/lib/i18n/routing";
 
 interface ArticlePageParams extends PageProps {

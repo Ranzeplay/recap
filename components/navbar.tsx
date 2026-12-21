@@ -26,7 +26,8 @@ import {
   useEffect,
   useState,
 } from "react";
-import { inter, notoSans } from "@/app/fonts";
+import { inter } from "@/app/fonts/latin";
+import { notoSans } from "@/app/fonts/sans";
 import {
   ScrollDirection,
   useScrollingDirection,

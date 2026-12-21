@@ -1,4 +1,4 @@
-import { notoSerif } from "@/app/fonts";
+import { notoSerif } from "@/app/fonts/serif";
 import type { Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import type { Collection } from "@/models/collection";

@@ -2,7 +2,8 @@
 import path from "node:path";
 import { PencilRuler } from "lucide-react";
 import Link from "next/link";
-import { notoSans, notoSerif } from "@/app/fonts";
+import { notoSans } from "@/app/fonts/sans";
+import { notoSerif } from "@/app/fonts/serif";
 import AssetList from "@/components/assetList";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";

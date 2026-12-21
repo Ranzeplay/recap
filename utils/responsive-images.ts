@@ -117,7 +117,8 @@ export async function generateResponsiveImage(
   if (image.previewUrl) {
     outputs.push({ url: image.previewUrl, encoding: { lossless: true } });
   }
-  // Keep encodes sequential to bound memory usage for camera originals.
+  // The batch processes several images concurrently. Keep each image's encodes
+  // sequential so variant count does not multiply peak memory usage.
   for (const output of outputs)
     await generateOutput(filename, publicDir, output);
   return image;

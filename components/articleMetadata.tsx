@@ -4,7 +4,7 @@ import {
   DisclosurePanel,
 } from "@headlessui/react";
 import { ChevronUp } from "lucide-react";
-import { notoSans } from "@/app/fonts";
+import { notoSans } from "@/app/fonts/sans";
 import type FrontMatter from "@/models/frontMatter";
 
 function formatDateWithUtc(dateValue: string) {

@@ -1,5 +1,7 @@
 import fs from "node:fs/promises";
+import { availableParallelism } from "node:os";
 import path from "node:path";
+import { forEachConcurrent } from "./for-each-concurrent.ts";
 import {
   generateResponsiveImage,
   isSupportedImage,
@@ -8,6 +10,7 @@ import {
 
 const root = process.cwd();
 const publicDir = path.join(root, "public");
+const concurrency = Math.min(4, availableParallelism());
 
 async function* walk(directory: string): AsyncGenerator<string> {
   for (const entry of await fs.readdir(directory, { withFileTypes: true })) {
@@ -25,7 +28,6 @@ const manifest: Record<
   string,
   Pick<ResponsiveImage, "variants" | "previewUrl">
 > = {};
-// Sequential processing bounds memory use for large camera originals.
 for (const directory of [path.join(root, "content"), publicDir]) {
   console.log(`Scanning ${path.relative(root, directory)} for images...`);
   for await (const filename of walk(directory)) {
@@ -33,20 +35,22 @@ for (const directory of [path.join(root, "content"), publicDir]) {
   }
 }
 
-console.log(`Found ${imageFiles.length} images to process.`);
-for (const [index, filename] of imageFiles.entries()) {
+console.log(
+  `Found ${imageFiles.length} images to process (concurrency: ${concurrency}).`,
+);
+await forEachConcurrent(imageFiles, concurrency, async (filename, index) => {
   console.log(
     `[${index + 1}/${imageFiles.length}] Processing ${path.relative(root, filename)}`,
   );
   const image = await generateResponsiveImage(filename, publicDir);
-  if (!image) continue;
+  if (!image) return;
   count += image.variants.length;
   if (image.previewUrl) previews++;
   manifest[path.relative(root, filename)] = {
     variants: image.variants,
     previewUrl: image.previewUrl,
   };
-}
+});
 const manifestPath = path.join(publicDir, "_responsive", "manifest.json");
 const serialized = JSON.stringify(
   Object.fromEntries(

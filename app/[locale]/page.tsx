@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { notoSans } from "@/app/fonts";
+import { notoSans } from "@/app/fonts/sans";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import { type Locale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";

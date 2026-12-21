@@ -6,7 +6,7 @@ import { Download, X } from "lucide-react";
 import type React from "react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { notoSans } from "@/app/fonts";
+import { notoSans } from "@/app/fonts/sans";
 import { trackEvent } from "@/lib/analytics";
 
 type ImageWrapperProps = {

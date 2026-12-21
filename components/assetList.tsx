@@ -8,7 +8,7 @@ import {
   FileVideo,
 } from "lucide-react";
 import { useState } from "react";
-import { notoSerif } from "@/app/fonts";
+import { notoSerif } from "@/app/fonts/serif";
 import type { AppDictionary } from "@/lib/i18n/dictionaries/en-us";
 
 export default function AssetList({

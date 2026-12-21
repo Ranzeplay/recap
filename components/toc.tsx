@@ -3,7 +3,7 @@
 import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { ArrowUp, Loader, Menu } from "lucide-react";
 import { useEffect, useState } from "react";
-import { notoSans } from "@/app/fonts";
+import { notoSans } from "@/app/fonts/sans";
 import { trackEvent } from "@/lib/analytics";
 import type { Locale } from "@/lib/i18n/config";
 import ReturnToTop from "./returnToTop";

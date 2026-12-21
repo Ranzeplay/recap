@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { notoSans } from "@/app/fonts";
+import { notoSans } from "@/app/fonts/sans";
 import Footer from "@/components/footer";
 import Navbar, { NavbarProvider } from "@/components/navbar";
 import { isLocale, type Locale } from "@/lib/i18n/config";

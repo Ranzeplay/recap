@@ -153,6 +153,11 @@ An image manifest and plugin fingerprint invalidate cached MDX transformations
 when source images or image-processing code change. Use the package scripts so
 image preparation runs before Next reads its configuration.
 
+Image preparation processes up to four source images concurrently, capped by
+available CPU parallelism. Each source's variants are encoded sequentially to
+limit memory use. The manifest is published only after all images succeed; on
+failure, active transformations finish and no further images are scheduled.
+
 ### Static hosting and Cloudflare
 
 Serve the production export with `python3 -m http.server 8000 -d out`. Trailing

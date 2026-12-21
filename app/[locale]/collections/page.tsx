@@ -1,4 +1,4 @@
-import { notoSans } from "@/app/fonts";
+import { notoSans } from "@/app/fonts/sans";
 import CollectionList from "@/components/collectionList";
 import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import { type Locale, locales } from "@/lib/i18n/config";

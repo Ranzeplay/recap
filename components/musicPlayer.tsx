@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { notoSans } from "@/app/fonts";
+import { notoSans } from "@/app/fonts/sans";
 import { trackEvent } from "@/lib/analytics";
 import type { AppDictionary } from "@/lib/i18n/dictionaries/en-us";
 import { type ThemeSong, themeSongAudioUrl } from "@/models/themeSong";
