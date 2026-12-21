@@ -48,6 +48,7 @@ for (const filename of [
 const withMDX = createMDX({
   options: {
     remarkPlugins: [
+      path.resolve("utils/remark-virtual-anchor.ts"),
       "remark-gfm",
       "remark-frontmatter",
       "remark-mdx-frontmatter",
@@ -57,6 +58,7 @@ const withMDX = createMDX({
         path.resolve("utils/rehype-image-dimensions.ts"),
         { cacheKey: imageTransformCacheKey.digest("hex") },
       ],
+      path.resolve("utils/rehype-virtual-anchor.ts"),
       [
         "@shikijs/rehype",
         {

@@ -89,6 +89,36 @@ Playback starts only on click, with no audio preload. The independent player
 appears below the desktop TOC and above the article body on mobile. Playback stops
 when leaving the article; it is not a site-wide background player.
 
+### Virtual article anchors
+
+Prefix a Markdown heading marker with `^` to add an addressable heading without
+showing it in the article body. It appears in the article outline, and its
+generated ID can be used as a timeline event's `fragment`:
+
+```mdx
+^# Summer trip
+```
+
+Use `^##` through `^######` to choose a deeper outline level. The existing
+`VirtualAnchor` MDX component is also supported when an explicit ID is needed.
+
+### Footnotes and tooltips
+
+Use GFM footnotes for longer notes that belong at the end of an article:
+
+```mdx
+A sentence with a note.[^note]
+
+[^note]: The note text appears in the footnotes section.
+```
+
+Use `Tooltip` for a short inline explanation. The label can receive keyboard
+focus to reveal the same tooltip available on hover:
+
+```mdx
+<Tooltip content="A short explanation">technical term</Tooltip>
+```
+
 ### Image loading
 
 Local Markdown images get their intrinsic width and height automatically during
