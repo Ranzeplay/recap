@@ -1,8 +1,8 @@
 import dayjs from "dayjs";
 import { ArrowUp, Calendar, Menu, PencilRuler } from "lucide-react";
-import Link from "next/link";
 import type { ComponentType } from "react";
 import NotFound from "@/app/not-found";
+import AnalyticsLink from "@/components/analyticsLink";
 import ArticleContent from "@/components/articleContent";
 import ArticleMetadata from "@/components/articleMetadata";
 import AssetList from "@/components/assetList";
@@ -229,12 +229,14 @@ export default async function ArticlePage({
 
             <div className="mt-8 flex justify-end">
               {nextReadingHref ? (
-                <Link
+                <AnalyticsLink
                   href={nextReadingHref}
+                  source={`${year}/${slug.join("/")}`}
+                  destination={nextReadingHref}
                   className="link-underline font-medium text-neutral-700 transition-colors hover:text-black dark:text-neutral-300 dark:hover:text-white"
                 >
                   {nextReadingLabel}
-                </Link>
+                </AnalyticsLink>
               ) : (
                 <p className="text-right text-neutral-500 dark:text-neutral-400">
                   {nextReadingLabel}
