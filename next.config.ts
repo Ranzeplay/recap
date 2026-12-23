@@ -49,6 +49,7 @@ const withMDX = createMDX({
   options: {
     remarkPlugins: [
       path.resolve("utils/remark-virtual-anchor.ts"),
+      path.resolve("utils/remark-link-preview.ts"),
       "remark-gfm",
       "remark-frontmatter",
       "remark-mdx-frontmatter",
