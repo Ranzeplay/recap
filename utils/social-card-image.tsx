@@ -2,15 +2,17 @@
 export function SocialCardImage({
   title,
   subtitle,
+  favicon,
 }: {
   title: string;
   subtitle: string;
+  favicon: string;
 }) {
-  const titleLines = wrapText(title.trim() || "Ranzeplay's Recap", 15, 3);
+  const titleLines = wrapText(title.trim() || "Ranzeplay's Recap", 13, 3);
   const subtitleLines =
     subtitle.trim().toLocaleLowerCase() === title.trim().toLocaleLowerCase()
       ? []
-      : wrapText(subtitle.trim(), 42, 2);
+      : wrapText(subtitle.trim(), 34, 2);
 
   return (
     <div
@@ -35,37 +37,26 @@ export function SocialCardImage({
           borderBottom: "1px solid #dcd4c1",
         }}
       />
-      <svg
-        role="img"
-        aria-label="Sun doodle"
-        width="180"
-        height="180"
-        viewBox="0 0 180 180"
-        style={{ position: "absolute", top: 64, right: 90 }}
-      >
-        <circle
-          cx="90"
-          cy="90"
-          r="43"
-          fill="none"
-          stroke="#c58c62"
-          strokeWidth="3"
-          opacity="0.75"
-        />
-        <path
-          d="M90 23V7 M90 173v-16 M23 90H7 M173 90h-16 M43 43L32 32 M148 148l-11-11 M137 43l11-11 M32 148l11-11"
-          fill="none"
-          stroke="#c58c62"
-          strokeWidth="3"
-          strokeLinecap="round"
-          opacity="0.75"
-        />
-      </svg>
+      {/* ImageResponse renders this directly into the generated card. */}
+      {/* biome-ignore lint/performance/noImgElement: This image is rendered by ImageResponse, not a browser. */}
+      <img
+        src={favicon}
+        alt=""
+        width={180}
+        height={180}
+        style={{
+          position: "absolute",
+          top: 64,
+          right: 90,
+          borderRadius: "50%",
+          objectFit: "cover",
+        }}
+      />
       <div
         style={{
           position: "absolute",
           left: 82,
-          bottom: 250 + (titleLines.length - 1) * 72,
+          bottom: 250 + (titleLines.length - 1) * 88,
           width: 58,
           height: 4,
           borderRadius: 2,
@@ -79,8 +70,8 @@ export function SocialCardImage({
           left: 82,
           bottom: 139,
           flexDirection: "column",
-          fontSize: 64,
-          lineHeight: "72px",
+          fontSize: 80,
+          lineHeight: "88px",
           fontWeight: 700,
         }}
       >
@@ -96,8 +87,8 @@ export function SocialCardImage({
           left: 84,
           top: 510,
           flexDirection: "column",
-          fontSize: 24,
-          lineHeight: "34px",
+          fontSize: 30,
+          lineHeight: "38px",
           color: "#777663",
           fontWeight: 400,
         }}

@@ -6,6 +6,11 @@ import { SocialCardImage } from "./social-card-image";
 
 export const socialImageSize = { width: 1200, height: 630 };
 
+const favicon = fs.readFile(
+  path.join(process.cwd(), "app/favicon.ico"),
+  "base64",
+);
+
 // ImageResponse needs font bytes; next/font exposes CSS rather than those bytes.
 // Request only the glyphs used by each card from the same Google font as the site.
 const fontCache = new Map<string, Promise<ArrayBuffer[]>>();
@@ -45,9 +50,16 @@ function cardFonts(text: string): Promise<ArrayBuffer[]> {
 }
 
 export async function socialImage(title: string, subtitle: string) {
-  const [regular, bold] = await cardFonts(`${title}${subtitle}`);
+  const [[regular, bold], icon] = await Promise.all([
+    cardFonts(`${title}${subtitle}`),
+    favicon,
+  ]);
   return new ImageResponse(
-    <SocialCardImage title={title} subtitle={subtitle} />,
+    <SocialCardImage
+      title={title}
+      subtitle={subtitle}
+      favicon={`data:image/png;base64,${icon}`}
+    />,
     {
       ...socialImageSize,
       fonts: [
