@@ -162,28 +162,24 @@ export async function getCollectionMeta(
  * Gets all collections with their metadata and entries
  */
 export async function getCollections(): Promise<Collection[]> {
-  const collections: Collection[] = [];
-  const CONTENT_DIR = path.join(process.cwd(), "content");
-
-  const dirs = await fs.promises.readdir(CONTENT_DIR, { withFileTypes: true });
-
-  for (const dir of dirs) {
-    if (!dir.isDirectory()) continue;
-
-    const collectionPath = path.join(CONTENT_DIR, dir.name);
-    const entries = await collectFilesRecursively(collectionPath);
-
-    const meta = await getCollectionMeta(dir.name);
-    const collectionTitle = meta?.title || dir.name;
-
-    collections.push({
-      slug: dir.name,
-      title: collectionTitle,
-      entries: orderArticles(entries, meta?.order),
-    });
-  }
-
-  collections.sort((a, b) => parseInt(b.slug, 10) - parseInt(a.slug, 10));
-
-  return collections;
+  const contentDir = path.join(process.cwd(), "content");
+  const dirs = await fs.promises.readdir(contentDir, { withFileTypes: true });
+  const collections = await Promise.all(
+    dirs
+      .filter((dir) => dir.isDirectory())
+      .map(async (dir) => {
+        const [entries, meta] = await Promise.all([
+          collectFilesRecursively(path.join(contentDir, dir.name)),
+          getCollectionMeta(dir.name),
+        ]);
+        return {
+          slug: dir.name,
+          title: meta?.title || dir.name,
+          entries: orderArticles(entries, meta?.order),
+        };
+      }),
+  );
+  return collections.sort(
+    (a, b) => parseInt(b.slug, 10) - parseInt(a.slug, 10),
+  );
 }

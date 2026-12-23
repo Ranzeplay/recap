@@ -153,10 +153,13 @@ An image manifest and plugin fingerprint invalidate cached MDX transformations
 when source images or image-processing code change. Use the package scripts so
 image preparation runs before Next reads its configuration.
 
-Open Graph and Twitter preview cards are generated automatically by `pnpm dev`
-and `pnpm build`. Cards are created for each locale, collection, year, and MDX
-article using its title and optional description; both platforms use the same
-1200 × 630 PNG image.
+Next.js generates Open Graph and Twitter preview cards for each locale,
+collection, year, and MDX article using its title and optional description.
+Both platforms use the same 1200 × 630 PNG image. Customize the card artwork
+and typography in `utils/social-card-image.tsx`; titles and descriptions come
+from the content frontmatter and collection metadata. Card generation fetches
+glyphs from Google Fonts at build time, using the same Noto Sans SC family as
+`next/font` on the site.
 
 Image preparation processes up to four source images concurrently, capped by
 available CPU parallelism. Each source's variants are encoded sequentially to

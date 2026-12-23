@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: "Ranzeplay's Recap",
   description: "Yearly retrospective hub by Ranzeplay",
   ...socialMetadata(
-    "/og/default.png",
+    "/social/default.png",
     "Ranzeplay's Recap",
     "Yearly retrospective hub by Ranzeplay",
   ),
