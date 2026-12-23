@@ -4,8 +4,8 @@
   "private": true,
   "packageManager": "pnpm@12.15.0",
   "scripts": {
-    "dev": "node utils/generate-responsive-images.ts && next dev --turbo",
-    "build": "node utils/generate-responsive-images.ts && next build && node utils/generate-bing-site-auth.ts",
+    "dev": "node utils/generate-responsive-images.ts && node utils/generate-social-images.ts && next dev --turbo",
+    "build": "node utils/generate-responsive-images.ts && node utils/generate-social-images.ts && next build && node utils/generate-bing-site-auth.ts",
     "start": "next start",
     "test": "node --test utils/*.test.ts",
     "lint": "biome check",

@@ -5,9 +5,27 @@ import { type Locale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import { getCollectionYears } from "@/utils/filesystem";
+import { getSocialImagePath, socialMetadata } from "@/utils/social-metadata";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: Locale }>;
+}) {
+  const { locale } = await params;
+  const dictionary = await getDictionary(locale);
+  const title = dictionary.common.brandFull;
+  const description = "Yearly retrospective hub by Ranzeplay";
+
+  return {
+    title,
+    description,
+    ...socialMetadata(getSocialImagePath(locale, "home"), title, description),
+  };
 }
 
 export default async function Home({

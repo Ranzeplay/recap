@@ -5,6 +5,7 @@ import DeferredGoogleAnalytics from "@/components/deferredGoogleAnalytics";
 import FontReadyGate from "@/components/font-ready-gate";
 import { ThemeProvider } from "@/components/theme-provider";
 import { defaultLocale } from "@/lib/i18n/config";
+import { socialMetadata } from "@/utils/social-metadata";
 
 import "./globals.css";
 
@@ -12,6 +13,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL as string),
   title: "Ranzeplay's Recap",
   description: "Yearly retrospective hub by Ranzeplay",
+  ...socialMetadata(
+    "/og/default.png",
+    "Ranzeplay's Recap",
+    "Yearly retrospective hub by Ranzeplay",
+  ),
 };
 
 export default function RootLayout({

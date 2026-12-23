@@ -32,6 +32,7 @@ import type { Toc } from "@stefanprobst/rehype-extract-toc";
 import { notoSans } from "@/app/fonts/sans";
 import { notoSerif } from "@/app/fonts/serif";
 import { buildLocalePath } from "@/lib/i18n/routing";
+import { getSocialImagePath, socialMetadata } from "@/utils/social-metadata";
 
 interface ArticlePageParams extends PageProps {
   locale: Locale;
@@ -60,12 +61,29 @@ export async function generateMetadata({
   try {
     const module = await import(`@/content/${docPath}.mdx`);
     const frontmatter = module.frontmatter as FrontMatter;
+    const title = `${frontmatter.title} - ${year} - ${dictionary.common.brandFull}`;
+    const description =
+      frontmatter.description || `A ${year} retrospective by Ranzeplay`;
     return {
-      title: `${frontmatter.title} - ${year} - ${dictionary.common.brandFull}`,
+      title,
+      description,
+      ...socialMetadata(
+        getSocialImagePath(locale, year, ...slug),
+        title,
+        description,
+      ),
     };
   } catch {
+    const title = `${slug.join("/")} - ${year} - ${dictionary.common.brandFull}`;
+    const description = `A ${year} retrospective by Ranzeplay`;
     return {
-      title: `${slug.join("/")} - ${year} - ${dictionary.common.brandFull}`,
+      title,
+      description,
+      ...socialMetadata(
+        getSocialImagePath(locale, year, ...slug),
+        title,
+        description,
+      ),
     };
   }
 }

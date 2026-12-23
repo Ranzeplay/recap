@@ -4,6 +4,7 @@ import NavbarTitleSetter from "@/components/navbarTitleSetter";
 import { type Locale, locales } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/getDictionary";
 import { getCollections } from "@/utils/filesystem";
+import { getSocialImagePath, socialMetadata } from "@/utils/social-metadata";
 
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
@@ -16,8 +17,16 @@ export async function generateMetadata({
 }) {
   const { locale } = await params;
   const dictionary = await getDictionary(locale);
+  const title = `${dictionary.collectionsPage.title} - ${dictionary.common.brandFull}`;
+  const description = "Browse yearly retrospectives by Ranzeplay";
   return {
-    title: `${dictionary.collectionsPage.title} - ${dictionary.common.brandFull}`,
+    title,
+    description,
+    ...socialMetadata(
+      getSocialImagePath(locale, "collections"),
+      title,
+      description,
+    ),
   };
 }
 

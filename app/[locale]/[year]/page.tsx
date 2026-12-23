@@ -21,6 +21,7 @@ import {
   getCollectionYears,
   orderArticles,
 } from "@/utils/filesystem";
+import { getSocialImagePath, socialMetadata } from "@/utils/social-metadata";
 
 interface PageParams {
   locale: Locale;
@@ -41,9 +42,13 @@ export async function generateMetadata({
   const meta = await getCollectionMeta(year);
   const collectionTitle = meta?.title || year;
   const dictionary = await getDictionary(locale);
+  const title = `${collectionTitle} - ${dictionary.common.brandFull}`;
+  const description = `Explore the ${year} yearly retrospective by Ranzeplay`;
 
   return {
-    title: `${collectionTitle} - ${dictionary.common.brandFull}`,
+    title,
+    description,
+    ...socialMetadata(getSocialImagePath(locale, year), title, description),
   };
 }
 
