@@ -5,7 +5,7 @@ import {
   collectionCard,
   localeBrand,
   socialImage,
-} from "@/utils/social-image";
+} from "./social-image";
 
 export const dynamic = "force-static";
 
