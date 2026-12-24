@@ -1,5 +1,5 @@
 import { ArrowUpRight, Link as LinkIcon } from "lucide-react";
-import { getLinkMetadata } from "@/utils/fetch-link-preview";
+import { getLinkFavicon, getLinkMetadata } from "@/utils/fetch-link-preview";
 
 export default async function LinkPreview({
   href,
@@ -18,6 +18,7 @@ export default async function LinkPreview({
       </p>
     );
   }
+  const favicon = await getLinkFavicon(metadata.pageUrl, metadata.favicon);
   const hostname = new URL(href).hostname;
   return (
     <a
@@ -27,7 +28,18 @@ export default async function LinkPreview({
       className="not-prose group my-6 flex items-start gap-4 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 text-neutral-900 no-underline transition-colors hover:border-neutral-400 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5 dark:border-neutral-800 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:border-neutral-600 dark:hover:bg-neutral-800"
     >
       <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">
-        <LinkIcon size={18} aria-hidden="true" />
+        {favicon ? (
+          // biome-ignore lint/performance/noImgElement: This is a cached, embedded favicon.
+          <img
+            src={favicon}
+            alt=""
+            width={20}
+            height={20}
+            className="m-0 size-5 rounded-sm object-contain"
+          />
+        ) : (
+          <LinkIcon size={18} aria-hidden="true" />
+        )}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block break-words text-base font-semibold leading-snug">
@@ -38,7 +50,7 @@ export default async function LinkPreview({
             {metadata.description}
           </span>
         )}
-        <span className="mt-3 block truncate text-xs text-neutral-500 dark:text-neutral-400">
+        <span className="mt-3 block truncate font-mono text-xs text-neutral-500 dark:text-neutral-400">
           {hostname}
         </span>
       </span>
