@@ -43,6 +43,17 @@ const dictionary: AppDictionary = {
   collectionsPage: {
     title: "合集",
   },
+  changelog: {
+    title: "更新日志",
+    description: "通过每一次提交，回顾 Ranzeplay 年度回顾网站的更新历程。",
+    historyLabel: "提交历史",
+    empty: "暂无提交记录。",
+    loading: "正在加载…",
+    loadOlder: "加载更早的提交",
+    retry: "重试加载更早的提交",
+    error: "无法加载更早的提交，请重试。",
+    shownCount: "已显示 {count} 条提交。",
+  },
   timelinePage: {
     title: "时间线",
   },
@@ -75,6 +86,7 @@ const dictionary: AppDictionary = {
   footer: {
     developmentBuild: "Dev",
     revisionLabel: "版本",
+    changelog: "更新日志",
   },
   articleMetadata: {
     heading: "文章信息",

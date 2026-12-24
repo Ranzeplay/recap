@@ -46,6 +46,7 @@ export default async function LocaleLayout({
         </div>
         <div className="font-content">
           <Footer
+            locale={locale}
             brandName={dictionary.common.brandFull}
             copyrightLabel={dictionary.common.copyrightLabel}
             labels={dictionary.footer}

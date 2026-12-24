@@ -1,16 +1,23 @@
 import { Copyright } from "lucide-react";
+import Link from "next/link";
 import { inter, jetbrainsMono } from "@/app/fonts/latin";
+import type { Locale } from "@/lib/i18n/config";
+import type { AppDictionary } from "@/lib/i18n/getDictionary";
+import { buildLocalePath } from "@/lib/i18n/routing";
 
 interface FooterProps {
+  locale: Locale;
   brandName: string;
   copyrightLabel: string;
-  labels: {
-    developmentBuild: string;
-    revisionLabel: string;
-  };
+  labels: AppDictionary["footer"];
 }
 
-export const Footer = ({ brandName, copyrightLabel, labels }: FooterProps) => {
+export const Footer = ({
+  locale,
+  brandName,
+  copyrightLabel,
+  labels,
+}: FooterProps) => {
   return (
     <footer
       className={`py-4 sm:py-5 flex flex-col md:flex-row gap-2 items-center md:items-baseline justify-between px-4 sm:px-6 md:px-12 bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 mt-auto ${inter.className}`}
@@ -30,18 +37,20 @@ export const Footer = ({ brandName, copyrightLabel, labels }: FooterProps) => {
         <span className="basis-full sm:basis-auto">{copyrightLabel}</span>
       </p>
       {process.env.NEXT_PUBLIC_NODE_ENV === "production" ? (
-        <p
-          className={`text-xs ${jetbrainsMono.className} text-neutral-600 dark:text-neutral-300 text-center md:text-right wrap-break-word max-w-full`}
+        <Link
+          href={buildLocalePath(locale, "changelog")}
+          className={`text-xs ${jetbrainsMono.className} text-neutral-600 dark:text-neutral-300 text-center md:text-right wrap-break-word max-w-full hover:underline`}
         >
           {labels.revisionLabel}: {process.env.NEXT_PUBLIC_COMMIT_HASH} @{" "}
           {process.env.NEXT_PUBLIC_BUILD_TIME}
-        </p>
+        </Link>
       ) : (
-        <p
-          className={`text-xs ${jetbrainsMono.className} text-neutral-600 dark:text-neutral-300 text-center md:text-right`}
+        <Link
+          href={buildLocalePath(locale, "changelog")}
+          className={`text-xs ${jetbrainsMono.className} text-neutral-600 dark:text-neutral-300 text-center md:text-right hover:underline`}
         >
           {labels.developmentBuild}
-        </p>
+        </Link>
       )}
     </footer>
   );

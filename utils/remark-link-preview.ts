@@ -11,10 +11,10 @@ function text(node: Node): string {
   return node.value ?? node.children?.map(text).join("") ?? "";
 }
 
-/** Turn paragraphs containing only an external Markdown link into preview cards. */
+/** Only standalone, top-level links become cards; links inside lists stay inline. */
 export default function remarkLinkPreview() {
   return (tree: Node) => {
-    function visit(node: Node) {
+    for (const node of tree.children ?? []) {
       if (node.type === "paragraph" && node.children?.length === 1) {
         const link = node.children[0];
         if (
@@ -33,11 +33,8 @@ export default function remarkLinkPreview() {
             },
           ];
           node.children = [];
-          return;
         }
       }
-      for (const child of node.children ?? []) visit(child);
     }
-    visit(tree);
   };
 }

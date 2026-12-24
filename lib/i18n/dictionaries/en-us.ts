@@ -36,6 +36,17 @@ export interface AppDictionary {
   collectionsPage: {
     title: string;
   };
+  changelog: {
+    title: string;
+    description: string;
+    historyLabel: string;
+    empty: string;
+    loading: string;
+    loadOlder: string;
+    retry: string;
+    error: string;
+    shownCount: string;
+  };
   timelinePage: {
     title: string;
   };
@@ -68,6 +79,7 @@ export interface AppDictionary {
   footer: {
     developmentBuild: string;
     revisionLabel: string;
+    changelog: string;
   };
   articleMetadata: {
     heading: string;
@@ -125,6 +137,17 @@ const dictionary: AppDictionary = {
   collectionsPage: {
     title: "Collections",
   },
+  changelog: {
+    title: "Changelog",
+    description: "The history of Ranzeplay's Recap, one commit at a time.",
+    historyLabel: "Commit history",
+    empty: "No commits yet.",
+    loading: "Loading…",
+    loadOlder: "Load older commits",
+    retry: "Retry loading older commits",
+    error: "Could not load older commits. Please try again.",
+    shownCount: "{count} commits shown.",
+  },
   timelinePage: {
     title: "Timeline",
   },
@@ -157,6 +180,7 @@ const dictionary: AppDictionary = {
   footer: {
     developmentBuild: "Development Build",
     revisionLabel: "Rev",
+    changelog: "Changelog",
   },
   articleMetadata: {
     heading: "Metadata",

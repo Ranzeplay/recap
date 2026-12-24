@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const paths = locales.flatMap((locale) => [
     buildLocalePath(locale),
     buildLocalePath(locale, "collections"),
+    buildLocalePath(locale, "changelog"),
     ...years.map((year) => buildLocalePath(locale, year)),
     ...articles.map(({ year, slug }) => buildLocalePath(locale, year, slug)),
   ]);

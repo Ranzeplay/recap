@@ -99,3 +99,41 @@ test("converts only standalone external links, preserving images and inline link
     ["paragraph", "paragraph", "paragraph"],
   );
 });
+
+test("keeps links inline inside lists and other nested content", () => {
+  const paragraph = () => ({
+    type: "paragraph",
+    children: [
+      {
+        type: "link",
+        url: "https://example.com/article",
+        children: [{ type: "text", value: "Article" }],
+      },
+    ],
+  });
+  const tree = {
+    type: "root",
+    children: [
+      {
+        type: "list",
+        children: [
+          { type: "listItem", children: [paragraph()] },
+          {
+            type: "listItem",
+            children: [
+              paragraph(),
+              {
+                type: "list",
+                children: [{ type: "listItem", children: [paragraph()] }],
+              },
+            ],
+          },
+        ],
+      },
+      { type: "blockquote", children: [paragraph()] },
+    ],
+  };
+  const original = structuredClone(tree);
+  remarkLinkPreview()(tree);
+  assert.deepEqual(tree, original);
+});
