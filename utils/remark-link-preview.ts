@@ -29,7 +29,7 @@ export default function remarkLinkPreview() {
             {
               type: "mdxJsxAttribute",
               name: "label",
-              value: text(link) || link.url,
+              value: text(link).trim(),
             },
           ];
           node.children = [];

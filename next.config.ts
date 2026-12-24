@@ -38,6 +38,7 @@ function readCacheInput(filename: string): Buffer {
 }
 
 for (const filename of [
+  "utils/rehype-asset-links.ts",
   "utils/rehype-image-dimensions.ts",
   "utils/responsive-images.ts",
   "public/_responsive/manifest.json",
@@ -55,6 +56,7 @@ const withMDX = createMDX({
       "remark-mdx-frontmatter",
     ],
     rehypePlugins: [
+      path.resolve("utils/rehype-asset-links.ts"),
       [
         path.resolve("utils/rehype-image-dimensions.ts"),
         { cacheKey: imageTransformCacheKey.digest("hex") },

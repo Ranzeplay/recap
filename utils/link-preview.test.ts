@@ -137,3 +137,31 @@ test("keeps links inline inside lists and other nested content", () => {
   remarkLinkPreview()(tree);
   assert.deepEqual(tree, original);
 });
+
+test("preserves custom block-link titles and leaves empty titles available for metadata", () => {
+  for (const label of ["My title", "", "https://example.com"]) {
+    const tree = {
+      type: "root",
+      children: [
+        {
+          type: "paragraph",
+          children: [
+            {
+              type: "link",
+              url: "https://example.com",
+              children: [{ type: "text", value: label }],
+            },
+          ],
+          attributes: [] as { type: string; name: string; value: string }[],
+        },
+      ],
+    };
+    remarkLinkPreview()(tree);
+    assert.equal(
+      tree.children[0].attributes.find(
+        (attribute) => attribute.name === "label",
+      )?.value,
+      label,
+    );
+  }
+});

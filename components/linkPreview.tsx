@@ -13,7 +13,7 @@ export default async function LinkPreview({
     return (
       <p>
         <a href={href} target="_blank" rel="noopener noreferrer">
-          {label}
+          {label.trim() || href}
         </a>
       </p>
     );
@@ -43,10 +43,10 @@ export default async function LinkPreview({
       </span>
       <span className="min-w-0 flex-1">
         <span className="block break-words text-base font-semibold leading-snug">
-          {metadata.title || label}
+          {label.trim() || metadata.title || href}
         </span>
         {metadata.description && (
-          <span className="mt-1.5 line-clamp-2 block text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
+          <span className="mt-1.5 line-clamp-2 break-words text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
             {metadata.description}
           </span>
         )}
