@@ -23,6 +23,7 @@ export interface AppDictionary {
     closeMenu: string;
     openMusic: string;
     closeMusic: string;
+    email: string;
     language: string;
     theme: string;
     themeLight: string;
@@ -77,6 +78,7 @@ export interface AppDictionary {
     scrubberAriaLabel: string;
   };
   footer: {
+    mainSite: string;
     developmentBuild: string;
     revisionLabel: string;
     changelog: string;
@@ -124,6 +126,7 @@ const dictionary: AppDictionary = {
     closeMenu: "Close menu",
     openMusic: "Show music controls",
     closeMusic: "Close music controls",
+    email: "Send email",
     language: "Language",
     theme: "Theme",
     themeLight: "Light",
@@ -178,6 +181,7 @@ const dictionary: AppDictionary = {
     scrubberAriaLabel: "Timeline scrubber",
   },
   footer: {
+    mainSite: "Main site",
     developmentBuild: "Development Build",
     revisionLabel: "Rev",
     changelog: "Changelog",

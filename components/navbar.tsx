@@ -10,6 +10,7 @@ import {
 import {
   CheckIcon,
   Languages,
+  MailPen,
   MenuIcon,
   Moon,
   Music2,
@@ -37,6 +38,9 @@ import type { Locale } from "@/lib/i18n/config";
 import { buildLocalePath } from "@/lib/i18n/routing";
 import { NavbarMusicContext, NavbarMusicProvider } from "./navbarMusicContext";
 import { type Theme, useTheme } from "./theme-provider";
+
+const navbarActionClassName =
+  "inline-flex shrink-0 items-center justify-center gap-2 px-3 py-2 text-sm text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all rounded hover:bg-neutral-100/50 dark:hover:bg-neutral-800/50";
 
 export interface NavBarTitleProps {
   title: string;
@@ -92,6 +96,7 @@ interface NavbarProps {
     closeMenu: string;
     openMusic: string;
     closeMusic: string;
+    email: string;
     language: string;
     theme: string;
     themeLight: string;
@@ -234,6 +239,7 @@ export const Navbar = ({
                 </div>
               </div>
             )}
+            <MailLink labels={labels} className="max-md:hidden" />
             <LanguageMenu
               locale={locale}
               labels={labels}
@@ -397,7 +403,8 @@ function MobileNavbar({
               </Link>
             )}
           </div>
-          <div className="p-4 flex justify-end">
+          <div className="p-4 flex items-center justify-end gap-x-1">
+            <MailLink labels={labels} onClick={() => setIsOpen(false)} />
             <LanguageMenu locale={locale} labels={labels} />
             <ThemeMenu labels={labels} />
           </div>
@@ -408,6 +415,31 @@ function MobileNavbar({
 }
 
 export default Navbar;
+
+function MailLink({
+  labels,
+  className = "",
+  onClick,
+}: {
+  labels: NavbarProps["labels"];
+  className?: string;
+  onClick?: () => void;
+}) {
+  const emailAddress = process.env.NEXT_PUBLIC_EMAIL_ADDRESS?.trim();
+  if (!emailAddress) return null;
+
+  return (
+    <a
+      href={`mailto:${emailAddress}`}
+      aria-label={labels.email}
+      title={labels.email}
+      className={`${navbarActionClassName} ${className}`}
+      onClick={onClick}
+    >
+      <MailPen size={20} aria-hidden="true" />
+    </a>
+  );
+}
 
 function ThemeMenu({
   labels,
@@ -428,10 +460,7 @@ function ThemeMenu({
       as="div"
       className={`relative inline-block text-left ${className ?? ""}`}
     >
-      <MenuButton
-        aria-label={labels.theme}
-        className="flex items-center gap-2 px-3 py-2 text-sm text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all rounded hover:bg-neutral-100/50 dark:hover:bg-neutral-800/50"
-      >
+      <MenuButton aria-label={labels.theme} className={navbarActionClassName}>
         {theme === "dark" ? (
           <Moon size={20} />
         ) : theme === "light" ? (
@@ -481,8 +510,6 @@ function LanguageMenu({
   labels: NavbarProps["labels"];
   className?: string;
 }) {
-  void labels;
-
   const router = useRouter();
   const languages: Array<{ code: Locale; name: string }> = [
     { code: "en-us", name: "English" },
@@ -509,10 +536,13 @@ function LanguageMenu({
   };
 
   return (
-    <Menu as="div" className="relative inline-block text-left">
+    <Menu
+      as="div"
+      className={`relative inline-block text-left ${className ?? ""}`}
+    >
       <MenuButton
         aria-label={labels.language}
-        className={`flex items-center gap-2 px-3 py-2 text-sm text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100 transition-all rounded hover:bg-neutral-100/50 dark:hover:bg-neutral-800/50 ${className}`}
+        className={navbarActionClassName}
       >
         <Languages size={20} />
       </MenuButton>

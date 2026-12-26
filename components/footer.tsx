@@ -18,6 +18,8 @@ export const Footer = ({
   copyrightLabel,
   labels,
 }: FooterProps) => {
+  const mainSiteUrl = process.env.NEXT_PUBLIC_MAIN_SITE?.trim();
+
   return (
     <footer
       className={`py-4 sm:py-5 flex flex-col md:flex-row gap-2 items-center md:items-baseline justify-between px-4 sm:px-6 md:px-12 bg-neutral-200 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 mt-auto ${inter.className}`}
@@ -34,7 +36,27 @@ export const Footer = ({
         <span className="hidden sm:inline text-neutral-400 dark:text-neutral-500 mx-1">
           |
         </span>
-        <span className="basis-full sm:basis-auto">{copyrightLabel}</span>
+        <span className="basis-full sm:basis-auto inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-1">
+          <span>{copyrightLabel}</span>
+          {mainSiteUrl && (
+            <>
+              <span
+                aria-hidden="true"
+                className="text-neutral-400 dark:text-neutral-500 mx-1"
+              >
+                |
+              </span>
+              <a
+                href={mainSiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:underline underline-offset-4"
+              >
+                {labels.mainSite}
+              </a>
+            </>
+          )}
+        </span>
       </p>
       {process.env.NEXT_PUBLIC_NODE_ENV === "production" ? (
         <Link

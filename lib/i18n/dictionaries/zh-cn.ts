@@ -30,6 +30,7 @@ const dictionary: AppDictionary = {
     closeMenu: "关闭菜单",
     openMusic: "显示音乐控制",
     closeMusic: "关闭音乐控制",
+    email: "发送邮件",
     language: "语言",
     theme: "主题",
     themeLight: "浅色",
@@ -84,6 +85,7 @@ const dictionary: AppDictionary = {
     scrubberAriaLabel: "时间线滑轨",
   },
   footer: {
+    mainSite: "主站",
     developmentBuild: "Dev",
     revisionLabel: "版本",
     changelog: "更新日志",

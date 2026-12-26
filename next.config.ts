@@ -19,6 +19,9 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BUILD_TIME: new Date().toUTCString(),
     NEXT_PUBLIC_COPYRIGHT_YEAR: new Date().getFullYear().toString(),
     NEXT_PUBLIC_NODE_ENV: process.env.NODE_ENV || "development",
+    NEXT_PUBLIC_EMAIL_ADDRESS: "ranzeplay@outlook.com",
+    NEXT_PUBLIC_MAIN_SITE:
+      process.env.NEXT_PUBLIC_MAIN_SITE ?? "https://ranzeplay.space",
   },
   output: "export",
   trailingSlash: true,
