@@ -9,12 +9,12 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { notoSans } from "@/app/fonts/sans";
-import { trackEvent } from "@/lib/analytics";
 import type { AppDictionary } from "@/lib/i18n/dictionaries/en-us";
-import { type ThemeSong, themeSongAudioUrl } from "@/models/themeSong";
+import type { ThemeSong } from "@/models/themeSong";
+import { useMusicPlayback } from "./musicPlaybackContext";
 import { NavbarMusicContext } from "./navbarMusicContext";
 
 function timeLabel(seconds: number) {
@@ -39,53 +39,22 @@ export default function MusicPlayer({
     setAvailable(true);
     return () => setAvailable(false);
   }, [mobile, setAvailable]);
-  const audio = useRef<HTMLAudioElement>(null);
-  const playbackReported = useRef(false);
-  const errorReported = useRef(false);
-  const [playing, setPlaying] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const {
+    playing,
+    loading,
+    failed,
+    current,
+    duration,
+    muted,
+    togglePlayback,
+    seek,
+    toggleMuted,
+  } = useMusicPlayback();
   const [coverFailed, setCoverFailed] = useState(false);
-  const [current, setCurrent] = useState(0);
-  const [duration, setDuration] = useState(0);
-  const [muted, setMuted] = useState(false);
   const progress = duration > 0 ? Math.min(100, (current / duration) * 100) : 0;
-  useEffect(() => {
-    const media = audio.current;
-    const breakpoint = window.matchMedia("(min-width: 64rem)");
-    // Stop the previous layout's player when switching between sidebar and inline.
-    const pause = () => media?.pause();
-    breakpoint.addEventListener("change", pause);
-    return () => {
-      breakpoint.removeEventListener("change", pause);
-      media?.pause();
-    };
-  }, []);
   const buttonClass =
     "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2";
-
-  async function togglePlayback() {
-    const media = audio.current;
-    if (!media) return;
-    if (!media.paused) {
-      media.pause();
-      return;
-    }
-    setFailed(false);
-    errorReported.current = false;
-    setLoading(true);
-    try {
-      if (media.error) media.load();
-      await media.play();
-    } catch {
-      if (!errorReported.current) {
-        trackEvent("theme_song_error");
-        errorReported.current = true;
-      }
-      setLoading(false);
-      setFailed(true);
-    }
-  }
+  const controlsClass = "flex w-full min-w-0 items-center gap-2";
 
   const playButton = (
     <button
@@ -130,28 +99,21 @@ export default function MusicPlayer({
         aria-label={labels.seek}
         aria-valuetext={`${timeLabel(current)} / ${timeLabel(duration)}`}
         className="relative block h-5 w-full cursor-pointer opacity-0 disabled:cursor-default"
-        onChange={(event) => {
-          if (audio.current) {
-            audio.current.currentTime = Number(event.target.value);
-            setCurrent(Number(event.target.value));
-          }
-        }}
+        onChange={(event) => seek(Number(event.target.value))}
       />
     </div>
   );
 
   return (
     <section
-      className={`min-w-0 pt-2 dark:border-neutral-800 ${notoSans.className} ${className}`}
+      className={`w-full min-w-0 pt-2 dark:border-neutral-800 ${notoSans.className} ${className}`}
     >
       {mobile &&
         slot &&
         createPortal(
-          <div
-            className={`flex h-10 min-w-0 items-center ${notoSans.className}`}
-          >
+          <div className={`${controlsClass} h-10 ${notoSans.className}`}>
             {playButton}
-            <div className="min-w-0 flex-1 pr-1">
+            <div className="min-w-0 flex-1">
               <p
                 className="truncate text-xs leading-4 text-neutral-800 dark:text-neutral-200"
                 title={`${song.title} - ${song.artist}`}
@@ -209,50 +171,7 @@ export default function MusicPlayer({
           </a>
         )}
       </div>
-      {/* This is an audio-only recording; no caption track is applicable. */}
-      {/* biome-ignore lint/a11y/useMediaCaption: Theme songs are audio-only. */}
-      <audio
-        ref={audio}
-        src={themeSongAudioUrl(song)}
-        preload="none"
-        onPlaying={() => {
-          if (!playbackReported.current) {
-            trackEvent("theme_song_play");
-            playbackReported.current = true;
-          }
-          setPlaying(true);
-          setLoading(false);
-        }}
-        onPause={() => {
-          playbackReported.current = false;
-          setPlaying(false);
-          setLoading(false);
-        }}
-        onWaiting={() => setLoading(true)}
-        onEnded={() => {
-          trackEvent("theme_song_complete");
-          setPlaying(false);
-          setLoading(false);
-        }}
-        onError={() => {
-          if (!errorReported.current) {
-            trackEvent("theme_song_error");
-            errorReported.current = true;
-          }
-          setFailed(true);
-          setLoading(false);
-          setPlaying(false);
-        }}
-        onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)}
-        onDurationChange={(event) =>
-          setDuration(
-            Number.isFinite(event.currentTarget.duration)
-              ? event.currentTarget.duration
-              : 0,
-          )
-        }
-      />
-      <div className="mt-3 flex items-center gap-2">
+      <div className={`mt-3 ${controlsClass}`}>
         {playButton}
         <div className="min-w-0 flex-1">{seekControl}</div>
         <button
@@ -261,12 +180,7 @@ export default function MusicPlayer({
           title={muted ? labels.unmute : labels.mute}
           aria-label={muted ? labels.unmute : labels.mute}
           aria-pressed={muted}
-          onClick={() => {
-            if (audio.current) {
-              audio.current.muted = !muted;
-              setMuted(!muted);
-            }
-          }}
+          onClick={toggleMuted}
         >
           {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
         </button>

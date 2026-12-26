@@ -1,5 +1,5 @@
 import dayjs from "dayjs";
-import { ArrowUp, Calendar, Menu, PencilRuler } from "lucide-react";
+import { ArrowRight, ArrowUp, Calendar, Menu, PencilRuler } from "lucide-react";
 import type { ComponentType } from "react";
 import NotFound from "@/app/not-found";
 import AnalyticsLink from "@/components/analyticsLink";
@@ -145,7 +145,7 @@ export default async function ArticlePage({
       | FrontMatter
       | undefined;
     nextReadingHref = buildLocalePath(locale, year, nextArticle.slug);
-    nextReadingLabel = `${dictionary.articlePage.nextArticleLabel}: ${nextArticleFrontMatter?.title || nextArticle.title}`;
+    nextReadingLabel = nextArticleFrontMatter?.title || nextArticle.title;
   } else {
     const collectionYears = await getCollectionYears();
     const currentYearIndex = collectionYears.indexOf(year);
@@ -252,9 +252,22 @@ export default async function ArticlePage({
                   href={nextReadingHref}
                   source={`${year}/${slug.join("/")}`}
                   destination={nextReadingHref}
-                  className="link-underline font-medium text-neutral-700 transition-colors hover:text-black dark:text-neutral-300 dark:hover:text-white"
+                  aria-label={
+                    nextArticle
+                      ? `${dictionary.articlePage.nextArticleLabel}: ${nextReadingLabel}`
+                      : nextReadingLabel
+                  }
+                  title={nextReadingLabel}
+                  className="inline-flex min-h-11 max-w-full items-center gap-2 font-medium text-neutral-700 transition-colors hover:text-black hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-neutral-300 dark:hover:text-white"
                 >
-                  {nextReadingLabel}
+                  <ArrowRight
+                    size={20}
+                    className="shrink-0"
+                    aria-hidden="true"
+                  />
+                  <span className="min-w-0 wrap-anywhere">
+                    {nextReadingLabel}
+                  </span>
                 </AnalyticsLink>
               ) : (
                 <p className="text-right text-neutral-500 dark:text-neutral-400">
