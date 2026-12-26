@@ -31,6 +31,7 @@ test("runner orders preparation, Next, and successful build finalization", async
   for (const [file, step] of [
     ["generate-responsive-images.ts", "responsive"],
     ["generate-bing-site-auth.ts", "bing"],
+    ["report-unused-assets.ts", "unused-assets"],
   ]) {
     await writeFile(
       path.join(utils, file),
@@ -54,7 +55,7 @@ test("runner orders preparation, Next, and successful build finalization", async
   await run("build");
   assert.equal(
     await readFile(trace, "utf8"),
-    "responsive\nbuild --example\nbing\n",
+    "responsive\nbuild --example\nbing\nunused-assets\n",
   );
   await writeFile(trace, "");
   await run("dev");

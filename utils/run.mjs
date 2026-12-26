@@ -18,4 +18,7 @@ const next = spawnSync(
 );
 if (next.error) throw next.error;
 if (next.status !== 0) process.exit(next.status ?? 1);
-if (command === "build") await import("./generate-bing-site-auth.ts");
+if (command === "build") {
+  await import("./generate-bing-site-auth.ts");
+  await import("./report-unused-assets.ts");
+}
