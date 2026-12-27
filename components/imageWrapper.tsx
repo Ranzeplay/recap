@@ -117,7 +117,7 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
 
   return (
     <>
-      <span className="not-prose flex flex-col items-center self-center w-full gap-y-1.5 sm:gap-y-2 my-4 sm:my-6">
+      <span className="not-prose flex flex-col items-center self-center w-full max-w-[60%] mx-auto indent-0 gap-y-1.5 sm:gap-y-2 my-4 sm:my-6">
         <button
           ref={triggerRef}
           type="button"
@@ -126,7 +126,7 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
           aria-label={
             alt ? `View image fullscreen: ${alt}` : "View image fullscreen"
           }
-          className="relative block max-w-full overflow-hidden rounded-md sm:rounded-lg p-0 border-0 bg-transparent disabled:cursor-default enabled:cursor-zoom-in"
+          className="relative flex justify-center max-w-full overflow-hidden rounded-md sm:rounded-lg p-0 border-0 bg-transparent disabled:cursor-default enabled:cursor-zoom-in"
           style={{ width, minHeight: isLoading && !height ? 160 : undefined }}
           aria-busy={isLoading}
         >
@@ -145,9 +145,10 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
             alt={alt}
             width={width}
             height={height}
-            className={`relative object-contain hover:shadow-md rounded-md sm:rounded-lg max-w-full ${className ?? ""}`}
+            className={`relative object-contain hover:shadow-md rounded-md sm:rounded-lg max-w-full max-h-[50vh] ${className ?? ""}`}
             style={{
               display: "block",
+              width: "auto",
               height: "auto",
               ...style,
             }}
@@ -163,7 +164,7 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
         </button>
         {alt && (
           <span
-            className={`text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 font-sans text-center max-w-xs sm:max-w-md px-2 ${notoSans.className}`}
+            className={`text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 font-sans text-center w-full max-w-full break-words px-2 ${notoSans.className}`}
           >
             {alt}
           </span>

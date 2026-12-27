@@ -249,7 +249,7 @@ export default async function ArticlePage({
             <div className="mt-8 flex justify-end">
               {nextReadingHref ? (
                 <AnalyticsLink
-                  href={nextReadingHref}
+                  href={`${nextReadingHref}#top`}
                   source={`${year}/${slug.join("/")}`}
                   destination={nextReadingHref}
                   aria-label={
