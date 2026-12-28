@@ -17,6 +17,7 @@ import { trackEvent } from "@/lib/analytics";
 import { dayjsLocaleMap, type Locale } from "@/lib/i18n/config";
 import { TimelineMeta } from "@/models/timeline";
 import { timelineEventHref } from "@/utils/timeline-href";
+import { eventsByMonth } from "@/utils/timeline-months";
 import "dayjs/locale/zh-cn";
 
 dayjs.extend(localeData);
@@ -41,17 +42,8 @@ function Scrubber({
   const dropdownRef = useRef<HTMLFieldSetElement>(null);
   const [dropdownPosition, setDropdownPosition] = useState({ left: 0, top: 0 });
 
-  const eventsPerMonth = Array.from({ length: 12 }, (_, i) => {
-    const month = i + 1;
-    const seen = new Set<string>();
-    return timeline.events
-      .filter((e) => e.beginMonth === month)
-      .filter((e) => {
-        if (seen.has(e.title)) return false;
-        seen.add(e.title);
-        return true;
-      }).length;
-  });
+  const monthlyEvents = eventsByMonth(timeline.events);
+  const eventsPerMonth = monthlyEvents.map((events) => events.length);
 
   const maxEvents = Math.max(...eventsPerMonth);
 
@@ -78,16 +70,7 @@ function Scrubber({
       ? (markerX / ref.current.getBoundingClientRect().width) * 100
       : 0;
   const selectedMonth = Math.min(12, Math.floor((percent / 100) * 12) + 1);
-  const eventsInMonth = (() => {
-    const seen = new Set<string>();
-    return timeline.events
-      .filter((e) => e.beginMonth === selectedMonth)
-      .filter((e) => {
-        if (seen.has(e.title)) return false;
-        seen.add(e.title);
-        return true;
-      });
-  })();
+  const eventsInMonth = monthlyEvents[selectedMonth - 1];
   const itemsPerColumn = 4;
   const columns = [] as Array<typeof eventsInMonth>;
   for (let i = 0; i < eventsInMonth.length; i += itemsPerColumn) {
@@ -242,7 +225,7 @@ function Scrubber({
                       closeDialog();
                     }}
                   >
-                    {event.title}
+                    {event.category} · {event.title}
                   </Link>
                 ))}
               </div>
