@@ -44,6 +44,10 @@ for (const filename of [
   "utils/rehype-asset-links.ts",
   "utils/rehype-image-dimensions.ts",
   "utils/responsive-images.ts",
+  "utils/remark-virtual-anchor.ts",
+  "utils/rehype-virtual-anchor.ts",
+  "utils/rehype-exclude-virtual-anchors-from-toc.ts",
+  "utils/rehype-restore-virtual-anchors-after-toc.ts",
   "public/_responsive/manifest.json",
 ]) {
   imageTransformCacheKey.update(readCacheInput(filename));
@@ -77,7 +81,9 @@ const withMDX = createMDX({
       "rehype-slug",
       ["rehype-external-links", { target: "_blank", rel: ["noopener"] }],
       ["rehype-katex", { strict: true, throwOnError: true }],
+      path.resolve("utils/rehype-exclude-virtual-anchors-from-toc.ts"),
       "@stefanprobst/rehype-extract-toc",
+      path.resolve("utils/rehype-restore-virtual-anchors-after-toc.ts"),
       "@stefanprobst/rehype-extract-toc/mdx",
     ],
   },

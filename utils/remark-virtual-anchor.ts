@@ -31,6 +31,7 @@ export default function remarkVirtualAnchor() {
         hProperties: {
           className: ["sr-only"],
           tabIndex: -1,
+          dataVirtualAnchor: "",
         },
       };
     }

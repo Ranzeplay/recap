@@ -39,7 +39,7 @@ export const TableOfContents = ({
 
   useEffect(() => {
     const headings = document.querySelectorAll(
-      "h1[id], h2[id], h3[id], h4[id], h5[id], h6[id]",
+      ".article-content :is(h1, h2, h3, h4, h5, h6)[id]:not([data-virtual-anchor])",
     );
     const headingElements = Array.from(headings) as HTMLElement[];
     const observer = new IntersectionObserver(

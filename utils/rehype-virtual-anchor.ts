@@ -53,6 +53,7 @@ function transformNodes(nodes: Array<VirtualAnchorNode>): void {
         id,
         className: ["sr-only"],
         tabIndex: -1,
+        dataVirtualAnchor: "",
       };
       node.children = [{ type: "text", value: title }];
       continue;
