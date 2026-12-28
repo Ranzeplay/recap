@@ -1,4 +1,4 @@
-import { defaultLocale, isLocale, type Locale } from "./config";
+import { defaultLocale, isLocale, type Locale } from "./config.ts";
 
 type PathSegment = string | number | string[] | undefined | null;
 

@@ -15,8 +15,8 @@ import Link from "next/link";
 import { useLayoutEffect, useRef, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { dayjsLocaleMap, type Locale } from "@/lib/i18n/config";
-import { buildLocalePath } from "@/lib/i18n/routing";
 import { TimelineMeta } from "@/models/timeline";
+import { timelineEventHref } from "@/utils/timeline-href";
 import "dayjs/locale/zh-cn";
 
 dayjs.extend(localeData);
@@ -227,7 +227,12 @@ function Scrubber({
                 {columnEvents.map((event, i) => (
                   <Link
                     key={`${columnIndex.toString()}-${i.toString()}`}
-                    href={`${buildLocalePath(locale, timeline.year, event.slug)}#${event.fragment}`}
+                    href={timelineEventHref(
+                      locale,
+                      timeline.year,
+                      event.slug,
+                      event.fragment,
+                    )}
                     className="block text-xs sm:text-sm text-neutral-600 dark:text-neutral-400 hover:text-neutral-800 dark:hover:text-neutral-200 transition-all hover:underline whitespace-normal break-words w-fit max-w-full"
                     onClick={() => {
                       trackEvent("content_navigation", {
