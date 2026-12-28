@@ -108,7 +108,7 @@ export default function Timeline({
                           }}
                         >
                           {/* Event card */}
-                          <div className="group flex items-start bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl p-3 min-h-16 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-600 duration-200 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                          <div className="group mx-1 flex items-start bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl p-3 min-h-16 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-600 duration-200 hover:shadow-lg hover:-translate-y-0.5 transition-all">
                             <AnalyticsLink
                               href={timelineEventHref(
                                 locale,
