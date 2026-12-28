@@ -68,15 +68,13 @@ const unusedAssets = [...assets]
   .filter((asset) => !usedAssets.has(asset))
   .sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
 
-console.log("\nUnused source assets after build:");
-console.log(
-  `${unusedAssets.length} unused of ${assets.size} source assets (${usedAssets.size} referenced in articles).`,
-);
 if (unusedAssets.length) {
+  console.log("\nUnused source assets after build:");
+  console.log(
+    `${unusedAssets.length} unused of ${assets.size} source assets (${usedAssets.size} referenced in articles).`,
+  );
   for (const asset of unusedAssets)
     console.log(`  content/${asset.replace("/", "/assets/")}`);
-} else {
-  console.log("  None.");
 }
 
 if (missingReferences.size) {
