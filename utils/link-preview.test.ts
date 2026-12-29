@@ -3,58 +3,60 @@ import test from "node:test";
 import { getLinkFavicon, getLinkMetadata } from "./fetch-link-preview.ts";
 import { parseLinkMetadata } from "./link-preview.ts";
 import remarkLinkPreview from "./remark-link-preview.ts";
+import { htmlResponse } from "./test-helpers.ts";
 
-test("extracts decoded Open Graph metadata and falls back to HTML metadata", () => {
-  assert.deepEqual(
-    parseLinkMetadata(
-      '<title>Fallback</title><meta content="A &amp; B" property="og:title"><meta name="description" content="A description"><meta content="OG description" property="og:description">',
-    ),
+for (const [name, html, expected] of [
+  [
+    "Open Graph precedence and entities",
+    '<title>Fallback</title><meta content="A &amp; B" property="og:title"><meta name="description" content="Fallback"><meta content="OG description" property="og:description">',
     { title: "A & B", description: "OG description" },
-  );
-  assert.deepEqual(
-    parseLinkMetadata(
-      '<title>Page title</title><meta content="Text" name="description">',
-    ),
-    {
-      title: "Page title",
-      description: "Text",
-    },
-  );
-  assert.deepEqual(
-    parseLinkMetadata(
-      '<link rel="shortcut icon" href="/favicon.png"><meta property="og:title" content="A title">',
-    ),
+  ],
+  [
+    "HTML fallback",
+    '<title>Page title</title><meta content="Text" name="description">',
+    { title: "Page title", description: "Text" },
+  ],
+  [
+    "shortcut icon",
+    '<link rel="shortcut icon" href="/favicon.png"><meta property="og:title" content="A title">',
     { title: "A title", description: undefined, favicon: "/favicon.png" },
-  );
-});
-
-test("fetches cached metadata and embeds a favicon, with a conventional fallback", async (t) => {
-  const originalFetch = globalThis.fetch;
-  t.after(() => {
-    globalThis.fetch = originalFetch;
+  ],
+] as const) {
+  test(`link metadata parses ${name}`, () => {
+    assert.deepEqual(parseLinkMetadata(html), expected);
   });
+}
+
+test("server previews fall back from a missing icon to favicon.ico", async (t) => {
   const requests: string[] = [];
-  globalThis.fetch = async (input, init) => {
-    const url = String(input);
-    requests.push(url);
-    assert.equal(init?.cache, "force-cache");
-    if (url.endsWith("/article"))
-      return new Response(
-        '<head><meta property="og:title" content="Example"><link rel="icon" href="/missing.png"></head>',
-        { headers: { "content-type": "text/html" } },
-      );
-    if (url.endsWith("/missing.png"))
-      return new Response(null, { status: 404 });
-    if (url.endsWith("/favicon.ico"))
+  t.mock.method(
+    globalThis,
+    "fetch",
+    async (input: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(input);
+      requests.push(url);
+      assert.equal(init?.cache, "force-cache");
+      if (url.endsWith("/article"))
+        return htmlResponse(
+          '<head><meta property="og:title" content="Example"><link rel="icon" href="/missing.png"></head>',
+        );
+      if (url.endsWith("/missing.png"))
+        return new Response(null, { status: 404 });
+      assert.equal(url, "https://example.test/favicon.ico");
       return new Response(new Uint8Array([0, 0, 1, 0]), {
         headers: { "content-type": "image/x-icon" },
       });
-    throw new Error(`Unexpected URL ${url}`);
-  };
+    },
+  );
   const metadata = await getLinkMetadata("https://example.test/article");
-  assert.equal(metadata?.title, "Example");
+  assert.deepEqual(metadata, {
+    title: "Example",
+    description: undefined,
+    favicon: "/missing.png",
+    pageUrl: "https://example.test/article",
+  });
   assert.equal(
-    await getLinkFavicon(metadata?.pageUrl ?? "", metadata?.favicon),
+    await getLinkFavicon(metadata.pageUrl, metadata.favicon),
     "data:image/x-icon;base64,AAABAA==",
   );
   assert.deepEqual(requests, [
@@ -64,60 +66,47 @@ test("fetches cached metadata and embeds a favicon, with a conventional fallback
   ]);
 });
 
-test("converts only standalone external links, preserving images and inline links", () => {
-  const tree = {
-    type: "root",
-    children: [
-      {
-        type: "paragraph",
-        children: [
-          {
-            type: "link",
-            url: "https://example.com",
-            children: [{ type: "text", value: "Example" }],
-          },
-        ],
-      },
-      {
-        type: "paragraph",
-        children: [{ type: "image", url: "https://example.com/image.png" }],
-      },
-      {
-        type: "paragraph",
-        children: [
-          { type: "text", value: "Read " },
-          { type: "link", url: "https://example.com" },
-        ],
-      },
-      { type: "paragraph", children: [{ type: "link", url: "/local" }] },
-    ],
-  };
-  remarkLinkPreview()(tree);
-  assert.equal(tree.children[0].type, "mdxJsxFlowElement");
-  assert.deepEqual(
-    tree.children.slice(1).map((node) => node.type),
-    ["paragraph", "paragraph", "paragraph"],
-  );
+const href = "https://example.com";
+const paragraph = (label = "Example", url = href) => ({
+  type: "paragraph",
+  children: [{ type: "link", url, children: [{ type: "text", value: label }] }],
 });
 
-test("keeps links inline inside lists and other nested content", () => {
-  const paragraph = () => ({
-    type: "paragraph",
-    children: [
+for (const label of ["My title", "", href]) {
+  test(`standalone link cards preserve label ${JSON.stringify(label)}`, () => {
+    const tree = { type: "root", children: [paragraph(label)] };
+    remarkLinkPreview()(tree);
+    assert.deepEqual(tree.children, [
       {
-        type: "link",
-        url: "https://example.com/article",
-        children: [{ type: "text", value: "Article" }],
+        type: "mdxJsxFlowElement",
+        name: "LinkPreview",
+        attributes: [
+          { type: "mdxJsxAttribute", name: "href", value: href },
+          { type: "mdxJsxAttribute", name: "label", value: label },
+        ],
+        children: [],
       },
-    ],
+    ]);
   });
+}
+
+test("link cards preserve images, local links, inline links and nested content", () => {
   const tree = {
     type: "root",
     children: [
+      {
+        type: "paragraph",
+        children: [{ type: "image", url: `${href}/image.png` }],
+      },
+      paragraph("Local", "/local"),
+      {
+        type: "paragraph",
+        children: [{ type: "text", value: "Read " }, ...paragraph().children],
+      },
+      { type: "blockquote", children: [paragraph()] },
       {
         type: "list",
         children: [
-          { type: "listItem", children: [paragraph()] },
           {
             type: "listItem",
             children: [
@@ -130,38 +119,9 @@ test("keeps links inline inside lists and other nested content", () => {
           },
         ],
       },
-      { type: "blockquote", children: [paragraph()] },
     ],
   };
   const original = structuredClone(tree);
   remarkLinkPreview()(tree);
   assert.deepEqual(tree, original);
-});
-
-test("preserves custom block-link titles and leaves empty titles available for metadata", () => {
-  for (const label of ["My title", "", "https://example.com"]) {
-    const tree = {
-      type: "root",
-      children: [
-        {
-          type: "paragraph",
-          children: [
-            {
-              type: "link",
-              url: "https://example.com",
-              children: [{ type: "text", value: label }],
-            },
-          ],
-          attributes: [] as { type: string; name: string; value: string }[],
-        },
-      ],
-    };
-    remarkLinkPreview()(tree);
-    assert.equal(
-      tree.children[0].attributes.find(
-        (attribute) => attribute.name === "label",
-      )?.value,
-      label,
-    );
-  }
 });

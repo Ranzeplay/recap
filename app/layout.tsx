@@ -33,7 +33,7 @@ export default function RootLayout({
       data-scroll-direction="up"
     >
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} isolate min-h-svh overflow-x-clip bg-paper text-neutral-900 antialiased dark:text-neutral-100 print:bg-white`}
       >
         <Script
           id="initial-theme"

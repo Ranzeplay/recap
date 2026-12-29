@@ -1,55 +1,37 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { createPaperLines } from "@/utils/paper-texture";
+import { drawPaperTexture } from "@/utils/paper-texture";
 
 export default function PaperBackground() {
   const background = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const canvas = background.current;
-    const context = canvas?.getContext("2d");
-    if (!canvas || !context) return;
+    if (!canvas) return;
+    const root = document.documentElement;
     let frame = 0;
-    let dark = document.documentElement.classList.contains("dark");
+    let dark = root.classList.contains("dark");
     const render = () => {
       frame = 0;
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-      canvas.width = Math.round(width * ratio);
-      canvas.height = Math.round(height * ratio);
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      context.clearRect(0, 0, width, height);
-      const lines = createPaperLines(width, height);
-      for (const line of lines) {
-        // A dark groove and a shifted highlight give each fiber relief.
-        context.lineWidth = line.weight;
-        context.strokeStyle = dark
-          ? `rgba(0,0,0,${line.opacity * 0.4})`
-          : `rgba(83,91,100,${line.opacity * 0.22})`;
-        context.beginPath();
-        context.moveTo(line.x1 + 0.7, line.y1 + 0.7);
-        context.lineTo(line.x2 + 0.7, line.y2 + 0.7);
-        context.stroke();
-        context.strokeStyle = `rgba(255,255,255,${line.opacity * (dark ? 0.3 : 0.85)})`;
-        context.beginPath();
-        context.moveTo(line.x1, line.y1);
-        context.lineTo(line.x2, line.y2);
-        context.stroke();
-      }
+      drawPaperTexture(canvas, {
+        width: window.innerWidth,
+        height: window.innerHeight,
+        dark,
+        pixelRatio: window.devicePixelRatio || 1,
+      });
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(render);
     };
     const observer = new MutationObserver(() => {
-      const nextDark = document.documentElement.classList.contains("dark");
+      const nextDark = root.classList.contains("dark");
       if (nextDark !== dark) {
         dark = nextDark;
         schedule();
       }
     });
-    observer.observe(document.documentElement, {
+    observer.observe(root, {
       attributes: true,
       attributeFilter: ["class"],
     });
@@ -63,8 +45,11 @@ export default function PaperBackground() {
   }, []);
 
   return (
-    <div className="paper-background" aria-hidden="true">
-      <canvas ref={background} />
+    <div
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 -z-1 bg-paper-texture blur-[2px] print:hidden"
+    >
+      <canvas ref={background} className="block size-full" />
     </div>
   );
 }

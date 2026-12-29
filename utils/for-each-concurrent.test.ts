@@ -4,7 +4,7 @@ import { setImmediate } from "node:timers/promises";
 import { forEachConcurrent } from "./for-each-concurrent.ts";
 
 test("processes every item once with bounded parallelism", async () => {
-  const items = [0, 1, 2, 3, 4];
+  const items = [10, 20, 30, 40, 50];
   const gates = items.map(() => Promise.withResolvers<void>());
   const started: number[] = [];
   const completed: number[] = [];
@@ -12,20 +12,20 @@ test("processes every item once with bounded parallelism", async () => {
   let peak = 0;
 
   const run = forEachConcurrent(items, 2, async (item, index) => {
-    assert.equal(item, index);
+    assert.equal(item, items[index]);
     started.push(item);
     active++;
     peak = Math.max(peak, active);
-    await gates[item].promise;
+    await gates[index].promise;
     completed.push(item);
     active--;
   });
 
-  assert.deepEqual(started, [0, 1]);
+  assert.deepEqual(started, [10, 20]);
   gates[1].resolve();
   await setImmediate();
-  assert.deepEqual(started, [0, 1, 2]);
-  assert.deepEqual(completed, [1]);
+  assert.deepEqual(started, [10, 20, 30]);
+  assert.deepEqual(completed, [20]);
 
   for (const gate of gates) gate.resolve();
   await run;
@@ -60,18 +60,28 @@ test("stops scheduling after failure and waits for active work", async () => {
   assert.deepEqual(started, [0, 1]);
 });
 
-test("accepts empty and small batches and rejects invalid limits", async () => {
-  const visited: string[] = [];
-  const visit = async (item: string) => {
-    visited.push(item);
-  };
-  await forEachConcurrent([], 4, visit);
-  await forEachConcurrent(["only"], 4, visit);
-  assert.deepEqual(visited, ["only"]);
-  for (const limit of [0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
-    await assert.rejects(forEachConcurrent(["invalid"], limit, visit), {
-      name: "RangeError",
-    });
-  }
-  assert.deepEqual(visited, ["only"]);
+test("empty batches never invoke the action", async (t) => {
+  const action = t.mock.fn(async () => {});
+  await forEachConcurrent([], 4, action);
+  assert.equal(action.mock.callCount(), 0);
 });
+
+test("a batch smaller than the concurrency limit runs once", async (t) => {
+  const action = t.mock.fn(async (_item: string, _index: number) => {});
+  await forEachConcurrent(["only"], 4, action);
+  assert.deepEqual(
+    action.mock.calls.map((call) => call.arguments),
+    [["only", 0]],
+  );
+});
+
+for (const limit of [0, -1, 1.5, Number.NaN, Number.POSITIVE_INFINITY]) {
+  test(`invalid concurrency ${limit} rejects before starting work`, async (t) => {
+    const action = t.mock.fn(async () => {});
+    await assert.rejects(
+      forEachConcurrent(["invalid"], limit, action),
+      RangeError,
+    );
+    assert.equal(action.mock.callCount(), 0);
+  });
+}

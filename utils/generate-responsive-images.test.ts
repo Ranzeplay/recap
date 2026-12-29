@@ -1,30 +1,25 @@
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { copyFile, mkdir, mkdtemp, readFile, rm, stat } from "node:fs/promises";
-import os from "node:os";
+import { copyFile, mkdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import sharp from "sharp";
+import { temporaryDirectory, writePng } from "./test-helpers.ts";
 
 const run = promisify(execFile);
 const generator = fileURLToPath(
   new URL("./generate-responsive-images.ts", import.meta.url),
 );
 
-test("image preparation works without public on a fresh checkout", async (t) => {
-  const root = await mkdtemp(path.join(os.tmpdir(), "recap-fresh-images-"));
-  t.after(() => rm(root, { recursive: true, force: true }));
+test("image preparation creates public, discovers authored images and skips generated outputs", async (t) => {
+  const root = await temporaryDirectory(t);
   const assets = path.join(root, "content/2026/assets");
   const publicDir = path.join(root, "public");
   await mkdir(assets, { recursive: true });
   const source = path.join(assets, "source.png");
-  await sharp({
-    create: { width: 8, height: 6, channels: 3, background: "red" },
-  })
-    .png()
-    .toFile(source);
+  await writePng(source);
   await assert.rejects(stat(publicDir), { code: "ENOENT" });
 
   await run(process.execPath, [generator], { cwd: root });
@@ -33,8 +28,7 @@ test("image preparation works without public on a fresh checkout", async (t) => 
   assert.deepEqual(Object.keys(manifest), ["content/2026/assets/source.png"]);
   const variant = manifest["content/2026/assets/source.png"].variants[0];
   const image = await sharp(path.join(publicDir, variant.url)).metadata();
-  assert.equal(image.format, "webp");
-  assert.deepEqual([image.width, image.height], [8, 6]);
+  assert.deepEqual([image.format, image.width, image.height], ["webp", 8, 6]);
 
   // Subsequent builds still discover authored public assets and skip outputs.
   await copyFile(source, path.join(publicDir, "cover.png"));

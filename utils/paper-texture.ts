@@ -103,3 +103,41 @@ export function createPaperLines(width: number, height: number): PaperLine[] {
   }
   return lines;
 }
+
+interface PaperTextureOptions {
+  width: number;
+  height: number;
+  dark: boolean;
+  pixelRatio?: number;
+}
+
+/** Draw in CSS pixels, capping resolution to keep the decorative layer light. */
+export function drawPaperTexture(
+  canvas: HTMLCanvasElement,
+  { width, height, dark, pixelRatio = 1 }: PaperTextureOptions,
+) {
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  const ratio = Math.min(pixelRatio, 1.5);
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  context.setTransform(ratio, 0, 0, ratio, 0, 0);
+  context.clearRect(0, 0, width, height);
+  const lines = createPaperLines(width, height);
+  for (const line of lines) {
+    // A dark groove and a shifted highlight give each fiber relief.
+    context.lineWidth = line.weight;
+    context.strokeStyle = dark
+      ? `rgba(0,0,0,${line.opacity * 0.4})`
+      : `rgba(83,91,100,${line.opacity * 0.22})`;
+    context.beginPath();
+    context.moveTo(line.x1 + 0.7, line.y1 + 0.7);
+    context.lineTo(line.x2 + 0.7, line.y2 + 0.7);
+    context.stroke();
+    context.strokeStyle = `rgba(255,255,255,${line.opacity * (dark ? 0.3 : 0.85)})`;
+    context.beginPath();
+    context.moveTo(line.x1, line.y1);
+    context.lineTo(line.x2, line.y2);
+    context.stroke();
+  }
+}

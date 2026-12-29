@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import test from "node:test";
 import type { Toc } from "@stefanprobst/rehype-extract-toc";
+import { defaultTreeAdapter, parseFragment } from "parse5";
 import * as jsxRuntime from "react/jsx-runtime";
 import { renderToStaticMarkup } from "react-dom/server";
 import rehypeExcludeVirtualAnchorsFromToc, {
@@ -39,14 +40,26 @@ async function render(source: string) {
     ...jsxRuntime,
     baseUrl: import.meta.url,
   });
+  const headings = parseFragment(renderToStaticMarkup(result.default({})))
+    .childNodes.filter(defaultTreeAdapter.isElementNode)
+    .filter((node) => /^h[1-6]$/.test(node.tagName))
+    .map((node) => ({
+      tagName: node.tagName,
+      attributes: Object.fromEntries(
+        node.attrs.map(({ name, value }) => [name, value]),
+      ),
+      text: node.childNodes
+        .map((child) => ("value" in child ? child.value : ""))
+        .join(""),
+    }));
   return {
     toc: result.tableOfContents as Toc,
-    html: renderToStaticMarkup(result.default({})),
+    headings,
   };
 }
 
 test("both virtual anchor syntaxes are excluded while their IDs remain linkable", async () => {
-  const { toc, html } = await render(`
+  const { toc, headings } = await render(`
 # Main
 
 ^## Invisible
@@ -77,18 +90,30 @@ test("both virtual anchor syntaxes are excluded while their IDs remain linkable"
       ],
     },
   ]);
-  assert.match(
-    html,
-    /<h2[^>]*data-virtual-anchor=""[^>]*id="invisible"[^>]*>Invisible<\/h2>/,
-  );
-  assert.match(
-    html,
-    /<h2[^>]*id="custom-anchor"[^>]*data-virtual-anchor=""[^>]*>Custom anchor<\/h2>/,
+  const hidden = {
+    class: "sr-only",
+    tabindex: "-1",
+    "data-virtual-anchor": "",
+  };
+  assert.deepEqual(
+    headings.filter((heading) => "data-virtual-anchor" in heading.attributes),
+    [
+      {
+        tagName: "h2",
+        text: "Invisible",
+        attributes: { ...hidden, id: "invisible" },
+      },
+      {
+        tagName: "h2",
+        text: "Custom anchor",
+        attributes: { ...hidden, id: "custom-anchor" },
+      },
+    ],
   );
 });
 
 test("virtual headings retain slug uniqueness and visible duplicate headings remain in the TOC", async () => {
-  const { toc, html } = await render(`
+  const { toc, headings } = await render(`
 ^## Repeated
 
 ## Repeated
@@ -105,13 +130,26 @@ test("virtual headings retain slug uniqueness and visible duplicate headings rem
       children: [{ depth: 3, value: "Repeated", id: "repeated-3" }],
     },
   ]);
-  for (const id of ["repeated", "repeated-1", "repeated-2", "repeated-3"])
-    assert.match(html, new RegExp(`id="${id}"`));
-});
-
-test("invalid explicit anchors still produce a build error", async () => {
-  await assert.rejects(
-    render('<VirtualAnchor id="missing-title" />'),
-    /requires non-empty/,
+  assert.deepEqual(
+    headings.map(({ attributes }) => [
+      attributes.id,
+      "data-virtual-anchor" in attributes,
+    ]),
+    [
+      ["repeated", true],
+      ["repeated-1", false],
+      ["repeated-2", true],
+      ["repeated-3", false],
+    ],
   );
 });
+
+for (const source of [
+  '<VirtualAnchor id="missing-title" />',
+  '<VirtualAnchor title="Missing ID" />',
+  '<VirtualAnchor id="" title="Empty ID" />',
+]) {
+  test(`invalid anchor rejects ${source}`, async () => {
+    await assert.rejects(render(source), /requires non-empty/);
+  });
+}

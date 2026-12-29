@@ -22,7 +22,7 @@ export const Footer = ({
 
   return (
     <footer
-      className={`paper-footer py-4 sm:py-5 flex flex-col md:flex-row gap-2 items-center md:items-baseline justify-between px-4 sm:px-6 md:px-12 text-neutral-800 dark:text-neutral-200 mt-auto ${inter.className}`}
+      className={`border-t border-paper-edge bg-paper py-4 sm:py-5 flex flex-col md:flex-row gap-2 items-center md:items-baseline justify-between px-4 sm:px-6 md:px-12 text-neutral-800 dark:text-neutral-200 mt-auto ${inter.className}`}
     >
       <p className="text-sm sm:text-base text-center md:text-left flex flex-wrap justify-center md:justify-start items-center gap-x-1.5 gap-y-1 leading-relaxed min-w-0">
         <Copyright size={16} className="shrink-0" />

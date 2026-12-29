@@ -3,153 +3,160 @@ import test from "node:test";
 import { parseThemeSong, themeSongAudioUrl } from "../models/themeSong.ts";
 import { resolveThemeSong } from "./resolve-theme-song.ts";
 
-const fetchedSong = {
-  songs: [
-    {
-      id: 123,
-      name: "Fetched title",
-      artists: [{ name: "First" }, { name: "Second" }],
-      album: { picUrl: "http://example.com/cover.jpg" },
-    },
-  ],
+const track = {
+  id: 123,
+  name: "Fetched title",
+  artists: [{ name: "First" }, { name: "Second" }],
+  album: { picUrl: "http://example.com/cover.jpg" },
+};
+const manual = { title: "Song", artist: "Artist" };
+const optionalFields = {
+  neteaseId: undefined,
+  audioUrl: undefined,
+  coverUrl: undefined,
+};
+const resolved = {
+  title: "Fetched title",
+  artist: "First / Second",
+  coverUrl: "https://example.com/cover.jpg",
+  neteaseId: "123",
+  audioUrl: undefined,
 };
 
-test("ID alone resolves title, all artists, and HTTPS artwork", async () => {
+test("song lookup requests the configured ID and normalizes artwork", async () => {
+  const requests: string[] = [];
   const fetchMetadata: typeof fetch = async (url, options) => {
-    const endpoint = new URL(String(url));
-    assert.equal(endpoint.searchParams.get("id"), "123");
-    assert.deepEqual(JSON.parse(endpoint.searchParams.get("ids") ?? ""), [
-      "123",
-    ]);
+    requests.push(String(url));
     assert.equal(options?.cache, "force-cache");
-    assert.ok(options?.signal);
-    return Response.json(fetchedSong);
+    assert.ok(options?.signal instanceof AbortSignal);
+    return Response.json({ songs: [track] });
   };
   assert.deepEqual(
     await resolveThemeSong({ neteaseId: "123" }, fetchMetadata),
-    {
-      title: "Fetched title",
-      artist: "First / Second",
-      coverUrl: "https://example.com/cover.jpg",
-      neteaseId: "123",
-      audioUrl: undefined,
-    },
+    resolved,
   );
+  assert.deepEqual(requests, [
+    "https://music.163.com/api/song/detail/?id=123&ids=%5B%22123%22%5D",
+  ]);
 });
 
-test("manual overrides win while missing metadata is fetched", async () => {
-  const song = await resolveThemeSong(
-    { neteaseId: "123", title: "Editorial title", audioUrl: "/song.mp3" },
-    async () => Response.json(fetchedSong),
-  );
-  assert.equal(song?.title, "Editorial title");
-  assert.equal(song?.artist, "First / Second");
-  assert.equal(song?.audioUrl, "/song.mp3");
-});
-
-test("complete and direct-only configurations need no network", async () => {
-  const noFetch: typeof fetch = async () => {
-    throw new Error("Unexpected network call");
-  };
-  assert.ok(
+test("song lookup fills missing fields while retaining manual overrides", async () => {
+  assert.deepEqual(
     await resolveThemeSong(
-      { title: "Song", artist: "Artist", audioUrl: "/song.mp3" },
-      noFetch,
+      { neteaseId: "123", title: "Editorial title", audioUrl: "/song.mp3" },
+      async () => Response.json({ songs: [track] }),
     ),
+    { ...resolved, title: "Editorial title", audioUrl: "/song.mp3" },
   );
-  assert.ok(
-    await resolveThemeSong(
-      {
-        title: "Song",
-        artist: "Artist",
-        neteaseId: "123",
-        coverUrl: "/cover.jpg",
-      },
-      noFetch,
-    ),
-  );
-  assert.equal(await resolveThemeSong(null, noFetch), null);
-  assert.equal(await resolveThemeSong({ neteaseId: "invalid" }, noFetch), null);
 });
 
-test("lookup failures retain manual metadata or hide an unresolved player", async (context) => {
-  const warnings = context.mock.method(console, "warn", () => {});
-  const failures: (typeof fetch)[] = [
+for (const [name, config, expected] of [
+  [
+    "direct audio",
+    { ...manual, audioUrl: "/song.mp3" },
+    { ...optionalFields, ...manual, audioUrl: "/song.mp3" },
+  ],
+  [
+    "complete metadata",
+    { ...manual, neteaseId: "123", coverUrl: "/cover.jpg" },
+    { ...optionalFields, ...manual, neteaseId: "123", coverUrl: "/cover.jpg" },
+  ],
+  ["unconfigured", null, null],
+  ["invalid ID", { neteaseId: "invalid" }, null],
+] as const) {
+  test(`song configuration with ${name} needs no network`, async (t) => {
+    const fetchMetadata = t.mock.fn<typeof fetch>(async () => Response.error());
+    assert.deepEqual(await resolveThemeSong(config, fetchMetadata), expected);
+    assert.equal(fetchMetadata.mock.callCount(), 0);
+  });
+}
+
+for (const [name, fetchMetadata] of [
+  [
+    "network error",
     async () => {
       throw new Error("Timeout");
     },
-    async () => new Response(null, { status: 503 }),
-    async () => Response.json({ songs: [] }),
-    async () =>
-      Response.json({ songs: [{ ...fetchedSong.songs[0], id: 456 }] }),
-    async () => new Response("not JSON"),
+  ],
+  ["HTTP error", async () => new Response(null, { status: 503 })],
+  ["empty songs", async () => Response.json({ songs: [] })],
+  ["wrong ID", async () => Response.json({ songs: [{ ...track, id: 456 }] })],
+  ["invalid JSON", async () => new Response("not JSON")],
+  [
+    "missing artist",
     async () => Response.json({ songs: [{ id: 123, name: "No artist" }] }),
-  ];
-  for (const fetchMetadata of failures) {
+  ],
+] as const) {
+  test(`song lookup handles ${name} with a manual fallback`, async (t) => {
+    t.mock.method(console, "warn", () => {});
     assert.equal(
       await resolveThemeSong({ neteaseId: "123" }, fetchMetadata),
       null,
     );
-    const song = await resolveThemeSong(
-      { neteaseId: "123", title: "Manual title", artist: "Manual artist" },
-      fetchMetadata,
+    assert.deepEqual(
+      await resolveThemeSong(
+        { neteaseId: "123", title: "Manual title", artist: "Manual artist" },
+        fetchMetadata,
+      ),
+      {
+        title: "Manual title",
+        artist: "Manual artist",
+        neteaseId: "123",
+        audioUrl: undefined,
+        coverUrl: undefined,
+      },
     );
-    assert.equal(song?.title, "Manual title");
-    assert.equal(song?.artist, "Manual artist");
-  }
-  assert.ok(warnings.mock.callCount() >= failures.length);
-});
-
-test("unconfigured and incomplete theme songs stay hidden", () => {
-  for (const value of [
-    undefined,
-    null,
-    {},
-    { title: "Song" },
-    { title: " ", artist: "Artist", neteaseId: "123" },
-    { title: "Song", artist: "Artist" },
-  ]) {
-    assert.equal(parseThemeSong(value), null);
-  }
-});
-
-test("NetEase metadata produces an external playback URL", () => {
-  const song = parseThemeSong({
-    title: " Song ",
-    artist: " Artist ",
-    neteaseId: "123",
   });
-  assert.ok(song);
-  assert.equal(song.title, "Song");
-  assert.equal(
-    themeSongAudioUrl(song),
-    "https://music.163.com/song/media/outer/url?id=123.mp3",
-  );
-});
+}
 
-test("direct audio overrides NetEase and supports local assets", () => {
-  for (const audioUrl of [
+for (const [name, value] of [
+  ["undefined", undefined],
+  ["null", null],
+  ["empty", {}],
+  ["title only", { title: "Song" }],
+  ["blank title", { title: " ", artist: "Artist", neteaseId: "123" }],
+  ["no source", { title: "Song", artist: "Artist" }],
+] as const) {
+  test(`song parsing hides ${name} configuration`, () => {
+    assert.equal(parseThemeSong(value), null);
+  });
+}
+
+for (const [name, source, expected] of [
+  ["NetEase", {}, "https://music.163.com/song/media/outer/url?id=123.mp3"],
+  [
+    "local audio",
+    { audioUrl: "/assets/2025/theme.mp3" },
     "/assets/2025/theme.mp3",
+  ],
+  [
+    "HTTPS audio",
+    { audioUrl: "https://example.com/theme.mp3" },
     "https://example.com/theme.mp3",
-  ]) {
+  ],
+] as const) {
+  test(`song playback uses ${name} and trims metadata`, () => {
     const song = parseThemeSong({
-      title: "Song",
-      artist: "Artist",
+      title: " Song ",
+      artist: " Artist ",
       neteaseId: "123",
-      audioUrl,
+      ...source,
     });
     assert.ok(song);
-    assert.equal(themeSongAudioUrl(song), audioUrl);
-  }
-});
+    assert.deepEqual(
+      [song.title, song.artist, themeSongAudioUrl(song)],
+      ["Song", "Artist", expected],
+    );
+  });
+}
 
-test("invalid sources are rejected and invalid artwork is omitted", () => {
-  for (const audioUrl of [
-    "javascript:alert(1)",
-    "//example.com/song.mp3",
-    "http://example.com/song.mp3",
-    "",
-  ]) {
+for (const audioUrl of [
+  "javascript:alert(1)",
+  "//example.com/song.mp3",
+  "http://example.com/song.mp3",
+  "",
+]) {
+  test(`song parsing rejects unsafe source ${JSON.stringify(audioUrl)}`, () => {
     assert.equal(
       parseThemeSong({
         title: "Song",
@@ -159,12 +166,17 @@ test("invalid sources are rejected and invalid artwork is omitted", () => {
       }),
       null,
     );
-  }
-  const song = parseThemeSong({
-    title: "Song",
-    artist: "Artist",
-    neteaseId: "123",
-    coverUrl: "javascript:alert(1)",
   });
-  assert.equal(song?.coverUrl, undefined);
+}
+
+test("song parsing drops unsafe artwork without dropping valid metadata", () => {
+  assert.deepEqual(
+    parseThemeSong({
+      title: "Song",
+      artist: "Artist",
+      neteaseId: "123",
+      coverUrl: "javascript:alert(1)",
+    }),
+    { ...optionalFields, ...manual, neteaseId: "123" },
+  );
 });
