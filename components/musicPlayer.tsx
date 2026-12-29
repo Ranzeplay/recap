@@ -81,7 +81,7 @@ export default function MusicPlayer({
   const [coverFailed, setCoverFailed] = useState(false);
   const progress = duration > 0 ? Math.min(100, (current / duration) * 100) : 0;
   const buttonClass =
-    "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2";
+    "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center text-neutral-500 transition-colors hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2";
   const controlsClass = "flex w-full min-w-0 items-center gap-2";
 
   const playButton = (

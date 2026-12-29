@@ -30,7 +30,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setThemeState] = useState<Theme>("system");
 
   useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
+    let storedTheme: string | null = null;
+    try {
+      storedTheme = localStorage.getItem("theme");
+    } catch {
+      // Privacy settings can block storage; system theme still works.
+    }
     const initialTheme: Theme =
       storedTheme === "light" ||
       storedTheme === "dark" ||
@@ -56,8 +61,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   const setTheme = (nextTheme: Theme) => {
     setThemeState(nextTheme);
-    localStorage.setItem("theme", nextTheme);
     applyTheme(nextTheme);
+    try {
+      localStorage.setItem("theme", nextTheme);
+    } catch {
+      // Keep the theme usable even when this preference cannot be saved.
+    }
   };
 
   return (

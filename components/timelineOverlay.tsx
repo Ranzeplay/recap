@@ -53,7 +53,7 @@ function Scrubber({
       const end = ((i + 1) / 12) * 100;
       const intensity = maxEvents > 0 ? count / maxEvents : 0;
       const opacity = 0.05 + intensity * 0.3; // from 0.05 to 0.35
-      const color = `rgba(0,0,0,${opacity})`;
+      const color = `color-mix(in srgb, var(--color-timeline-density) ${opacity * 100}%, transparent)`;
       return `${color} ${start}% ${end}%`;
     })
     .join(", ");
@@ -122,7 +122,7 @@ function Scrubber({
   return (
     <div
       ref={ref}
-      className="w-[85vw] sm:w-[75vw] h-5 sm:h-6 rounded-md relative cursor-crosshair touch-none"
+      className="w-[85vw] sm:w-[75vw] h-5 sm:h-6 rounded-md relative cursor-crosshair touch-none bg-neutral-200 dark:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
       role="slider"
       aria-label={ariaLabel}
       aria-valuemin={0}
@@ -130,7 +130,6 @@ function Scrubber({
       aria-valuenow={Math.round(percent)}
       tabIndex={0}
       style={{
-        backgroundColor: "#e5e5e5",
         backgroundImage: `linear-gradient(to right, ${backgroundStops})`,
       }}
       onClick={(e) => {
@@ -168,15 +167,8 @@ function Scrubber({
     >
       <div
         aria-hidden
-        className="__slice_marker__"
+        className="__slice_marker__ absolute inset-y-0 w-0.5 -translate-x-1/2 pointer-events-none bg-black/85 dark:bg-neutral-100/85"
         style={{
-          position: "absolute",
-          top: 0,
-          bottom: 0,
-          width: 2,
-          background: "rgba(0,0,0,0.85)",
-          transform: "translateX(-50%)",
-          pointerEvents: "none",
           display: visible && markerX != null ? "block" : "none",
           left: markerX != null ? `${markerX}px` : undefined,
         }}

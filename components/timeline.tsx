@@ -30,12 +30,12 @@ export default function Timeline({
         {/* Category labels - fixed on left, doesn't scroll */}
         <div className="w-20 sm:w-28 md:w-32 shrink-0 z-100 bg-neutral-100/40 dark:bg-neutral-900/40 backdrop-blur-lg">
           {/* Spacer for month header row */}
-          <div className="h-10 sm:h-12 border-b border-neutral-300 dark:border-neutral-700" />
+          <div className="h-10 sm:h-12 border-b border-neutral-300 dark:border-neutral-600" />
           {categoryRowInfo.map(({ category, events }) => (
             <div
               key={category}
               data-timeline-label
-              className="flex items-center border-b border-neutral-300 dark:border-neutral-700"
+              className="flex items-center border-b border-neutral-300 dark:border-neutral-600"
               style={{ height: `${Math.max(1, events.length) * 100}px` }}
             >
               <span className="px-2 sm:px-3 py-1 font-semibold tracking-wider text-xs sm:text-sm line-clamp-2">
@@ -53,7 +53,7 @@ export default function Timeline({
           <div className="w-max pr-48">
             <div className="min-w-[500vw] sm:min-w-[400vw] md:min-w-[300vw] relative">
               {/* Month markers at top */}
-              <div className="h-10 sm:h-12 relative border-b border-neutral-300 dark:border-neutral-700">
+              <div className="h-10 sm:h-12 relative border-b border-neutral-300 dark:border-neutral-600">
                 {dayjs.months().map((month, i) => (
                   <div
                     key={month}
@@ -73,7 +73,7 @@ export default function Timeline({
                 {dayjs.months().map((month, i) => (
                   <div
                     key={month}
-                    className="absolute top-0 bottom-0 border-l border-neutral-300 dark:border-neutral-700 border-dashed"
+                    className="absolute top-0 bottom-0 border-l border-neutral-300 dark:border-neutral-600 border-dashed"
                     style={{ left: `${(i / 12) * 100}%` }}
                   />
                 ))}
@@ -85,7 +85,7 @@ export default function Timeline({
                   <div
                     key={category}
                     data-timeline-category
-                    className="relative border-b border-neutral-200 dark:border-neutral-800"
+                    className="relative border-b border-neutral-200 dark:border-neutral-600"
                     style={{ height: `${Math.max(1, events.length) * 100}px` }}
                   >
                     {/* Events */}
@@ -108,7 +108,7 @@ export default function Timeline({
                           }}
                         >
                           {/* Event card */}
-                          <div className="group mx-1 flex items-start bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 rounded-xl p-3 min-h-16 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-600 duration-200 hover:shadow-lg hover:-translate-y-0.5 transition-all">
+                          <div className="group mx-1 flex items-start bg-white dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-600 rounded-xl p-3 min-h-16 shadow-sm hover:border-neutral-300 dark:hover:border-neutral-500 duration-200 hover:shadow-lg hover:-translate-y-0.5 transition-all">
                             <AnalyticsLink
                               href={timelineEventHref(
                                 locale,
@@ -118,7 +118,7 @@ export default function Timeline({
                               )}
                               source="timeline"
                               destination={`${timeline.year}/${event.slug}`}
-                              className="sticky left-3 block w-fit min-w-0 text-neutral-800 dark:text-neutral-200 text-sm leading-snug group-hover:text-neutral-900 dark:group-hover:text-white hover:underline whitespace-normal wrap-anywhere"
+                              className="sticky left-3 block w-fit min-w-0 text-neutral-800 dark:text-neutral-200 text-sm leading-snug group-hover:text-neutral-900 dark:group-hover:text-neutral-100 hover:underline whitespace-normal wrap-anywhere"
                               style={{
                                 maxWidth: "min(100%, calc(100cqw - 1.5rem))",
                               }}

@@ -57,7 +57,7 @@ export default function FontReadyGate() {
       <div className="font-loading-navigation h-12 sm:h-14 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900 px-3 sm:px-4 md:px-6 flex items-center">
         <div className="image-skeleton h-6 w-40 rounded" />
       </div>
-      <div className="font-loading-page bg-white dark:bg-neutral-950">
+      <div className="font-loading-page bg-white dark:bg-paper">
         <div className="max-w-4xl mx-auto px-6 pt-16 space-y-6">
           <div className="image-skeleton h-12 w-2/3 rounded" />
           <div className="image-skeleton h-4 w-1/3 rounded" />

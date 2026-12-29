@@ -38,7 +38,7 @@ export default function RootLayout({
         <Script
           id="initial-theme"
           strategy="beforeInteractive"
-        >{`try { var theme = localStorage.getItem('theme'); var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.classList.toggle('dark', dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; } catch (_) {}`}</Script>
+        >{`try { var theme; try { theme = localStorage.getItem('theme'); } catch (_) {} var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches); document.documentElement.classList.toggle('dark', dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; } catch (_) {}`}</Script>
         <noscript>
           <style>{`.font-content, .font-navigation { visibility: visible !important; } .font-loading-shell { display: none !important; }`}</style>
         </noscript>

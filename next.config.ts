@@ -76,6 +76,14 @@ const withMDX = createMDX({
             light: "vitesse-light",
             dark: "vitesse-dark",
           },
+          colorReplacements: {
+            "vitesse-dark": {
+              "#121212": "#302b23",
+              "#dbd7caee": "#ecddca",
+              "#666666": "#a7957d",
+              "#758575dd": "#c6b59f",
+            },
+          },
         },
       ],
       "rehype-slug",

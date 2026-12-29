@@ -29,7 +29,7 @@ export function LinkPreviewContent({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="not-prose group my-6 flex items-start gap-4 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 text-neutral-900 no-underline transition-colors hover:border-neutral-400 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5 dark:border-neutral-800 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:border-neutral-600 dark:hover:bg-neutral-800"
+      className="not-prose group my-6 flex items-start gap-4 rounded-xl border border-neutral-200 bg-neutral-50/70 p-4 text-neutral-900 no-underline transition-colors hover:border-neutral-400 hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 sm:p-5 dark:border-neutral-700 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:border-neutral-600 dark:hover:bg-neutral-800"
     >
       <span className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-lg bg-white text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">
         {favicon ? (

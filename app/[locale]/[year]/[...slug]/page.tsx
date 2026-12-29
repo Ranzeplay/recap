@@ -212,7 +212,7 @@ export default async function ArticlePage({
                   >
                     <PencilRuler className="translate-y-1 shrink-0 w-4 h-4 sm:w-5 sm:h-5" />
                     <div className="flex flex-col gap-y-1.5 sm:gap-y-2 min-w-0">
-                      <h4 className="text-neutral-800 dark:text-neutral-200 group-hover/description:text-neutral-950 dark:group-hover/description:text-white transition-all duration-200 text-sm sm:text-base font-medium">
+                      <h4 className="text-neutral-800 dark:text-neutral-200 group-hover/description:text-neutral-950 dark:group-hover/description:text-neutral-100 transition-all duration-200 text-sm sm:text-base font-medium">
                         {dictionary.articlePage.descriptionLabel}
                       </h4>
                       <p className="text-neutral-500 dark:text-neutral-400 group-hover/description:text-neutral-800 dark:group-hover/description:text-neutral-200 transition-all duration-200 text-sm sm:text-base wrap-break-word">
@@ -221,7 +221,7 @@ export default async function ArticlePage({
                     </div>
                   </div>
                 ) : (
-                  <span className="border-2 border-gray-300 dark:border-gray-500" />
+                  <span className="border-2 border-gray-300 dark:border-neutral-500" />
                 )}
               </div>
             )}
@@ -239,7 +239,7 @@ export default async function ArticlePage({
               )}
               <article
                 lang="zh-CN"
-                className={`article-content prose prose-neutral dark:prose-invert max-w-none *:[p]:indent-8 dark:*:[p]:text-neutral-100 ${notoSerif.className} ${notoSerif.variable}`}
+                className={`article-content prose prose-neutral max-w-none *:[p]:indent-8 ${notoSerif.className} ${notoSerif.variable}`}
                 style={{ fontFamily: notoSerif.style.fontFamily }}
               >
                 {Content && <Content />}
@@ -258,7 +258,7 @@ export default async function ArticlePage({
                       : nextReadingLabel
                   }
                   title={nextReadingLabel}
-                  className="inline-flex min-h-11 max-w-full items-center gap-2 font-medium text-neutral-700 transition-colors hover:text-black hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-neutral-300 dark:hover:text-white"
+                  className="inline-flex min-h-11 max-w-full items-center gap-2 font-medium text-neutral-700 transition-colors hover:text-black hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-neutral-300 dark:hover:text-neutral-100"
                 >
                   <ArrowRight
                     size={20}
@@ -342,7 +342,7 @@ export default async function ArticlePage({
       <div className="fixed bottom-6 right-4 sm:bottom-8 sm:right-8 lg:hidden inline-flex flex-col gap-y-2 z-50 safe-area-inset-bottom">
         <ReturnToTop
           thresholdPercentage={15}
-          className="shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 transition-colors cursor-pointer"
+          className="shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700 transition-colors cursor-pointer"
           ariaLabel={dictionary.toc.backToTopLabel}
         >
           <ArrowUp size={16} />
@@ -350,7 +350,7 @@ export default async function ArticlePage({
         {collectionTimeline && collectionTimeline.events.length > 0 && (
           <TimelineOverlay
             timelineEnc={JSON.stringify(collectionTimeline)}
-            className="shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 transition-colors cursor-pointer"
+            className="shadow-md bg-black text-white rounded-full p-3 hover:bg-gray-800 dark:bg-neutral-800 dark:text-neutral-100 dark:hover:bg-neutral-700 transition-colors cursor-pointer"
             locale={locale}
             labels={dictionary.timelineOverlay}
             ariaLabel={dictionary.timelineOverlay.buttonLabel}

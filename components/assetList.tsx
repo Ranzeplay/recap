@@ -56,11 +56,11 @@ export default function AssetList({
                 href={`/assets/${encodeURIComponent(year)}/${encodeURIComponent(filename)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex min-w-0 items-center gap-3 py-3 text-neutral-700 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-neutral-300 dark:hover:text-white"
+                className="group flex min-w-0 items-center gap-3 py-3 text-neutral-700 transition-colors hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-neutral-300 dark:hover:text-neutral-100"
               >
                 <Icon
                   size={20}
-                  className="shrink-0 text-neutral-500"
+                  className="shrink-0 text-neutral-500 dark:text-neutral-400"
                   aria-hidden="true"
                 />
                 <span className="min-w-0 flex-1 break-all text-sm">
@@ -85,7 +85,7 @@ export default function AssetList({
           type="button"
           aria-expanded={expanded}
           onClick={() => setExpanded(!expanded)}
-          className="mt-4 cursor-pointer text-sm underline underline-offset-4 hover:text-neutral-500"
+          className="mt-4 cursor-pointer text-sm underline underline-offset-4 hover:text-neutral-500 dark:text-neutral-300 dark:hover:text-neutral-100"
         >
           {expanded ? labels.showLess : `${labels.viewAll} (${assets.length})`}
         </button>

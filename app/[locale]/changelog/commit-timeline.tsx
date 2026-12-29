@@ -83,13 +83,13 @@ export default function CommitTimeline({
     <>
       <ol
         aria-label={labels.historyLabel}
-        className="ml-2 border-l border-neutral-200 dark:border-neutral-800"
+        className="ml-2 border-l border-neutral-300 dark:border-neutral-600"
       >
         {commits.map((commit) => (
           <li key={commit.id} className="relative pb-10 pl-7 last:pb-2 sm:pl-9">
             <span
               aria-hidden="true"
-              className="absolute -left-1 top-2 size-2 rounded-full bg-neutral-400 ring-4 ring-white dark:bg-neutral-500 dark:ring-neutral-950"
+              className="absolute -left-1 top-2 size-2 rounded-full bg-neutral-500 ring-4 ring-paper dark:bg-neutral-400"
             />
             <div className="flex flex-wrap items-baseline gap-x-3 font-mono text-xs leading-6 text-neutral-500 dark:text-neutral-400">
               <time dateTime={commit.time}>
@@ -107,12 +107,12 @@ export default function CommitTimeline({
         <p className="text-neutral-500 dark:text-neutral-400">{labels.empty}</p>
       )}
       {hasMore && (
-        <div className="mt-10 pl-9 sm:pl-11">
+        <div className="mt-8">
           <button
             type="button"
             onClick={loadOlder}
             disabled={loading}
-            className="rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium transition-colors hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60 dark:border-neutral-700 dark:hover:bg-neutral-900"
+            className="link-underline inline-flex min-h-11 cursor-pointer items-center text-left text-sm text-neutral-600 transition-colors hover:text-neutral-900 focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60 dark:text-neutral-400 dark:hover:text-neutral-100"
           >
             {loading ? labels.loading : error ? labels.retry : labels.loadOlder}
           </button>

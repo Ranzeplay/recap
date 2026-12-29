@@ -174,7 +174,7 @@ export const Navbar = ({
           <div className="flex grow items-center md:gap-x-5 w-full min-w-0 translate-y-0.5 text-sm">
             <Link
               href={homeHref}
-              className={`font-semibold font-serif text-xl text-black dark:text-white mr-4 transition-transform duration-200 hover:scale-105 ${showMusic ? "max-lg:hidden" : ""}`}
+              className={`font-semibold font-serif text-xl text-black dark:text-neutral-100 mr-4 transition-transform duration-200 hover:scale-105 ${showMusic ? "max-lg:hidden" : ""}`}
             >
               {brandShort}
             </Link>
@@ -255,7 +255,7 @@ export const Navbar = ({
                 <div className="min-w-0 overflow-hidden">
                   <button
                     type="button"
-                    className="lg:hidden inline-flex size-11 shrink-0 cursor-pointer items-center justify-center text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white"
+                    className="lg:hidden inline-flex size-11 shrink-0 cursor-pointer items-center justify-center text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-100"
                     aria-label={
                       showMusic ? labels.closeMusic : labels.openMusic
                     }

@@ -197,7 +197,7 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
                 download
                 aria-label="Download original image"
                 title="Download original image"
-                className="rounded-full bg-black/50 text-white w-11 h-11 inline-flex items-center justify-center cursor-pointer hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-white"
+                className="rounded-full bg-black/50 text-white w-11 h-11 inline-flex items-center justify-center cursor-pointer hover:bg-black/70 dark:bg-neutral-900/80 dark:text-neutral-100 dark:hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-white dark:focus-visible:outline-neutral-100"
               >
                 <Download size={24} aria-hidden="true" />
               </a>
@@ -206,7 +206,7 @@ const ImageWrapper: React.FC<ImageWrapperProps> = ({
                 aria-label="Close fullscreen image (Escape)"
                 title="Close fullscreen image (Escape)"
                 onClick={handleOverlayClick}
-                className="rounded-full bg-black/50 text-white w-11 h-11 inline-flex items-center justify-center cursor-pointer hover:bg-black/70 focus-visible:outline-2 focus-visible:outline-white"
+                className="rounded-full bg-black/50 text-white w-11 h-11 inline-flex items-center justify-center cursor-pointer hover:bg-black/70 dark:bg-neutral-900/80 dark:text-neutral-100 dark:hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-white dark:focus-visible:outline-neutral-100"
               >
                 <X size={24} aria-hidden="true" />
               </button>

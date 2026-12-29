@@ -131,7 +131,7 @@ export default async function Page({
                   <li>
                     <Link
                       href={buildLocalePath(locale, year, entry.slug)}
-                      className="link-underline hover:text-black dark:hover:text-white text-neutral-700 dark:text-neutral-300 w-fit transition-colors"
+                      className="link-underline hover:text-black dark:hover:text-neutral-100 text-neutral-700 dark:text-neutral-300 w-fit transition-colors"
                     >
                       {entry.title}
                     </Link>
