@@ -40,7 +40,7 @@ export default async function LocaleLayout({
           />
         </div>
         <div
-          className={`font-content flex-1 mt-12 sm:mt-14 flex flex-col *:grow *:flex-col *:flex ${notoSans.className}`}
+          className={`paper-page font-content flex-1 flex flex-col *:grow *:flex-col *:flex ${notoSans.className}`}
         >
           {children}
         </div>

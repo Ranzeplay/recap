@@ -3,6 +3,7 @@ import Script from "next/script";
 import { geistMono, geistSans } from "@/app/fonts";
 import DeferredGoogleAnalytics from "@/components/deferredGoogleAnalytics";
 import FontReadyGate from "@/components/font-ready-gate";
+import PaperBackground from "@/components/paperBackground";
 import { ThemeProvider } from "@/components/theme-provider";
 import { defaultLocale } from "@/lib/i18n/config";
 import { socialMetadata } from "@/utils/social-metadata";
@@ -42,7 +43,10 @@ export default function RootLayout({
           <style>{`.font-content, .font-navigation { visibility: visible !important; } .font-loading-shell { display: none !important; }`}</style>
         </noscript>
         <FontReadyGate />
-        <ThemeProvider>{children}</ThemeProvider>
+        <ThemeProvider>
+          <PaperBackground />
+          {children}
+        </ThemeProvider>
       </body>
       {process.env.NEXT_PUBLIC_GA_ID && (
         <DeferredGoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
