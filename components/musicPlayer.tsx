@@ -22,6 +22,34 @@ function timeLabel(seconds: number) {
   return `${Math.floor(value / 60)}:${String(value % 60).padStart(2, "0")}`;
 }
 
+export function YearIndexMusicPlayer({
+  labels,
+}: {
+  labels: AppDictionary["musicPlayer"];
+}) {
+  const { song } = useMusicPlayback();
+  if (!song) return null;
+  return (
+    <MusicPlayer song={song} labels={labels} className="max-w-md lg:hidden" />
+  );
+}
+
+export function DesktopNavbarMusicPlayer({
+  labels,
+}: {
+  labels: AppDictionary["musicPlayer"];
+}) {
+  const { song } = useMusicPlayback();
+  const { desktopSlot, setDesktopAvailable } = useContext(NavbarMusicContext);
+  useEffect(() => {
+    setDesktopAvailable(!!song);
+    return () => setDesktopAvailable(false);
+  }, [song, setDesktopAvailable]);
+  return song && desktopSlot
+    ? createPortal(<MusicPlayer song={song} labels={labels} />, desktopSlot)
+    : null;
+}
+
 export default function MusicPlayer({
   song,
   labels,

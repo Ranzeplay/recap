@@ -12,6 +12,7 @@ import { trackEvent } from "@/lib/analytics";
 import { type ThemeSong, themeSongAudioUrl } from "@/models/themeSong";
 
 interface MusicPlayback {
+  song: ThemeSong | null;
   playing: boolean;
   loading: boolean;
   failed: boolean;
@@ -98,6 +99,7 @@ export function MusicPlaybackProvider({
   return (
     <MusicPlaybackContext.Provider
       value={{
+        song,
         playing,
         loading,
         failed,

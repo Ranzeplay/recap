@@ -6,6 +6,9 @@ import {
   MenuButton,
   MenuItem,
   MenuItems,
+  Popover,
+  PopoverButton,
+  PopoverPanel,
 } from "@headlessui/react";
 import {
   CheckIcon,
@@ -115,7 +118,12 @@ export const Navbar = ({
   const scrollDirection = useScrollingDirection({ threshold: 10 });
   const [showTitle, setShowTitle] = useState(false);
   const [musicOpen, setMusicOpen] = useState(false);
-  const { available: musicAvailable, setSlot } = useContext(NavbarMusicContext);
+  const {
+    available: musicAvailable,
+    setSlot,
+    desktopAvailable,
+    setDesktopSlot,
+  } = useContext(NavbarMusicContext);
   const showMusicButton = musicAvailable && scrollY > 96;
   const showMusic = showMusicButton && musicOpen;
 
@@ -216,6 +224,28 @@ export const Navbar = ({
             </div>
           </div>
           <div className="flex items-center gap-x-1 translate-y-0.5">
+            {desktopAvailable && (
+              <Popover className="relative max-lg:hidden">
+                {({ open }) => (
+                  <>
+                    <PopoverButton
+                      className={navbarActionClassName}
+                      aria-label={open ? labels.closeMusic : labels.openMusic}
+                      title={open ? labels.closeMusic : labels.openMusic}
+                    >
+                      <Music2 size={20} aria-hidden="true" />
+                    </PopoverButton>
+                    <PopoverPanel
+                      static
+                      hidden={!open}
+                      className="absolute right-0 top-full z-210 mt-2 w-80 rounded-md bg-white p-4 shadow-lg ring-1 ring-black/5 dark:bg-neutral-800 dark:ring-white/10"
+                    >
+                      <div ref={setDesktopSlot} />
+                    </PopoverPanel>
+                  </>
+                )}
+              </Popover>
+            )}
             {musicAvailable && (
               <div
                 inert={!showMusicButton}
