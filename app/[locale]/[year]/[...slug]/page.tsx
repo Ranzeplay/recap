@@ -88,7 +88,7 @@ export async function generateMetadata({
   }
 }
 
-export default async function ArticlePage({
+export async function ArticlePage({
   params,
 }: {
   params: Promise<ArticlePageParams>;
@@ -362,3 +362,5 @@ export default async function ArticlePage({
     </>
   );
 }
+
+export default ArticlePage;

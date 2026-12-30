@@ -26,6 +26,7 @@ import {
   orderArticles,
 } from "@/utils/filesystem";
 import { getSocialImagePath, socialMetadata } from "@/utils/social-metadata";
+import { ArticlePage } from "./[...slug]/page";
 
 interface PageParams {
   locale: Locale;
@@ -44,6 +45,34 @@ export async function generateMetadata({
 }) {
   const { year, locale } = await params;
   const meta = await getCollectionMeta(year);
+  const files = await collectFilesRecursively(
+    path.join(process.cwd(), "content", year),
+  );
+  const entries = orderArticles(files, meta?.order);
+  if (
+    entries.length === 1 &&
+    entries[0].slug === "index" &&
+    !meta?.timeline?.events?.length
+  ) {
+    const articleModule = await import(`@/content/${year}/index.mdx`);
+    const articleFrontmatter = articleModule.frontmatter as
+      | { title?: string; description?: string }
+      | undefined;
+    const articleTitle = articleFrontmatter?.title || meta?.title || year;
+    const articleDescription =
+      articleFrontmatter?.description || `A ${year} retrospective by Ranzeplay`;
+    const dictionary = await getDictionary(locale);
+    const title = `${articleTitle} - ${year} - ${dictionary.common.brandFull}`;
+    return {
+      title,
+      description: articleDescription,
+      ...socialMetadata(
+        getSocialImagePath(locale, year, "index"),
+        title,
+        articleDescription,
+      ),
+    };
+  }
   const collectionTitle = meta?.title || year;
   const dictionary = await getDictionary(locale);
   const title = `${collectionTitle} - ${dictionary.common.brandFull}`;
@@ -65,10 +94,19 @@ export default async function Page({
   const CONTENT_DIR = path.join(process.cwd(), "content", year);
 
   const files = await collectFilesRecursively(CONTENT_DIR);
-  const assets = await getYearAssets(year);
-
   const meta = await getCollectionMeta(year);
   const entries = orderArticles(files, meta?.order);
+  if (
+    entries.length === 1 &&
+    entries[0].slug === "index" &&
+    !meta?.timeline?.events?.length
+  ) {
+    return ArticlePage({
+      params: Promise.resolve({ locale, year, slug: ["index"] }),
+    });
+  }
+
+  const assets = await getYearAssets(year);
   const collectionTitle = meta?.title || year;
   const collectionTimeline = meta?.timeline
     ? TimelineMeta.fromJSON(meta.timeline)
