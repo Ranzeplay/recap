@@ -29,6 +29,7 @@ async function* walk(directory: string): AsyncGenerator<string> {
 let count = 0;
 let previews = 0;
 const imageFiles: string[] = [];
+const failures: Array<{ filename: string; reason: string }> = [];
 const manifest: Record<
   string,
   Pick<ResponsiveImage, "variants" | "previewUrl">
@@ -46,17 +47,26 @@ console.log(
   `Found ${imageFiles.length} images to process (concurrency: ${concurrency}).`,
 );
 await forEachConcurrent(imageFiles, concurrency, async (filename, index) => {
+  const relativeFilename = path.relative(root, filename);
   console.log(
-    `[${index + 1}/${imageFiles.length}] Processing ${path.relative(root, filename)}`,
+    `[${index + 1}/${imageFiles.length}] Processing ${relativeFilename}`,
   );
-  const image = await generateResponsiveImage(filename, publicDir);
-  if (!image) return;
-  count += image.variants.length;
-  if (image.previewUrl) previews++;
-  manifest[path.relative(root, filename)] = {
-    variants: image.variants,
-    previewUrl: image.previewUrl,
-  };
+  try {
+    const image = await generateResponsiveImage(filename, publicDir);
+    if (!image) return;
+    count += image.variants.length;
+    if (image.previewUrl) previews++;
+    manifest[relativeFilename] = {
+      variants: image.variants,
+      previewUrl: image.previewUrl,
+    };
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    failures.push({ filename: relativeFilename, reason });
+    console.error(
+      `Skipping responsive variants for ${relativeFilename}: ${reason}`,
+    );
+  }
 });
 const manifestPath = path.join(publicDir, "_responsive", "manifest.json");
 const serialized = JSON.stringify(
@@ -75,3 +85,8 @@ if (previous !== serialized) await fs.writeFile(manifestPath, serialized);
 console.log(
   `Prepared ${count} responsive image variants and ${previews} oriented previews.`,
 );
+if (failures.length > 0) {
+  console.warn(
+    `Skipped responsive image generation for ${failures.length} source image(s); the original files were kept.`,
+  );
+}
