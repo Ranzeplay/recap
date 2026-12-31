@@ -1,0 +1,202 @@
+{
+  "themeSong": {
+    "neteaseId": "2029892284",
+    "audioUrl": "https://storage.ranzeplay.space/%E5%B0%8F%E7%80%AC%E6%9D%91%E6%99%B6%20-%20Ahead%20of%20Us.m4a"
+  },
+  "title": "2026：可惜生活没有攻略",
+  "order": ["ep1", "ep2", "ep3", "special"],
+  "timeline": {
+    "title": "2026：可惜生活没有攻略",
+    "slug": "timeline",
+    "events": [
+      {
+        "slug": "ep1",
+        "fragment": "冬季学期的尾声",
+        "category": "主线",
+        "title": "冬季学期的尾声",
+        "year": 2026,
+        "beginMonth": 1,
+        "beginDay": 1,
+        "endMonth": 2,
+        "endDay": 4
+      },
+      {
+        "slug": "ep1",
+        "fragment": "春季学期以及日本和杭州之行",
+        "category": "主线",
+        "title": "春季学期",
+        "year": 2026,
+        "beginMonth": 3,
+        "beginDay": 2,
+        "endMonth": 7,
+        "endDay": 19
+      },
+      {
+        "slug": "ep1",
+        "fragment": "passover-japan-travel",
+        "category": "旅行",
+        "title": "逾越节日本行",
+        "year": 2026,
+        "beginMonth": 4,
+        "beginDay": 1,
+        "endMonth": 4,
+        "endDay": 12
+      },
+      {
+        "slug": "ep2",
+        "fragment": "暑期实习",
+        "category": "主线",
+        "title": "暑期实习",
+        "year": 2026,
+        "beginMonth": 8,
+        "beginDay": 17,
+        "endMonth": 10,
+        "endDay": 11
+      },
+      {
+        "slug": "ep3",
+        "fragment": "#",
+        "category": "主线",
+        "title": "大三是一种现象",
+        "year": 2026,
+        "beginMonth": 10,
+        "beginDay": 13,
+        "endMonth": 12,
+        "endDay": 31
+      },
+      {
+        "slug": "ep1",
+        "fragment": "寒假",
+        "category": "幕间",
+        "title": "寒假",
+        "year": 2026,
+        "beginMonth": 2,
+        "beginDay": 8,
+        "endMonth": 3,
+        "endDay": 1
+      },
+      {
+        "slug": "ep1",
+        "fragment": "冬季学期的尾声",
+        "category": "幕间",
+        "title": "hServer连招 #1",
+        "year": 2026,
+        "beginMonth": 1,
+        "beginDay": 4,
+        "endMonth": 1,
+        "endDay": 24
+      },
+      {
+        "slug": "ep2",
+        "fragment": "hServer的维护工作",
+        "category": "幕间",
+        "title": "hServer连招 #2",
+        "year": 2026,
+        "beginMonth": 9,
+        "beginDay": 1,
+        "endMonth": 10,
+        "endDay": 7
+      },
+      {
+        "slug": "ep3",
+        "fragment": "hserver-maintenance-3",
+        "category": "幕间",
+        "title": "hServer连招 #3",
+        "year": 2026,
+        "beginMonth": 10,
+        "beginDay": 21,
+        "endMonth": 10,
+        "endDay": 22
+      },
+      {
+        "slug": "ep2",
+        "fragment": "日本行的后台视频与网上邻居",
+        "category": "幕间",
+        "title": "日本行的后台",
+        "year": 2026,
+        "beginMonth": 8,
+        "beginDay": 8,
+        "endMonth": 10,
+        "endDay": 31
+      },
+      {
+        "slug": "ep1",
+        "fragment": "labor-day-hangzhou-trip",
+        "category": "旅行",
+        "title": "劳动节杭州行",
+        "year": 2026,
+        "beginMonth": 5,
+        "beginDay": 2,
+        "endMonth": 5,
+        "endDay": 4
+      },
+      {
+        "slug": "ep2",
+        "fragment": "开车的时光以及朋友们",
+        "category": "旅行",
+        "title": "第一次乐山之行",
+        "year": 2026,
+        "beginMonth": 8,
+        "beginDay": 1,
+        "endMonth": 8,
+        "endDay": 1
+      },
+      {
+        "slug": "ep2",
+        "fragment": "开车的时光以及朋友们",
+        "category": "旅行",
+        "title": "第二次乐山之行",
+        "year": 2026,
+        "beginMonth": 10,
+        "beginDay": 3,
+        "endMonth": 10,
+        "endDay": 3
+      },
+      {
+        "slug": "ep1",
+        "fragment": "arc-ginkgo",
+        "category": "开发",
+        "title": "Arc：Ginkgo指令集",
+        "year": 2026,
+        "beginMonth": 5,
+        "beginDay": 15,
+        "endMonth": 12,
+        "endDay": 5
+      },
+      {
+        "slug": "ep3",
+        "fragment": "如果程序能越跑越快",
+        "category": "开发",
+        "title": "Arc：如果程序能越跑越快",
+        "year": 2026,
+        "beginMonth": 12,
+        "beginDay": 6,
+        "endMonth": 12,
+        "endDay": 31
+      },
+      {
+        "slug": "ep2",
+        "fragment": "沉沦在轮椅中的开发时光",
+        "category": "开发",
+        "title": "Lilac OS",
+        "year": 2026,
+        "beginMonth": 6,
+        "beginDay": 6,
+        "endMonth": 8,
+        "endDay": 23
+      },
+      {
+        "slug": "ep3",
+        "fragment": "一些迷茫与交流",
+        "category": "幕间",
+        "title": "一些迷茫与交流",
+        "year": 2026,
+        "beginMonth": 11,
+        "beginDay": 24,
+        "endMonth": 11,
+        "endDay": 25
+      }
+    ]
+  },
+  "remark": "去年写得实在是太多了，今年没那么多精力，所以就按类似2024年的规格写吧。部分地方有言语过激，或措辞不当，还请各位谅解。"
+}
