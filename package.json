@@ -2,7 +2,7 @@
   "name": "recap",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@12.15.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "node utils/run.mjs dev --turbo",
     "build": "node utils/run.mjs build",
